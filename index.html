@@ -617,15 +617,16 @@
     background:var(--card-bg); border:1px solid var(--card-bd); border-radius:var(--r);
     box-shadow:var(--card-sh); overflow:hidden;
   }
-  .ceo-card .ph{ background:var(--surface-2); }
-  .ceo-card .ph img{ display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 8%; }
+  .ceo-card .ph{ background:var(--surface-2); aspect-ratio:4/5; overflow:hidden; }
+  .ceo-card .ph img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 8%; }
   .ceo-card .who{ padding:14px 16px 17px; border-top:1px solid var(--line); }
   .ceo-card .who b{ display:block; font-family:var(--font-disp); font-size:16.5px; }
   .ceo-card .who span{ display:block; font-size:11px; letter-spacing:.14em; color:var(--accent); font-weight:700; margin-top:4px; text-transform:uppercase; }
   .ceo-card .who p{ font-size:12.6px; color:var(--muted); margin-top:9px; line-height:1.62; }
   @media(max-width:939px){
     .ceo-card{ display:grid; grid-template-columns:126px minmax(0,1fr); }
-    .ceo-card .ph img{ aspect-ratio:1/1; height:100%; object-position:50% 12%; }
+    .ceo-card .ph{ aspect-ratio:auto; }
+    .ceo-card .ph img{ height:100%; min-height:150px; object-position:50% 12%; }
     .ceo-card .who{ border-top:0; border-left:1px solid var(--line); display:flex; flex-direction:column; justify-content:center; }
     .ceo-card .who p{ margin-top:6px; }
   }
@@ -942,7 +943,7 @@
 
     <aside class="ceo-card" aria-label="대표이사 소개">
       <div class="ph">
-        <img src="photo_ceo_portrait.jpg" alt="두비ALL 대표이사 신두비 정장 프로필" width="435" height="900" loading="lazy" decoding="async">
+        <img src="photo_ceo_portrait.jpg" alt="두비ALL 대표이사 신두비 정장 프로필" loading="lazy" decoding="async">
       </div>
       <div class="who">
         <b>대표이사 신두비</b>

@@ -425,6 +425,34 @@
   .tbl th{ width:32%; font-weight:600; color:var(--muted); font-size:12.5px; letter-spacing:.02em; }
   .tbl td{ color:var(--text); }
   .tbl tr:last-child th, .tbl tr:last-child td{ border-bottom:0; }
+
+  /* 로드맵 표 — 왼쪽 주차 열을 글자 폭에 맞추고, 오른쪽은 항목 단위로 줄바꿈 */
+  .rm-tbl th{
+    width:1%; white-space:nowrap; padding-right:26px; font-size:12.8px;
+    color:var(--muted); font-weight:600;
+  }
+  .rm-tbl th b{ color:var(--accent); font-weight:800; font-variant-numeric:tabular-nums; }
+  .rm-tbl td{ padding-left:22px; }
+  .rm-list{ display:flex; flex-wrap:wrap; gap:6px 0; margin:0; padding:0; list-style:none; }
+  .rm-list li{ font-size:13.4px; color:var(--text); word-break:keep-all; }
+  .rm-list li + li::before{
+    content:"·"; margin:0 9px; color:var(--accent); font-weight:800; opacity:.75;
+  }
+  @media(max-width:640px){
+    .rm-tbl, .rm-tbl tbody, .rm-tbl tr, .rm-tbl th, .rm-tbl td{ display:block; width:auto; }
+    .rm-tbl tr{ padding:14px 16px; border-bottom:1px solid var(--line); }
+    .rm-tbl tr:last-child{ border-bottom:0; }
+    .rm-tbl th{ padding:0 0 7px; font-size:13px; color:var(--text); white-space:normal; }
+    .rm-tbl th b{ margin-right:4px; }
+    .rm-tbl td{ padding:0; border:0; }
+    .rm-list{ display:block; }
+    .rm-list li{ padding-left:13px; position:relative; line-height:1.62; }
+    .rm-list li + li{ margin-top:3px; }
+    .rm-list li::before{
+      content:""; position:absolute; left:0; top:.66em; width:4px; height:4px;
+      border-radius:50%; background:var(--accent); opacity:.7; margin:0;
+    }
+  }
   .tbl-wrap{
     border:1px solid var(--card-bd); border-radius:var(--r); background:var(--surface);
     overflow:hidden; box-shadow:var(--card-sh);
@@ -2456,11 +2484,11 @@
     <h2 class="h-sec">앞으로 해야 할 일 — 첫 달</h2>
     <p class="lead">매뉴얼은 읽는 것으로 완성되지 않습니다. 첫 달에 아래 순서로 한 번씩 돌려 보고, 걸리는 부분을 매뉴얼에 다시 적습니다. 4주가 끝나면 실제 사업을 받을 수 있는 상태가 됩니다.</p>
     <div class="tbl-wrap" style="margin-top:24px">
-      <table class="tbl">
-        <tr><th>1주 · 기반 세팅</th><td>하이브리드 편제·RACI·게이트 확정 / 사업 폴더 표준 트리 생성 / 클로드 스킬 3종 동작 확인 / 제미나이 브리지 왕복 시험 / 표준 양식 7종·성과 기록 양식 5종 확정 / 회수 대장·즉시 스킬 템플릿 확정</td></tr>
-        <tr><th>2주 · 파일럿 분석</th><td>지난 사업 RFP 1건으로 1~2단계 재현 / RTM·WBS 작성 / 원클릭 발동 1회 실습 / Go/No-Go 모의 게이트 / 월간 정기 회의 1회와 회의록</td></tr>
-        <tr><th>3주 · 집필·조판</th><td>제안서 1개 장 집필·조판(세로형) / PT 템플릿(16:9)과 킬러 원페이지 확정 / Q&amp;A 30문항 1차 DB / 레드팀 1회 / 견적 비교표 1건 / 모의 발표</td></tr>
-        <tr><th>4주 · 검수·회고</th><td>3단 검수 1회 완주 / 방어형 RTM·감리 내역서 양식 확정 / 사전규격 역제안 모의 1회 / 대외지원 번역 1건 / 성과 대시보드 1차 가동 / OSMU 자산화 1건 시험 / 매뉴얼 v1.3 개정안</td></tr>
+      <table class="tbl rm-tbl">
+        <tr><th><b>1주</b> · 기반 세팅</th><td><ul class="rm-list"><li>하이브리드 편제·RACI·게이트 확정</li><li>사업 폴더 표준 트리 생성</li><li>클로드 스킬 3종 동작 확인</li><li>제미나이 브리지 왕복 시험</li><li>표준 양식 7종·성과 기록 양식 5종 확정</li><li>회수 대장·즉시 스킬 템플릿 확정</li></ul></td></tr>
+        <tr><th><b>2주</b> · 파일럿 분석</th><td><ul class="rm-list"><li>지난 사업 RFP 1건으로 1~2단계 재현</li><li>RTM·WBS 작성</li><li>원클릭 발동 1회 실습</li><li>Go/No-Go 모의 게이트</li><li>월간 정기 회의 1회와 회의록</li></ul></td></tr>
+        <tr><th><b>3주</b> · 집필·조판</th><td><ul class="rm-list"><li>제안서 1개 장 집필·조판(세로형)</li><li>PT 템플릿(16:9)과 킬러 원페이지 확정</li><li>Q&amp;A 30문항 1차 DB</li><li>레드팀 1회</li><li>견적 비교표 1건</li><li>모의 발표</li></ul></td></tr>
+        <tr><th><b>4주</b> · 검수·회고</th><td><ul class="rm-list"><li>3단 검수 1회 완주</li><li>방어형 RTM·감리 내역서 양식 확정</li><li>사전규격 역제안 모의 1회</li><li>대외지원 번역 1건</li><li>성과 대시보드 1차 가동</li><li>OSMU 자산화 1건 시험</li><li>매뉴얼 v1.3 개정안</li></ul></td></tr>
       </table>
     </div>
     <div class="band-line" style="justify-content:flex-start">

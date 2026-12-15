@@ -672,7 +672,7 @@
   .gal-item img{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .4s ease; }
   .gal-item:hover img, .gal-item:focus-visible img{ transform:scale(1.04); }
   .gal-item:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-  .gal-item figcaption{ padding:9px 11px 11px; }
+  .gal-item figcaption{ padding:9px 11px 11px; display:flex; flex-direction:column; min-height:64px; }
   .gal-item figcaption b{ display:block; font-size:10px; letter-spacing:.11em; color:var(--accent); font-weight:800; text-transform:uppercase; }
   .gal-item figcaption span{ display:block; font-size:12.2px; color:var(--text); margin-top:3px; line-height:1.45; }
   @media(min-width:680px){ .gal-item figcaption span{ font-size:12.8px; } }

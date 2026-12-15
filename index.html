@@ -5001,7 +5001,20 @@
   if(locFrame && locFill){
     var locInApp = false;
     try{ locInApp = (window.self !== window.top); }catch(e){ locInApp = true; }
-    if(locInApp){ locFrame.style.display = 'none'; locFill.hidden = false; }
+    var locLoaded = false, locTimedOut = false;
+    var showFill = function(){ locFrame.style.display = 'none'; locFill.hidden = false; };
+    if(locInApp) showFill();
+    /* 미니앱처럼 외부 지도가 막히는 화면 — CSP 차단을 잡아 대체 안내를 보여 줍니다. */
+    document.addEventListener('securitypolicyviolation', function(e){
+      var d = (e.violatedDirective || '') + ' ' + (e.effectiveDirective || '');
+      if(d.indexOf('frame-src') > -1) showFill();
+    });
+    /* 지도가 시간 안에 열리지 않으면 대체 안내로 바꾸고, 늦게라도 열리면 지도로 돌립니다. */
+    locFrame.addEventListener('load', function(){
+      locLoaded = true;
+      if(locTimedOut && !locInApp){ locFill.hidden = true; locFrame.style.display = ''; }
+    });
+    window.setTimeout(function(){ locTimedOut = true; if(!locInApp && !locLoaded) showFill(); }, 4500);
   }
 })();
 </script>

@@ -1255,6 +1255,139 @@
     font-size:9.6px; font-weight:800; letter-spacing:.06em; border-radius:5px;
     background:var(--accent); color:var(--on-accent); white-space:nowrap;
   }
+
+  /* ---------- 외부 자문·제작 파트너 (조직도) ---------- */
+  .ext-wrap{ margin-top:28px; }
+  .ext-h{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .ext-h h3{ font-size:19px; }
+  .ext-badge{
+    font-size:10.8px; font-weight:800; letter-spacing:.05em; padding:4px 9px; border-radius:6px;
+    border:1px dashed var(--accent); color:var(--accent); white-space:nowrap;
+  }
+  .ext-grid{ display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media(min-width:700px){ .ext-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+  .ext-card{
+    border:1px dashed var(--line); border-radius:var(--r-sm); background:var(--surface-2);
+    padding:16px 16px 15px; min-width:0; transition:border-color .18s ease;
+  }
+  @media(hover:hover){ .ext-card:hover{ border-color:var(--accent); } }
+  .ext-no{ font-size:10.5px; font-weight:800; letter-spacing:.14em; color:var(--accent); }
+  .ext-card h4{ font-size:15.5px; margin-top:6px; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+  .ext-card h4 small{ font-family:var(--font-read); font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0; }
+  .ext-card p{ font-size:13px; color:var(--muted); margin-top:7px; word-break:keep-all; }
+  .ext-tags{ display:flex; gap:5px; flex-wrap:wrap; margin-top:10px; }
+  .ext-tags span{ font-size:10.8px; font-weight:700; padding:3px 7px; border-radius:5px; background:var(--accent-soft); color:var(--accent); }
+
+  /* ---------- 두비팀 화상회의실 ---------- */
+  @media(min-width:980px) and (max-width:1120px){
+    .mi > .nav-link{ padding:9px 10px; font-size:13.3px; }
+    .brand .bt span{ font-size:8.4px; letter-spacing:.14em; }
+  }
+  .mr-grid{ display:grid; gap:18px; grid-template-columns:1fr; margin-top:22px; }
+  @media(min-width:960px){ .mr-grid{ grid-template-columns:1.02fr 1fr; align-items:start; } }
+
+  .mr-left{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .mr-thumb{
+    margin:0; border-radius:var(--r); overflow:hidden;
+    border:1px solid var(--card-bd); background:var(--surface); box-shadow:var(--card-sh);
+  }
+  .mr-thumb img{ display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+  .mr-thumb figcaption{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:13px 17px; border-top:1px solid var(--line);
+  }
+  .mr-thumb figcaption b{ font-family:var(--font-disp); font-size:15.5px; font-weight:700; }
+  .mr-thumb figcaption span{ font-size:11.5px; color:var(--muted); font-weight:700; letter-spacing:.04em; }
+
+  .mr-cta{ display:grid; gap:8px; grid-template-columns:1fr; }
+  @media(min-width:560px){ .mr-cta{ grid-template-columns:1fr 1fr; } .mr-cta .mr-btn.primary{ grid-column:1 / -1; } }
+  .mr-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 15px; border-radius:11px; text-align:center;
+    font-size:13.5px; font-weight:700; line-height:1.35;
+    border:1px solid var(--line); background:var(--surface); color:var(--text);
+    transition:.16s ease;
+  }
+  .mr-btn svg{ flex:none; opacity:.85; }
+  .mr-btn:hover{ border-color:var(--accent); background:var(--accent-soft); }
+  .mr-btn.primary{
+    background:linear-gradient(180deg, #EFD697, var(--accent) 55%, var(--accent-strong));
+    color:var(--on-accent); border-color:transparent;
+    box-shadow:0 14px 26px -16px rgba(19,41,75,.6);
+  }
+  .mr-btn.primary:hover{ filter:brightness(1.04); background:linear-gradient(180deg, #EFD697, var(--accent) 55%, var(--accent-strong)); }
+  .mr-btn.primary svg{ opacity:1; }
+
+  .mr-board{
+    border:1px solid var(--card-bd); border-radius:var(--r); background:var(--card-bg);
+    box-shadow:var(--card-sh); padding:clamp(16px,2.4vw,22px); min-width:0;
+  }
+  .mr-board-h{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .mr-board-h h3{ font-size:17.5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .mr-warn{
+    font-family:var(--font-read); font-size:10.5px; font-weight:800; letter-spacing:.06em;
+    padding:3px 8px; border-radius:5px; background:var(--accent-soft); color:var(--accent);
+  }
+  .mr-count{ font-size:11.8px; font-weight:800; color:var(--muted); letter-spacing:.04em; }
+
+  .mr-tools{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; align-items:center; }
+  .mr-search{
+    flex:1 1 190px; display:flex; align-items:center; gap:8px; min-width:0;
+    border:1px solid var(--line); border-radius:9px; padding:0 11px; background:var(--bg-2);
+  }
+  .mr-search svg{ flex:none; color:var(--muted); }
+  .mr-search input{
+    border:0; background:none; outline:none; color:var(--text); font:inherit;
+    font-size:13px; padding:10px 0; width:100%; min-width:0;
+  }
+  .mr-search input::placeholder{ color:var(--muted); opacity:.85; }
+  .mr-chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .mr-chip{
+    font-size:12px; font-weight:700; padding:8px 13px; border-radius:999px;
+    border:1px solid var(--line); color:var(--muted); background:transparent;
+  }
+  .mr-chip:hover{ border-color:var(--accent); }
+  .mr-chip[aria-pressed="true"]{ background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+
+  .mr-list{ margin-top:14px; display:flex; flex-direction:column; gap:9px; }
+  .mr-row{
+    display:grid; grid-template-columns:66px 1fr; gap:13px;
+    padding:13px; border:1px solid var(--line); border-radius:var(--r-sm);
+    background:var(--surface); min-width:0;
+  }
+  .mr-row[hidden]{ display:none; }
+  .mr-when{ display:flex; flex-direction:column; gap:2px; border-right:1px solid var(--line); padding-right:10px; }
+  .mr-when b{ font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-0.01em; }
+  .mr-when span{ font-size:11px; color:var(--muted); font-weight:700; }
+  .mr-when em{ font-style:normal; font-size:10.5px; color:var(--muted); opacity:.85; margin-top:3px; }
+  .mr-body{ min-width:0; display:flex; flex-direction:column; gap:6px; }
+  .mr-body h4{ font-size:14.5px; font-weight:700; line-height:1.4; word-break:keep-all; }
+  .mr-tags{ display:flex; gap:6px; flex-wrap:wrap; }
+  .mr-tag{
+    font-size:10.8px; font-weight:700; letter-spacing:.02em; padding:3px 8px; border-radius:6px;
+    border:1px solid var(--line); color:var(--muted); white-space:nowrap;
+  }
+  .mr-tag.warn{ border-color:transparent; background:var(--accent-soft); color:var(--accent); }
+  .mr-key{ font-size:12.8px; color:var(--muted); line-height:1.65; word-break:keep-all; }
+  .mr-key b{ color:var(--text); font-weight:700; margin-right:6px; }
+
+  .mr-empty{
+    margin-top:14px; padding:22px 10px; text-align:center; font-size:13px; color:var(--muted);
+    border:1px dashed var(--line); border-radius:var(--r-sm);
+  }
+  .mr-empty[hidden]{ display:none; }
+  .mr-board .note{ margin-top:14px; }
+  .mr-link{ color:var(--accent); font-weight:700; white-space:nowrap; }
+
+  .mr-toast{
+    position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom)); z-index:95;
+    transform:translate(-50%, 14px); opacity:0; pointer-events:none;
+    max-width:min(92vw, 520px); text-align:center;
+    background:var(--text); color:var(--bg); font-size:13px; font-weight:700; line-height:1.5;
+    padding:11px 18px; border-radius:999px; box-shadow:0 20px 42px -20px rgba(0,0,0,.65);
+    transition:opacity .22s ease, transform .22s ease;
+  }
+  .mr-toast.on{ opacity:1; transform:translate(-50%, 0); }
 </style>
 </head>
 <body data-theme="b">
@@ -1307,6 +1440,7 @@
           <a href="#org-ai">7팀 정예 (AI + 실행)</a>
           <a href="#org-human">사람이 하는 일</a>
           <a href="#org-scribe">자료 및 성과 관리</a>
+          <a href="#org-ext">외부 파트너 3인<small>클로드 · 챗GPT · 제미나이</small></a>
         </div>
       </div>
       <div class="mi" data-menu>
@@ -1342,6 +1476,9 @@
           <a href="#lib">매뉴얼 v1.2 요약</a>
           <a href="#request">총괄실장에게 요청</a>
         </div>
+      </div>
+      <div class="mi">
+        <a class="nav-link" href="#meeting-room">화상회의실</a>
       </div>
       <div class="mi" data-menu>
         <button class="nav-link" aria-expanded="false">갤러리
@@ -1384,6 +1521,7 @@
       <a href="#org-ai">7팀 정예 (AI + 실행)</a>
       <a href="#org-human">사람이 하는 일</a>
       <a href="#org-scribe">자료 및 성과 관리</a>
+      <a href="#org-ext">외부 파트너 3인 (클로드·챗GPT·제미나이)</a>
     </div>
   </div>
   <div class="m-group">
@@ -1412,6 +1550,14 @@
     <div class="m-sub">
       <a href="#lib">매뉴얼 v1.2 요약</a>
       <a href="#request">총괄실장에게 요청</a>
+    </div>
+  </div>
+  <div class="m-group">
+    <button>화상회의실<span class="cv">⌄</span></button>
+    <div class="m-sub">
+      <a href="#meeting-room">두비팀 화상회의실 · 회의 이력</a>
+      <a href="https://meet.google.com/new" target="_blank" rel="noopener">Google Meet 새 회의 열기</a>
+      <a href="#request">미쓰김에게 회의 예약·기록 요청</a>
     </div>
   </div>
   <div class="m-group">
@@ -1581,7 +1727,7 @@
         <tr><th>설립</th><td>2026년 12월 14일</td></tr>
         <tr><th>대표이사</th><td>신두비 — 레퍼런스·목표·마감 투입, 최종 의사결정, AI 운영 모니터링</td></tr>
         <tr><th>총괄 실장</th><td>미쓰김(피클) — 배분·통합·100% 검수·수주 전략, 유일한 창구</td></tr>
-        <tr><th>편제</th><td>3대 축 — ① ISP·ISMP 본부(AI 5팀) · ② 대외협력지원팀 · ③ 대표이사 개인 수행비서팀<br>지원 — 대외영업팀(GitHub·신기술·스킬 소싱) · 총괄 직속 자료 및 성과 관리(기록·진도)</td></tr>
+        <tr><th>편제</th><td>3대 축 — ① ISP·ISMP 본부(AI 5팀) · ② 대외협력지원팀 · ③ 대표이사 개인 수행비서팀<br>지원 — 대외영업팀(GitHub·신기술·스킬 소싱) · 총괄 직속 자료 및 성과 관리(기록·진도)<br>외부 — 자문·제작 파트너 3인(클로드 · 챗GPT · 제미나이)</td></tr>
         <tr><th>적용 범위</th><td>국방부·해군·육군·국방과학연구소(ADD)·방위사업청, 정부·공공기관의 AI 데이터센터·데이터 플랫폼·지능정보시스템 ISP·ISMP 컨설팅</td></tr>
         <tr><th>운영 기준</th><td>「두비ALL」 ISP·ISMP AI 협업 조직 운영 매뉴얼 Ver 1.2 (2026. 12. 14)</td></tr>
         <tr><th>문서 등급</th><td>매뉴얼·사업 산출물은 내부용(비공개) — 외부 AI·외부인 전송 금지</td></tr>
@@ -1967,6 +2113,36 @@
       </div>
     </div>
     <p class="note">세 축을 기술로 뒷받침하는 지원 조직이 <b>대외영업팀</b>이고, 기록을 세고 보관하는 곳이 총괄 직속 <b>자료 및 성과 관리</b> 조직입니다. 어느 쪽도 팀을 늘리지 않고 이미 있는 팀이 시간을 쓰는 순서만 바꿉니다.</p>
+
+    <!-- 내부 7팀 + 외부 파트너 3인 -->
+    <div class="ext-wrap">
+      <div class="ext-h">
+        <h3 id="org-ext">외부 자문·제작 파트너 3인</h3>
+        <span class="ext-badge">내부 7팀 + 외부 3인 · 보안 경계 준수</span>
+      </div>
+      <p class="lead" style="font-size:13.6px;margin-top:8px">일은 내부 7팀이 받아 만들고 검수합니다. 그중 일반화한 자료만 세 곳에 자문·제작을 맡기고, 산출물은 단방향으로만 받아 옵니다. 내부 문서·계정은 넘기지 않습니다.</p>
+      <div class="ext-grid">
+        <article class="ext-card">
+          <span class="ext-no">EXT 01</span>
+          <h4>클로드 <small>Claude Pro</small></h4>
+          <p>구조화 · 장문 · 내장 스킬</p>
+          <div class="ext-tags"><span>홍-슬라이드</span><span>홍-책쓰기</span><span>홍-삽화</span></div>
+        </article>
+        <article class="ext-card">
+          <span class="ext-no">EXT 02</span>
+          <h4>챗GPT <small>ChatGPT</small></h4>
+          <p>전략 초안 · 다각도 논리 검증</p>
+          <div class="ext-tags"><span>전략 초안</span><span>논리 검증</span></div>
+        </article>
+        <article class="ext-card">
+          <span class="ext-no">EXT 03</span>
+          <h4>제미나이 <small>Gemini</small></h4>
+          <p>드라이브 대용량 분석 · 딥리서치 · 요약 브리지</p>
+          <div class="ext-tags"><span>대용량 분석</span><span>딥리서치</span><span>요약</span></div>
+        </article>
+      </div>
+      <p class="note" style="margin-top:12px">세 곳은 <b>자문·제작 파트너</b>입니다. 편제에 넣지 않고, 내부 팀의 판단과 검수를 거친 결과만 현장에 나갑니다.</p>
+    </div>
   </div>
 </section>
 
@@ -3254,6 +3430,87 @@
   </div>
 </section>
 
+<!-- ============ 두비팀 화상회의실 ============ -->
+<section class="band" id="meeting-room">
+  <div class="wrap">
+    <span class="eyebrow">Google Meet 연동 · 회의 아카이브</span>
+    <h2 class="h-sec">두비팀 화상회의실</h2>
+    <p class="lead">회의는 구글 미트에서 하시고, 여기에는 회의가 있었다는 사실만 남깁니다. 날짜·시작시간, 주제, 참석 인원, 소요 시간, 핵심 메시지 — 다섯 가지만 쌓입니다. 보안에 해당하는 내용은 적지 않습니다.</p>
+
+    <div class="mr-grid">
+      <!-- 왼쪽 : 썸네일 + 버튼 3종 -->
+      <div class="mr-left">
+        <figure class="mr-thumb">
+          <img src="meeting_room_thumb.png" width="1280" height="720" loading="lazy" decoding="async"
+               alt="두비팀 화상회의실 — 여러 참석자가 영상으로 회의하고 한 사람이 발언하는 화면">
+          <figcaption>
+            <b>두비팀 화상회의실</b>
+            <span>7팀 공용 · 초대는 링크로</span>
+          </figcaption>
+        </figure>
+
+        <div class="mr-cta">
+          <a class="mr-btn primary" href="https://meet.google.com/new" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h11a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 15 17.5H4A1.5 1.5 0 0 1 2.5 16V8A1.5 1.5 0 0 1 4 6.5z"/><path d="M16.5 11l5-3v8l-5-3z"/></svg>
+            Google Meet 새 회의 열기
+          </a>
+          <button class="mr-btn" type="button" id="mrInviteBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5H6A2.5 2.5 0 0 0 3.5 8v9"/></svg>
+            초대 안내 문구 복사
+          </button>
+          <button class="mr-btn" type="button" id="mrRequestBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>
+            미쓰김에게 예약·기록 요청
+          </button>
+        </div>
+
+        <p class="note" style="margin-top:0">초대는 <b>새 회의</b>를 열어 링크를 복사한 뒤 위 초대 문구에 붙여 보내시면 됩니다. 요청 문구는 피클 채팅에 그대로 붙여 넣으시면 제가 예약과 기록을 맡습니다. <a class="mr-link" href="#request">바로 요청 칸으로 →</a></p>
+      </div>
+
+      <!-- 오른쪽 : 날짜별 회의 이력 -->
+      <div class="mr-board">
+        <div class="mr-board-h">
+          <h3>날짜별 회의 이력 <span class="mr-warn">보안 사항 제외</span></h3>
+          <span class="mr-count" id="mrCount">1건</span>
+        </div>
+
+        <div class="mr-tools">
+          <label class="mr-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+            <input type="search" id="mrSearch" placeholder="연도·주제·키워드로 찾기" aria-label="회의 이력 검색" autocomplete="off">
+          </label>
+          <div class="mr-chips" role="group" aria-label="연도 필터">
+            <button class="mr-chip" type="button" data-year="all" aria-pressed="true">전체</button>
+            <button class="mr-chip" type="button" data-year="2026" aria-pressed="false">2026</button>
+          </div>
+        </div>
+
+        <div class="mr-list" id="mrList">
+          <article class="mr-row" data-year="2026">
+            <div class="mr-when">
+              <b>12.15</b>
+              <span>화요일</span>
+              <em>기록 전</em>
+            </div>
+            <div class="mr-body">
+              <h4>두비ALL 홈페이지 개통 및 7팀 편제 점검</h4>
+              <div class="mr-tags">
+                <span class="mr-tag">참석 2명 · 신두비 · 미쓰김</span>
+                <span class="mr-tag">소요 —</span>
+                <span class="mr-tag warn">형식 예시</span>
+              </div>
+              <p class="mr-key"><b>핵심</b>홈페이지에 두비팀 화상회의실 자리를 만들고, 회의 이력은 날짜·참석 인원·주제·소요 시간·핵심 메시지만 남기기로 함.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="mr-empty" id="mrEmpty" hidden>찾는 회의가 없습니다. 다른 낱말로 찾아보세요.</p>
+        <p class="note">회의가 끝나면 <b>미쓰김에게 한 줄만</b> 넘겨 주세요. 보안 내용은 빼고 날짜순으로 이 보드에 올립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 바로 요청 ============ -->
 <section class="band" id="request">
   <div class="wrap">
@@ -3835,6 +4092,9 @@
       });
     });
     secPos.sort(function(a,b){ return a.top - b.top; });
+    var mrEl = document.getElementById('meeting-room');
+    if(mrEl) secPos.push({ gi:99, top: mrEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) });
+    secPos.sort(function(a,b){ return a.top - b.top; });
   }
   function drawNav(){
     if(!navItems.length || !secPos.length) return;
@@ -3842,6 +4102,8 @@
     var cur = -1;
     for(var i=0;i<secPos.length;i++){ if(secPos[i].top <= y) cur = secPos[i].gi; }
     navItems.forEach(function(m, i){ m.querySelector('.nav-link').classList.toggle('is-on', i === cur); });
+    var mrLink = document.querySelector('.menu > .mi > a.nav-link');
+    if(mrLink) mrLink.classList.toggle('is-on', cur === 99);
   }
 
   /* ---------- 히어로 후광 시차 ---------- */
@@ -3866,7 +4128,8 @@
   /* ---------- 스크롤 등장 ---------- */
   var revealSel = '.h-sec, .lead, .card, .step, .node, .branch, .pill, .gal-item, .sum-cell, .tl-item, .kpi-cell, ' +
                   '.photo-plate figure, .logo-plate, .letter, .ceo-card, .req-box, ' +
-                  '.tbl-wrap, .cine, .filt, .band-line, .rex-now, .rex-group, .vz-quote, .vz-rev, .ch-card';
+                  '.tbl-wrap, .cine, .filt, .band-line, .rex-now, .rex-group, .vz-quote, .vz-rev, .ch-card, ' +
+                  '.mr-board, .mr-row, .mr-thumb, .ext-card';
   var revealEls = [].slice.call(document.querySelectorAll(revealSel));
   if('IntersectionObserver' in window && !reduce){
     var io = new IntersectionObserver(function(entries){
@@ -4207,6 +4470,125 @@
   onScroll();
   window.addEventListener('load', function(){ measureSections(); onScroll(); });
   setTimeout(function(){ measureSections(); onScroll(); }, 600);
+})();
+</script>
+
+<!-- ============ 두비팀 화상회의실 : 복사·검색 ============ -->
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- 알림 토스트 ---- */
+  var toastEl = document.createElement('div');
+  toastEl.className = 'mr-toast';
+  toastEl.setAttribute('role', 'status');
+  toastEl.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toastEl);
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2800);
+  }
+
+  /* ---- 복사 (클립보드 API → 안 되면 예전 방식) ---- */
+  function legacyCopy(txt){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt).then(function(){ return true; }, function(){ return legacyCopy(txt); });
+    }
+    return Promise.resolve(legacyCopy(txt));
+  }
+
+  /* ---- 문구 두 가지 ---- */
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  var today = new Date();
+  var todayStr = today.getFullYear() + '년 ' + (today.getMonth() + 1) + '월 ' + today.getDate() + '일';
+
+  var inviteText =
+    '[두비ALL] 두비팀 화상회의 초대\n' +
+    '\n' +
+    '· 일시 : ' + todayStr + ' (  )시 (  )분\n' +
+    '· 회의 : 두비팀 화상회의실\n' +
+    '· 참석 : \n' +
+    '· 안건 : \n' +
+    '· 소요 : 약 (  )분\n' +
+    '· 입장 링크 : (Google Meet 새 회의에서 복사한 링크를 붙여 주세요)\n' +
+    '\n' +
+    '회의는 구글 미트에서 진행합니다. 링크를 누르면 바로 입장됩니다.';
+
+  var requestText =
+    '미쓰김, 두비팀 화상회의 예약과 기록을 부탁합니다.\n' +
+    '\n' +
+    '· 일시 : ' + todayStr + ' (  )시 (  )분\n' +
+    '· 참석 : \n' +
+    '· 안건 : \n' +
+    '· 소요 : 약 (  )분\n' +
+    '\n' +
+    '회의가 끝나면 아래 다섯 가지만 홈페이지 회의 이력에 올려 주세요.\n' +
+    '날짜·시작시간 / 주제 / 참석 인원 / 소요 시간 / 핵심 메시지 (보안 내용 제외)';
+
+  function bindCopy(id, body, okMsg){
+    var btn = document.getElementById(id);
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      copyText(body).then(function(ok){
+        if(ok){ toast(okMsg); }
+        else { toast('복사가 막혀 있습니다. 문구를 길게 눌러 직접 복사해 주세요.'); }
+      });
+    });
+  }
+  bindCopy('mrInviteBtn', inviteText, '초대 안내 문구를 복사했습니다. 메일·메신저에 붙여 넣으세요.');
+  bindCopy('mrRequestBtn', requestText, '예약·기록 요청 문구를 복사했습니다. 피클 채팅에 붙여 넣으세요.');
+
+  /* ---- 회의 이력 검색·연도 필터 ---- */
+  var list   = document.getElementById('mrList');
+  var search = document.getElementById('mrSearch');
+  var countEl= document.getElementById('mrCount');
+  var emptyEl= document.getElementById('mrEmpty');
+  if(!list) return;
+  var rows = [].slice.call(list.querySelectorAll('.mr-row'));
+  var chips= [].slice.call(document.querySelectorAll('.mr-chip'));
+  var year = 'all';
+
+  function applyFilter(){
+    var q = (search && search.value ? search.value : '').trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function(row){
+      var yOk = (year === 'all') || row.getAttribute('data-year') === year;
+      var tOk = !q || row.textContent.toLowerCase().indexOf(q) > -1;
+      var on  = yOk && tOk;
+      if(on){ row.removeAttribute('hidden'); shown++; }
+      else { row.setAttribute('hidden', ''); }
+    });
+    if(countEl) countEl.textContent = shown + '건';
+    if(emptyEl) emptyEl.hidden = shown > 0;
+  }
+
+  if(search) search.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      year = chip.getAttribute('data-year') || 'all';
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+  applyFilter();
 })();
 </script>
 </body>

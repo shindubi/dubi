@@ -410,7 +410,13 @@
   .letter p{ font-size:15px; color:var(--text); max-width:62ch; }
   .letter p + p{ margin-top:16px; }
   .letter p.soft{ color:var(--muted); }
-  .sign{ display:flex; align-items:center; gap:14px; margin-top:28px; padding-top:20px; border-top:1px solid var(--line); }
+  .sign{ display:flex; align-items:center; gap:14px; margin-top:28px; padding-top:20px; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .sign-hand{
+    margin:0 0 0 auto; padding:7px 12px; flex:none;
+    background:#FFFFFF; border-radius:10px;
+    box-shadow:0 1px 0 rgba(19,41,75,.06), 0 10px 22px -18px rgba(19,41,75,.55);
+  }
+  .sign-hand img{ display:block; width:clamp(118px,15vw,164px); height:auto; }
   .sign .seal{
     width:46px; height:46px; border-radius:50%; border:1.4px solid var(--accent); color:var(--accent);
     display:grid; place-items:center; font-family:var(--font-disp); font-size:12.5px; letter-spacing:.02em;
@@ -1820,6 +1826,9 @@
           <b>대표이사 신두비</b>
           <small>두비ALL · 2026. 12. 14</small>
         </div>
+        <figure class="sign-hand">
+          <img src="ceo_signature.png" alt="대표이사 신대균 자필 서명" width="760" height="329" loading="lazy" decoding="async">
+        </figure>
       </div>
     </div>
 

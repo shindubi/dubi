@@ -821,7 +821,7 @@
     border:1px solid var(--card-bd); border-radius:calc(var(--r) + 6px);
     background:#0B2340; box-shadow:var(--shadow);
   }
-  .cine video{ display:block; width:100%; height:clamp(208px,29vw,352px); object-fit:cover; object-position:50% 44%; background:#0B2340; }
+  .cine video, .cine .cine-motion{ display:block; width:100%; height:clamp(208px,29vw,352px); object-fit:cover; object-position:50% 44%; background:#0B2340; }
   .cine::after{
     content:""; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(180deg, rgba(6,15,28,.08) 0%, rgba(6,15,28,.28) 44%, rgba(6,15,28,.88) 100%);
@@ -2538,8 +2538,29 @@ https://shindubi.github.io/dubi/</div>
   var vid = document.getElementById('cineVideo');
   var vbtn = document.getElementById('cineToggle');
   var userPaused = false;
+
+  /* 동영상을 재생할 수 없는 화면(앱 내부 등)에서는 같은 장면의 움직이는 그림(webp)으로 바꿉니다. */
+  function useStillMotion(){
+    if(!vid || vid.getAttribute('data-fallback') === '1') return;
+    vid.setAttribute('data-fallback','1');
+    var img = document.createElement('img');
+    img.className = 'cine-motion';
+    img.src = 'dubi_motion.webp';
+    img.alt = '가산디지털단지 두비ALL 본부 건물이 천천히 다가오는 모습 (반복 재생)';
+    img.decoding = 'async';
+    vid.parentNode.insertBefore(img, vid);
+    vid.style.display = 'none';
+    if(vbtn) vbtn.style.display = 'none';
+  }
+
   if(vid){
     vid.muted = true;
+    var vsrc = vid.querySelector('source');
+    if(vsrc) vsrc.addEventListener('error', useStillMotion);
+    vid.addEventListener('error', useStillMotion);
+    window.setTimeout(function(){
+      if(vid.networkState === 3 || (vid.readyState === 0 && vid.error)) useStillMotion();
+    }, 3200);
     if(reduce){ try{ vid.pause(); }catch(e){} }
     if(vbtn){
       vbtn.addEventListener('click', function(){

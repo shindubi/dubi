@@ -1284,7 +1284,7 @@
     .brand .bt span{ font-size:8.4px; letter-spacing:.14em; }
   }
   .mr-grid{ display:grid; gap:18px; grid-template-columns:1fr; margin-top:22px; }
-  @media(min-width:960px){ .mr-grid{ grid-template-columns:1.02fr 1fr; align-items:start; } }
+  @media(min-width:960px){ .mr-grid{ grid-template-columns:1.02fr 1fr; align-items:stretch; } }
 
   .mr-left{ display:flex; flex-direction:column; gap:14px; min-width:0; }
   .mr-thumb{
@@ -1343,6 +1343,7 @@
   .mr-board{
     border:1px solid var(--card-bd); border-radius:var(--r); background:var(--card-bg);
     box-shadow:var(--card-sh); padding:clamp(16px,2.4vw,22px); min-width:0;
+    display:flex; flex-direction:column;
   }
   .mr-board-h{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
   .mr-board-h h3{ font-size:17.5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
@@ -1371,7 +1372,7 @@
   .mr-chip:hover{ border-color:var(--accent); }
   .mr-chip[aria-pressed="true"]{ background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
 
-  .mr-list{ margin-top:14px; display:flex; flex-direction:column; gap:9px; }
+  .mr-list{ margin-top:14px; display:flex; flex-direction:column; gap:9px; flex:1; }
   .mr-row{
     display:grid; grid-template-columns:66px 1fr; gap:13px;
     padding:13px; border:1px solid var(--line); border-radius:var(--r-sm);

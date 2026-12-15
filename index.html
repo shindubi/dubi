@@ -527,14 +527,6 @@
   /* 자료실 */
   .lib{ display:grid; gap:16px; grid-template-columns:1fr; }
   @media(min-width:900px){ .lib{ grid-template-columns:1.05fr .95fr; } }
-  .share-box{
-    border:1px solid var(--card-bd); border-radius:var(--r); background:var(--card-bg);
-    padding:22px 20px; box-shadow:var(--card-sh);
-  }
-  .share-box h3{ font-size:17px; margin-bottom:10px; }
-  .share-box ol{ margin:10px 0 0; padding-left:18px; font-size:13.6px; color:var(--muted); }
-  .share-box ol li{ margin-top:7px; }
-  .share-box ol li b{ color:var(--text); font-weight:600; }
   .copyarea{
     margin-top:16px; border:1px dashed var(--line); border-radius:var(--r-sm);
     background:var(--bg-2); padding:14px; font-size:13px; color:var(--text); white-space:pre-wrap; line-height:1.7;
@@ -1348,7 +1340,6 @@
         </button>
         <div class="dropdown">
           <a href="#lib">매뉴얼 v1.2 요약</a>
-          <a href="#share">공유 안내</a>
           <a href="#request">총괄실장에게 요청</a>
         </div>
       </div>
@@ -1420,7 +1411,6 @@
     <button>자료실<span class="cv">⌄</span></button>
     <div class="m-sub">
       <a href="#lib">매뉴얼 v1.2 요약</a>
-      <a href="#share">공유 안내</a>
       <a href="#request">총괄실장에게 요청</a>
     </div>
   </div>
@@ -3264,55 +3254,6 @@
   </div>
 </section>
 
-<!-- ============ 공유 안내 ============ -->
-<section class="band" id="share">
-  <div class="wrap">
-    <span class="eyebrow">공유 안내</span>
-    <h2 class="h-sec">가족과 동료에게 알리는 방법</h2>
-    <p class="lead">이 페이지는 앱 안에서도 열리고, 웹 주소로도 열립니다. 보내는 방법은 세 가지입니다.</p>
-
-    <div class="lib" style="margin-top:24px">
-      <div class="share-box">
-        <h3>1. 웹 주소 그대로 보내기</h3>
-        <p style="font-size:13.6px;color:var(--muted)">아래 표준 주소를 복사해 카톡·문자로 보내면, 받는 사람은 앱 설치 없이 브라우저에서 바로 봅니다.</p>
-        <div class="copyarea" id="webUrl">https://shindubi.github.io/dubi/</div>
-        <div class="copyrow">
-          <button class="mini-btn solid" data-copy="webUrl" type="button">주소 복사</button>
-          <span class="copied" data-msg="webUrl">복사했습니다</span>
-        </div>
-
-        <h3 style="margin-top:24px">2. 보기 전용 링크 (앱 안)</h3>
-        <p style="font-size:13.6px;color:var(--muted)">앱에서 연 화면은 위쪽 <b>⋯</b> 메뉴의 <b>공유</b>에서 <b>보기 전용 링크</b>를 켜면 주소가 생깁니다. 그 주소는 처음 연 시점의 내용을 보여 주고, 링크로 연 화면에서는 아무것도 저장되지 않습니다.</p>
-        <ol>
-          <li>화면 위쪽 <b>⋯</b> 메뉴를 엽니다</li>
-          <li><b>공유</b>에서 <b>보기 전용 링크</b>를 켭니다</li>
-          <li>생긴 주소를 복사해 보냅니다</li>
-        </ol>
-
-        <h3 style="margin-top:22px">3. 함께 보기 초대 (앱 안)</h3>
-        <p style="font-size:13.6px;color:var(--muted)">피클을 쓰는 가족·동료를 초대합니다. 초대를 받은 사람은 같은 화면을 함께 보게 되고, 보기만 하도록 초대할 수도 있습니다.</p>
-      </div>
-
-      <div class="share-box">
-        <h3>카톡에 붙일 문구</h3>
-        <p style="font-size:13.6px;color:var(--muted)">아래 문구를 복사해 주소와 함께 보내시면 됩니다.</p>
-        <div class="copyarea" id="shareText">2026년 12월 14일, 작은 팀 하나를 만들었습니다.
-
-이름은 「두비ALL」입니다. 국방·공공 AI 데이터센터 ISP·ISMP 컨설팅을 하고, 사람 팀과 AI 7팀이 한 몸으로 움직입니다.
-
-회사 소개와 조직도, 그동안 해 둔 일을 한 페이지에 정리해 두었습니다. 시간 되실 때 한 번 봐 주세요.
-
-https://shindubi.github.io/dubi/</div>
-        <div class="copyrow">
-          <button class="mini-btn solid" data-copy="shareText" type="button">문구 선택·복사</button>
-          <span class="copied" data-msg="shareText">복사했습니다</span>
-        </div>
-        <p class="note" style="margin-top:14px">웹 주소는 언제든 열립니다. 앱 안의 보기 전용 링크는 <b>⋯ → 공유</b>를 켠 뒤에 생깁니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ 바로 요청 ============ -->
 <section class="band" id="request">
   <div class="wrap">
@@ -3881,7 +3822,7 @@ https://shindubi.github.io/dubi/</div>
     ['org','org-ai','org-human','org-scribe'],
     ['killer','sop','reinforce','roadmap'],
     ['ref-doc','ref-year','dashboard'],
-    ['lib','share','request'],
+    ['lib','request'],
     ['gallery']
   ];
   var secPos = [];
@@ -3924,8 +3865,8 @@ https://shindubi.github.io/dubi/</div>
 
   /* ---------- 스크롤 등장 ---------- */
   var revealSel = '.h-sec, .lead, .card, .step, .node, .branch, .pill, .gal-item, .sum-cell, .tl-item, .kpi-cell, ' +
-                  '.photo-plate figure, .logo-plate, .letter, .ceo-card, .share-box, .req-box, ' +
-                  '.tbl-wrap, .cine, .filt, .band-line, .copyarea, .rex-now, .rex-group, .vz-quote, .vz-rev, .ch-card';
+                  '.photo-plate figure, .logo-plate, .letter, .ceo-card, .req-box, ' +
+                  '.tbl-wrap, .cine, .filt, .band-line, .rex-now, .rex-group, .vz-quote, .vz-rev, .ch-card';
   var revealEls = [].slice.call(document.querySelectorAll(revealSel));
   if('IntersectionObserver' in window && !reduce){
     var io = new IntersectionObserver(function(entries){

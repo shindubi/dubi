@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>두비ALL · AI 에이전트 실무 본부</title>
 <meta name="description" content="두비ALL — 사람 팀과 5대 AI가 한 몸으로 움직이는 국방·공공 AI ISP/ISMP 전문 그룹. 회사 소개, 조직도, 5대 킬러 전략, 실적 레퍼런스.">
-<meta name="theme-color" content="#06182E">
+<meta name="theme-color" content="#FAF7F2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <style>
   /* ==========================================================
      두비ALL 홈페이지 · 3개 시안 토큰
-     기본 활성 = 1안 · 오션 사파이어 입체형
+     기본 활성 = 2안 · 아이보리 웜화이트 & 네이비
      ========================================================== */
   :root{
     --font-read: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", sans-serif;
@@ -24,7 +24,7 @@
     --nav-h: 68px;
   }
 
-  /* ---------- 1안 · 오션 사파이어 입체형 (기본) ---------- */
+  /* ---------- 1안 · 오션 사파이어 입체형 ---------- */
   body[data-theme="a"]{
     --bg:#06182E;
     --bg-2:#04101F;
@@ -51,7 +51,7 @@
     --grid-line:rgba(126,178,232,.065);
     --seal-bg:rgba(230,199,122,.10);
   }
-  /* ---------- 2안 · 아이보리 웜화이트 & 네이비 ---------- */
+  /* ---------- 2안 · 아이보리 웜화이트 & 네이비 (기본) ---------- */
   body[data-theme="b"]{
     --bg:#FAF7F2;
     --bg-2:#F2EDE4;
@@ -616,15 +616,15 @@
   }
 </style>
 </head>
-<body data-theme="a">
+<body data-theme="b">
 
 <!-- ============ 상단 시안 전환 바 ============ -->
 <div class="switchbar" role="group" aria-label="홈페이지 시안 전환">
   <div class="wrap">
     <span class="sb-label">시안</span>
     <div class="sb-set">
-      <button class="sb-btn" data-set="a" aria-pressed="true"><i class="dot"></i>1안 · 오션 사파이어</button>
-      <button class="sb-btn" data-set="b" aria-pressed="false"><i class="dot"></i>2안 · 아이보리 네이비</button>
+      <button class="sb-btn" data-set="a" aria-pressed="false"><i class="dot"></i>1안 · 오션 사파이어</button>
+      <button class="sb-btn" data-set="b" aria-pressed="true"><i class="dot"></i>2안 · 아이보리 네이비</button>
       <button class="sb-btn" data-set="c" aria-pressed="false"><i class="dot"></i>3안 · 차콜 에메랄드</button>
     </div>
     <span class="sb-right">설립 2026. 12. 14 · 두비ALL</span>
@@ -1302,7 +1302,7 @@ https://shindubi.github.io/dubi/</div>
       </div>
       <div class="req-box" style="border-color:var(--line);background:var(--surface)">
         <h3>문구·디자인 수정 요청</h3>
-        <p>취임사 문장, 조직도 구성, 시안 색을 바꾸고 싶을 때 보내시면 됩니다. 지금 기본 시안은 <b>1안 · 오션 사파이어</b>입니다.</p>
+        <p>취임사 문장, 조직도 구성, 시안 색을 바꾸고 싶을 때 보내시면 됩니다. 지금 기본 시안은 <b>2안 · 아이보리 웜화이트 &amp; 네이비</b>입니다.</p>
         <a class="req-link alt" href="prompt:두비ALL 홈페이지의 문구와 디자인을 수정해 주세요.">
           <span>수정 요청 보내기</span><span class="q">prompt:</span>
         </a>
@@ -1335,8 +1335,8 @@ https://shindubi.github.io/dubi/</div>
 (function(){
   var body = document.body;
 
-  /* ---- 시안 전환 (기본 = 1안 · 오션 사파이어) ---- */
-  var DEFAULT_THEME = 'a';
+  /* ---- 시안 전환 (기본 = 2안 · 아이보리 웜화이트 & 네이비) ---- */
+  var DEFAULT_THEME = 'b';
   var THEMES = ['a','b','c'];
   var colors = { a:'#06182E', b:'#FAF7F2', c:'#0E1412' };
   var btns = document.querySelectorAll('.sb-btn');

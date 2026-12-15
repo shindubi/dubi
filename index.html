@@ -610,6 +610,98 @@
   }
   .to-top.on{ opacity:1; pointer-events:auto; }
 
+  /* ---------- 대표 초상 (취임사 옆) ---------- */
+  .letter-grid{ display:grid; gap:18px; grid-template-columns:1fr; align-items:start; margin-top:24px; }
+  @media(min-width:940px){ .letter-grid{ grid-template-columns:minmax(0,1fr) 292px; gap:22px; } }
+  .ceo-card{
+    background:var(--card-bg); border:1px solid var(--card-bd); border-radius:var(--r);
+    box-shadow:var(--card-sh); overflow:hidden;
+  }
+  .ceo-card .ph{ background:var(--surface-2); }
+  .ceo-card .ph img{ display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 8%; }
+  .ceo-card .who{ padding:14px 16px 17px; border-top:1px solid var(--line); }
+  .ceo-card .who b{ display:block; font-family:var(--font-disp); font-size:16.5px; }
+  .ceo-card .who span{ display:block; font-size:11px; letter-spacing:.14em; color:var(--accent); font-weight:700; margin-top:4px; text-transform:uppercase; }
+  .ceo-card .who p{ font-size:12.6px; color:var(--muted); margin-top:9px; line-height:1.62; }
+  @media(max-width:939px){
+    .ceo-card{ display:grid; grid-template-columns:126px minmax(0,1fr); }
+    .ceo-card .ph img{ aspect-ratio:1/1; height:100%; object-position:50% 12%; }
+    .ceo-card .who{ border-top:0; border-left:1px solid var(--line); display:flex; flex-direction:column; justify-content:center; }
+    .ceo-card .who p{ margin-top:6px; }
+  }
+
+  /* ---------- 본부 사진 플레이트 ---------- */
+  .photo-plate{ display:grid; gap:14px; grid-template-columns:1fr; margin-top:18px; }
+  @media(min-width:760px){ .photo-plate{ grid-template-columns:1.32fr 1fr; } }
+  .photo-plate figure{
+    margin:0; position:relative; overflow:hidden; border-radius:var(--r);
+    border:1px solid var(--card-bd); box-shadow:var(--card-sh); background:var(--surface-2);
+  }
+  .photo-plate img{ display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
+  .photo-plate figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding:30px 14px 12px;
+    background:linear-gradient(180deg, transparent, rgba(6,14,26,.82)); color:#fff; font-size:12px;
+  }
+  .photo-plate figcaption b{ display:block; font-size:13.5px; font-weight:700; margin-bottom:2px; }
+
+  /* ---------- 현장 갤러리 ---------- */
+  .gal-tabs{
+    display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; min-width:0;
+    margin:20px 0 14px; padding:2px 0 8px;
+  }
+  .gal-tabs::-webkit-scrollbar{ display:none; }
+  .gal-tab{
+    flex:none; padding:8px 14px; border-radius:999px; white-space:nowrap;
+    border:1px solid var(--line); background:var(--surface);
+    font-size:13px; font-weight:600; color:var(--muted); transition:.16s ease;
+  }
+  .gal-tab:hover{ color:var(--text); border-color:var(--accent); }
+  .gal-tab[aria-selected="true"]{
+    background:var(--accent); border-color:var(--accent); color:var(--on-accent);
+  }
+  .gal-count{ font-size:11px; font-weight:700; opacity:.8; margin-left:5px; }
+  .gal-grid{ display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media(min-width:680px){ .gal-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } }
+  @media(min-width:1000px){ .gal-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  .gal-item{
+    margin:0; position:relative; cursor:zoom-in; overflow:hidden;
+    border:1px solid var(--card-bd); border-radius:var(--r-sm);
+    background:var(--surface); box-shadow:var(--card-sh);
+  }
+  .gal-item[hidden]{ display:none; }
+  .gal-item img{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .4s ease; }
+  .gal-item:hover img, .gal-item:focus-visible img{ transform:scale(1.04); }
+  .gal-item:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .gal-item figcaption{ padding:9px 11px 11px; }
+  .gal-item figcaption b{ display:block; font-size:10px; letter-spacing:.11em; color:var(--accent); font-weight:800; text-transform:uppercase; }
+  .gal-item figcaption span{ display:block; font-size:12.2px; color:var(--text); margin-top:3px; line-height:1.45; }
+  @media(min-width:680px){ .gal-item figcaption span{ font-size:12.8px; } }
+  .gal-empty{ font-size:13.5px; color:var(--muted); padding:16px 0; }
+
+  /* ---------- 라이트박스 ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:120; display:none;
+    background:rgba(6,12,22,.93);
+    -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+  }
+  .lightbox.on{ display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; }
+  .lightbox img{
+    max-width:min(94vw,1180px); max-height:74vh; border-radius:10px;
+    object-fit:contain; box-shadow:0 30px 70px -30px #000;
+  }
+  .lb-cap{ margin-top:14px; text-align:center; color:#fff; max-width:min(92vw,760px); }
+  .lb-cap b{ display:block; font-size:10.5px; letter-spacing:.16em; color:#E6C77A; text-transform:uppercase; }
+  .lb-cap span{ display:block; font-size:14px; margin-top:5px; line-height:1.5; }
+  .lb-btn{
+    position:absolute; width:44px; height:44px; border-radius:50%;
+    background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.24);
+    display:grid; place-items:center; font-size:22px; line-height:1; transition:.16s ease;
+  }
+  .lb-btn:hover{ background:rgba(255,255,255,.28); }
+  .lb-close{ top:14px; right:14px; font-size:24px; }
+  .lb-prev{ left:10px; top:50%; transform:translateY(-50%); }
+  .lb-next{ right:10px; top:50%; transform:translateY(-50%); }
+
   @media(prefers-reduced-motion:reduce){
     *{ transition:none !important; animation:none !important; }
     html{ scroll-behavior:auto; }
@@ -695,6 +787,19 @@
           <a href="#request">총괄실장에게 요청</a>
         </div>
       </div>
+      <div class="mi" data-menu>
+        <button class="nav-link" aria-expanded="false">갤러리
+          <svg class="cv" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+        <div class="dropdown">
+          <a href="#gallery" data-gal="all">현장 갤러리 <small>2026년 사진 14장</small></a>
+          <a href="#gallery" data-gal="office">오피스 · 본부</a>
+          <a href="#gallery" data-gal="navy">국방 · 해군본부</a>
+          <a href="#gallery" data-gal="seminar">세미나 · 포럼</a>
+          <a href="#gallery" data-gal="dinner">교류 · 만찬</a>
+          <a href="#gallery" data-gal="ceo">대표 · 커리어</a>
+        </div>
+      </div>
     </nav>
 
     <button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mpanel">
@@ -745,6 +850,17 @@
       <a href="#lib">매뉴얼 v1.2 요약</a>
       <a href="#share">공유 안내</a>
       <a href="#request">총괄실장에게 요청</a>
+    </div>
+  </div>
+  <div class="m-group">
+    <button>갤러리<span class="cv">⌄</span></button>
+    <div class="m-sub">
+      <a href="#gallery" data-gal="all">현장 갤러리 전체</a>
+      <a href="#gallery" data-gal="office">오피스 · 본부</a>
+      <a href="#gallery" data-gal="navy">국방 · 해군본부</a>
+      <a href="#gallery" data-gal="seminar">세미나 · 포럼</a>
+      <a href="#gallery" data-gal="dinner">교류 · 만찬</a>
+      <a href="#gallery" data-gal="ceo">대표 · 커리어</a>
     </div>
   </div>
 </div>
@@ -804,7 +920,8 @@
   <div class="wrap">
     <span class="eyebrow">대표이사 취임사</span>
     <h2 class="h-sec">작은 팀 하나로 시작합니다</h2>
-    <div class="letter" style="margin-top:24px">
+    <div class="letter-grid">
+    <div class="letter">
       <div class="lh">
         <h3>세 가지만 주시면, 완성본 하나가 나옵니다</h3>
         <span>Message · 2026. 12</span>
@@ -821,6 +938,18 @@
           <small>두비ALL · 2026. 12. 14</small>
         </div>
       </div>
+    </div>
+
+    <aside class="ceo-card" aria-label="대표이사 소개">
+      <div class="ph">
+        <img src="photo_ceo_portrait.jpg" alt="두비ALL 대표이사 신두비 정장 프로필" width="435" height="900" loading="lazy" decoding="async">
+      </div>
+      <div class="who">
+        <b>대표이사 신두비</b>
+        <span>국방 · 안보 · AI 사업기획</span>
+        <p>서른네 해를 해군에서 보냈습니다. 전역 뒤에는 방산 컨설팅과 대외협력으로 일해 왔고, 지금은 국방·공공의 AI 데이터 사업을 돕습니다.</p>
+      </div>
+    </aside>
     </div>
   </div>
 </section>
@@ -854,6 +983,19 @@
         <tr><th>운영 기준</th><td>「두비ALL」 ISP·ISMP AI 협업 조직 운영 매뉴얼 Ver 1.2 (2026. 12. 14)</td></tr>
         <tr><th>문서 등급</th><td>매뉴얼·사업 산출물은 내부용(비공개) — 외부 AI·외부인 전송 금지</td></tr>
       </table>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 12px" id="office">본부 · 오피스</h3>
+    <p class="lead" style="font-size:14px">가산디지털단지에 사무실을 두고 있습니다. 회의는 사무실과 화상으로, 현장은 국방·공공 기관에서 뛰었습니다.</p>
+    <div class="photo-plate">
+      <figure>
+        <img src="photo_office_exterior.jpg" alt="가산디지털단지에 있는 본부 건물 외관" loading="lazy" decoding="async">
+        <figcaption><b>가산디지털단지 본부</b>사무실이 있는 건물 — 2026. 6.</figcaption>
+      </figure>
+      <figure>
+        <img src="photo_office_workstation.jpg" alt="사무실 안 3면 모니터 작업 책상" loading="lazy" decoding="async">
+        <figcaption><b>오피스 안</b>3면 모니터 작업 데스크 — 2026. 8.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1173,6 +1315,83 @@
   </div>
 </section>
 
+<!-- ============ 현장 갤러리 ============ -->
+<section class="band" id="gallery">
+  <div class="wrap">
+    <span class="eyebrow">현장 갤러리</span>
+    <h2 class="h-sec">2026년, 다닌 자리들</h2>
+    <p class="lead">구글 포토 「두비all」 앨범에 모아 둔 2026년 사진 14장입니다. 용도별로 골라 보고, 사진을 누르면 크게 볼 수 있습니다.</p>
+
+    <div class="gal-tabs" role="tablist" aria-label="갤러리 분류">
+      <button class="gal-tab" type="button" role="tab" data-cat="all" aria-selected="true">전체<span class="gal-count">14</span></button>
+      <button class="gal-tab" type="button" role="tab" data-cat="office" aria-selected="false">오피스 · 본부<span class="gal-count">6</span></button>
+      <button class="gal-tab" type="button" role="tab" data-cat="navy" aria-selected="false">국방 · 해군본부<span class="gal-count">2</span></button>
+      <button class="gal-tab" type="button" role="tab" data-cat="seminar" aria-selected="false">세미나 · 포럼<span class="gal-count">3</span></button>
+      <button class="gal-tab" type="button" role="tab" data-cat="dinner" aria-selected="false">교류 · 만찬<span class="gal-count">1</span></button>
+      <button class="gal-tab" type="button" role="tab" data-cat="ceo" aria-selected="false">대표 · 커리어<span class="gal-count">2</span></button>
+    </div>
+
+    <div class="gal-grid" id="galGrid">
+      <figure class="gal-item" data-cat="office" tabindex="0" role="button" aria-label="사진 크게 보기: 해군 AI데이터센터 ISP 사업 회의">
+        <img src="photo_meeting_0508.jpg" alt="회의실에서 해군 AI-X데이터센터 ISP 사업 안건을 화면에 띄우고 회의하는 모습" loading="lazy" decoding="async">
+        <figcaption><b>오피스 · 본부</b><span>5월 · 해군 AI데이터센터 ISP 사업 회의</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="seminar" tabindex="0" role="button" aria-label="사진 크게 보기: SAC 2026 컨퍼런스 참석">
+        <img src="photo_sac_audience.jpg" alt="SAC 2026 컨퍼런스장 객석에 앉아 발표를 듣는 모습" loading="lazy" decoding="async">
+        <figcaption><b>세미나 · 포럼</b><span>5월 · SAC 2026 컨퍼런스 참석</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="seminar" tabindex="0" role="button" aria-label="사진 크게 보기: SAC 2026 발표 슬라이드">
+        <img src="photo_sac_slide.jpg" alt="SAC 2026 발표장의 제조 도메인 특화 AI 에이전트 플랫폼 슬라이드" loading="lazy" decoding="async">
+        <figcaption><b>세미나 · 포럼</b><span>5월 · SAC 2026 발표 — 제조 도메인 AI 에이전트 플랫폼</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="seminar" tabindex="0" role="button" aria-label="사진 크게 보기: SAC 2026 발표 무대">
+        <img src="photo_sac_stage.jpg" alt="SAC 2026 무대에서 NIPA AI기반 기록정보 검색 솔루션을 발표하는 모습" loading="lazy" decoding="async">
+        <figcaption><b>세미나 · 포럼</b><span>5월 · SAC 2026 발표 무대</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="ceo" tabindex="0" role="button" aria-label="사진 크게 보기: 대표의 직업 초상">
+        <img src="photo_ceo_casual.jpg" alt="빨간 스웨터를 입고 아이패드에 그림을 그리는 대표의 모습" loading="lazy" decoding="async">
+        <figcaption><b>대표 · 커리어</b><span>6월 · 대표의 작업 — 아이패드 드로잉</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="office" tabindex="0" role="button" aria-label="사진 크게 보기: 화상회의">
+        <img src="photo_meeting_video.jpg" alt="화상회의 화면을 띄워 놓고 회의하는 사무실 풍경" loading="lazy" decoding="async">
+        <figcaption><b>오피스 · 본부</b><span>6월 · 화상회의로 연 정기 회의</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="office" tabindex="0" role="button" aria-label="사진 크게 보기: 사무실 작업 데스크">
+        <img src="photo_office_desk.jpg" alt="사무실 안 컴퓨터 책상 앞에 선 모습" loading="lazy" decoding="async">
+        <figcaption><b>오피스 · 본부</b><span>6월 · 사무실 작업 데스크</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="office" tabindex="0" role="button" aria-label="사진 크게 보기: 가산디지털단지 본부 건물">
+        <img src="photo_office_exterior.jpg" alt="가산디지털단지 본부 건물 외관" loading="lazy" decoding="async">
+        <figcaption><b>오피스 · 본부</b><span>6월 · 가산디지털단지 본부 건물</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="navy" tabindex="0" role="button" aria-label="사진 크게 보기: 해군기 앞 기념 촬영">
+        <img src="photo_navy_flags.jpg" alt="태극기와 해군기 앞에서 기념 촬영한 모습" loading="lazy" decoding="async">
+        <figcaption><b>국방 · 해군본부</b><span>7월 · 해군기·태극기 앞 기념 촬영</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="office" tabindex="0" role="button" aria-label="사진 크게 보기: 3면 모니터 작업 환경">
+        <img src="photo_office_workstation.jpg" alt="3면 모니터와 노트북을 놓고 일하는 책상" loading="lazy" decoding="async">
+        <figcaption><b>오피스 · 본부</b><span>8월 · 3면 모니터 작업 환경</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="dinner" tabindex="0" role="button" aria-label="사진 크게 보기: 만찬 자리">
+        <img src="photo_dinner_group.jpg" alt="식당에서 여러 사람이 함께 식사하며 기념 촬영한 모습" loading="lazy" decoding="async">
+        <figcaption><b>교류 · 만찬</b><span>8월 · 만찬 자리에서</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="office" tabindex="0" role="button" aria-label="사진 크게 보기: AI 협업 작업 규칙 화면">
+        <img src="photo_ai_workflow.jpg" alt="AI 협업 도구의 작업 규칙을 정리한 화면" loading="lazy" decoding="async">
+        <figcaption><b>오피스 · 본부</b><span>9월 · AI 협업 작업 규칙 정리 화면</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="ceo" tabindex="0" role="button" aria-label="사진 크게 보기: 대표 정장 프로필">
+        <img src="photo_ceo_portrait.jpg" alt="감남색 정장에 노란 넥타이를 맨 대표의 정장 프로필" loading="lazy" decoding="async">
+        <figcaption><b>대표 · 커리어</b><span>11월 · 정장 프로필</span></figcaption>
+      </figure>
+      <figure class="gal-item" data-cat="navy" tabindex="0" role="button" aria-label="사진 크게 보기: 해군사이버작전전대 방문">
+        <img src="photo_navy_cyber.jpg" alt="해군사이버작전전대 표지판 앞에 설치된 태극기와 해군기" loading="lazy" decoding="async">
+        <figcaption><b>국방 · 해군본부</b><span>12월 · 해군사이버작전전대 방문</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 자료실 ============ -->
 <section class="band" id="lib">
   <div class="wrap">
@@ -1331,6 +1550,15 @@ https://shindubi.github.io/dubi/</div>
 
 <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
 
+<!-- 사진 확대 보기 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" aria-hidden="true">
+  <button class="lb-btn lb-close" type="button" aria-label="닫기">×</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="이전 사진">‹</button>
+  <img id="lbImg" alt="">
+  <div class="lb-cap"><b id="lbCat"></b><span id="lbText"></span></div>
+  <button class="lb-btn lb-next" type="button" aria-label="다음 사진">›</button>
+</div>
+
 <script>
 (function(){
   var body = document.body;
@@ -1441,6 +1669,75 @@ https://shindubi.github.io/dubi/</div>
       flash(msg);
     });
   });
+
+  /* ---- 현장 갤러리 : 분류 필터 + 확대 보기 ---- */
+  var galTabs = document.querySelectorAll('.gal-tab');
+  var galAll  = document.querySelectorAll('.gal-item');
+  var galView = [];
+  var galIdx  = 0;
+
+  function galFilter(cat){
+    galView = [];
+    Array.prototype.forEach.call(galAll, function(it){
+      var on = (cat === 'all') || (it.getAttribute('data-cat') === cat);
+      if(on){ it.removeAttribute('hidden'); galView.push(it); }
+      else { it.setAttribute('hidden', ''); }
+    });
+    Array.prototype.forEach.call(galTabs, function(t){
+      t.setAttribute('aria-selected', t.getAttribute('data-cat') === cat ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(galTabs, function(t){
+    t.addEventListener('click', function(){ galFilter(t.getAttribute('data-cat')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-gal]'), function(a){
+    a.addEventListener('click', function(){ galFilter(a.getAttribute('data-gal')); });
+  });
+
+  var lb     = document.getElementById('lightbox');
+  var lbImg  = document.getElementById('lbImg');
+  var lbCat  = document.getElementById('lbCat');
+  var lbText = document.getElementById('lbText');
+
+  function galShow(i){
+    if(!galView.length) return;
+    galIdx = (i + galView.length) % galView.length;
+    var it  = galView[galIdx];
+    var img = it.querySelector('img');
+    var cap = it.querySelector('figcaption');
+    lbImg.setAttribute('src', img.getAttribute('src'));
+    lbImg.setAttribute('alt', img.getAttribute('alt') || '');
+    lbCat.textContent  = cap && cap.querySelector('b') ? cap.querySelector('b').textContent : '';
+    lbText.textContent = cap && cap.querySelector('span') ? cap.querySelector('span').textContent : '';
+  }
+  function galOpen(it){
+    var i = galView.indexOf(it);
+    if(i < 0){ galFilter('all'); i = galView.indexOf(it); }
+    galShow(i);
+    lb.classList.add('on');
+    lb.setAttribute('aria-hidden', 'false');
+  }
+  function galClose(){
+    lb.classList.remove('on');
+    lb.setAttribute('aria-hidden', 'true');
+  }
+  Array.prototype.forEach.call(galAll, function(it){
+    it.addEventListener('click', function(){ galOpen(it); });
+    it.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); galOpen(it); }
+    });
+  });
+  document.querySelector('.lb-close').addEventListener('click', galClose);
+  document.querySelector('.lb-prev').addEventListener('click', function(){ galShow(galIdx - 1); });
+  document.querySelector('.lb-next').addEventListener('click', function(){ galShow(galIdx + 1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) galClose(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') galClose();
+    if(e.key === 'ArrowLeft') galShow(galIdx - 1);
+    if(e.key === 'ArrowRight') galShow(galIdx + 1);
+  });
+  galFilter('all');
 
 })();
 </script>

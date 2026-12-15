@@ -762,6 +762,21 @@
   .lb-close{ top:14px; right:14px; font-size:24px; }
   .lb-prev{ left:10px; top:50%; transform:translateY(-50%); }
   .lb-next{ right:10px; top:50%; transform:translateY(-50%); }
+  /* 라이트박스 · 유튜브 활동 영상 */
+  .lb-yt{ display:flex; flex-direction:column; align-items:center; gap:11px; width:min(92vw,940px); }
+  .lb-yt[hidden]{ display:none; }
+  .lb-yt-frame{
+    position:relative; width:100%; aspect-ratio:16/9; overflow:hidden;
+    border-radius:12px; background:#000; box-shadow:0 30px 80px -30px rgba(0,0,0,.9);
+  }
+  .lb-yt-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+  .lb-yt-bar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px; }
+  .lb-yt-bar a{
+    display:inline-flex; align-items:center; gap:6px; padding:9px 17px; border-radius:999px;
+    background:#F3E4BE; color:#0B2340; font-size:13px; font-weight:800;
+  }
+  .lb-yt-bar a:hover{ background:#fff; }
+  .lb-yt-bar span{ font-size:11.6px; color:rgba(255,255,255,.72); }
 
   /* ==========================================================
      동적 모션 · 구간별 인터랙션 (2안 · 아이보리 웜화이트 & 네이비)
@@ -1616,7 +1631,7 @@
         <div class="dropdown">
           <a href="#gallery" data-gal="all">활동 갤러리 <small>사진 14장 · 영상 3</small></a>
           <a href="#gallery" data-gal="photo">사진 전체 <small>14장 전수</small></a>
-          <a href="#gallery" data-gal="video">영상 <small>1편 + 예정 2</small></a>
+          <a href="#gallery" data-gal="video">활동 영상 <small>1편 + 예정 2</small></a>
           <a href="#gallery" data-gal="office">본부 · 사무실</a>
           <a href="#gallery" data-gal="navy">국방 · 해군본부</a>
           <a href="#gallery" data-gal="seminar">세미나 · 포럼</a>
@@ -1698,7 +1713,7 @@
     <div class="m-sub">
       <a href="#gallery" data-gal="all">활동 갤러리 전체</a>
       <a href="#gallery" data-gal="photo">사진 전체 (14장)</a>
-      <a href="#gallery" data-gal="video">영상 (1편 + 예정 2)</a>
+      <a href="#gallery" data-gal="video">활동 영상 (1편 + 예정 2)</a>
       <a href="#gallery" data-gal="office">본부 · 사무실</a>
       <a href="#gallery" data-gal="navy">국방 · 해군본부</a>
       <a href="#gallery" data-gal="seminar">세미나 · 포럼</a>
@@ -3328,12 +3343,12 @@
   <div class="wrap">
     <span class="eyebrow">두비ALL 사이버 전사 · 활동 갤러리</span>
     <h2 class="h-sec">2026년, 두비ALL이 다녀온 자리</h2>
-    <p class="lead">구글 포토 「두비all」 앨범의 2026년 사진 <b>14장을 한 장도 빼지 않고</b> 모두 올렸습니다. 한 장마다 제목·날짜·설명을 붙였고, 용도별로 골라 보거나 사진을 눌러 크게 볼 수 있습니다. 한 페이지에 <b>9장씩</b> 담았으니, 좌우로 넘겨 보십시오. 영상 자리도 함께 만들어 두어, 활동 영상이 생기는 대로 같은 격자에 바로 붙습니다.</p>
+    <p class="lead">구글 포토 「두비all」 앨범의 2026년 사진 <b>14장을 한 장도 빼지 않고</b> 모두 올렸습니다. 한 장마다 제목·날짜·설명을 붙였고, 용도별로 골라 보거나 사진을 눌러 크게 볼 수 있습니다. 한 페이지에 <b>9장씩</b> 담았으니, 좌우로 넘겨 보십시오. <b>활동 영상</b> 1호는 유튜브에 올린 뮤직비디오로 바로 이어지고, 앞으로 올라올 영상 자리도 함께 만들어 두었습니다.</p>
 
     <div class="gal-tabs" role="tablist" aria-label="갤러리 분류">
       <button class="gal-tab" type="button" role="tab" data-cat="all" aria-selected="true">전체<span class="gal-count">17</span></button>
       <button class="gal-tab" type="button" role="tab" data-cat="photo" aria-selected="false">사진 전체<span class="gal-count">14</span></button>
-      <button class="gal-tab" type="button" role="tab" data-cat="video" aria-selected="false">영상<span class="gal-count">3</span></button>
+      <button class="gal-tab" type="button" role="tab" data-cat="video" aria-selected="false">활동 영상<span class="gal-count">3</span></button>
       <button class="gal-tab" type="button" role="tab" data-cat="office" aria-selected="false">본부 · 사무실<span class="gal-count">6</span></button>
       <button class="gal-tab" type="button" role="tab" data-cat="navy" aria-selected="false">국방 · 해군본부<span class="gal-count">2</span></button>
       <button class="gal-tab" type="button" role="tab" data-cat="seminar" aria-selected="false">세미나 · 포럼<span class="gal-count">3</span></button>
@@ -3483,25 +3498,28 @@
           <span class="gplay" aria-hidden="true">▶</span>
         </div>
         <figcaption>
-          <span class="gcat">영상 · 본부</span>
+          <span class="gcat">활동 영상 · 본부</span>
           <b>본부 건물 모션 영상</b>
           <span class="gdate">2026. 6. · 10초 루프 · 무음</span>
           <span class="gdesc">본부 건물 사진에 AI 모션을 입혀 10초 반복으로 만들었습니다.</span>
         </figcaption>
       </figure>
-      <figure class="gal-item gal-video is-soon" data-cat="video" data-type="soon" aria-label="영상 자리: 현장 활동 영상 (업로드 예정)">
-        <div class="gmedia soon"><span>영상 자리 · 업로드 예정</span></div>
+      <figure class="gal-item gal-video" data-cat="video" data-type="video" data-yt="FEK2YvhUufY" tabindex="0" role="button" aria-label="영상 보기: 조선 힙합 MV — 두비ALL 활동 영상 1호">
+        <div class="gmedia">
+          <img src="activity_video_1.jpg" alt="조선 힙합 MV — 두비ALL 활동 영상 1호 유튜브 썸네일" loading="lazy" decoding="async">
+          <span class="gplay" aria-hidden="true">▶</span>
+        </div>
         <figcaption>
-          <span class="gcat">영상 · 예정</span>
-          <b>현장 활동 영상</b>
-          <span class="gdate">업로드 예정</span>
-          <span class="gdesc">현장 방문·강연 영상이 올라오면 이 자리에 그대로 붙습니다.</span>
+          <span class="gcat">활동 영상 · 유튜브</span>
+          <b>조선 힙합 MV — 두비ALL 활동 영상 1호</b>
+          <span class="gdate">2026. 12. · 유튜브 「신두비의 뮤직비디오」</span>
+          <span class="gdesc">직원·복지 활동과 다녀온 자리를 뮤직비디오로 만들어 올립니다. 1호는 「얼쑤, 조선 힙합」입니다.</span>
         </figcaption>
       </figure>
       <figure class="gal-item gal-video is-soon" data-cat="video" data-type="soon" aria-label="영상 자리: 뮤직비디오 하이라이트 (업로드 예정)">
         <div class="gmedia soon"><span>영상 자리 · 업로드 예정</span></div>
         <figcaption>
-          <span class="gcat">영상 · 예정</span>
+          <span class="gcat">활동 영상 · 예정</span>
           <b>뮤직비디오 하이라이트</b>
           <span class="gdate">업로드 예정</span>
           <span class="gdesc">유튜브 「신두비의 뮤직비디오」에 올린 17편 중 골라 붙일 자리입니다.</span>
@@ -3787,6 +3805,15 @@
   <button class="lb-btn lb-prev" type="button" aria-label="이전 사진">‹</button>
   <img id="lbImg" alt="">
   <video id="lbVideo" controls playsinline preload="none"></video>
+  <div class="lb-yt" id="lbYt" hidden>
+    <div class="lb-yt-frame">
+      <iframe id="lbYtFrame" title="유튜브 활동 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="lb-yt-bar">
+      <a id="lbYtLink" href="https://youtu.be/FEK2YvhUufY" target="_blank" rel="noopener">유튜브에서 바로 보기 ↗</a>
+      <span>영상이 열리지 않는 화면(앱·미니앱 안)에서는 이 버튼을 눌러 주세요.</span>
+    </div>
+  </div>
   <div class="lb-cap"><b id="lbCat"></b><span id="lbText"></span></div>
   <button class="lb-btn lb-next" type="button" aria-label="다음 사진">›</button>
 </div>
@@ -4041,6 +4068,15 @@
   var lbVid  = document.getElementById('lbVideo');
   var lbCat  = document.getElementById('lbCat');
   var lbText = document.getElementById('lbText');
+  var lbYt       = document.getElementById('lbYt');
+  var lbYtFrame  = document.getElementById('lbYtFrame');
+  var lbYtLink   = document.getElementById('lbYtLink');
+
+  function stopYt(){
+    if(!lbYt) return;
+    lbYt.hidden = true;
+    if(lbYtFrame) lbYtFrame.removeAttribute('src');
+  }
 
   function galShow(i){
     if(!galView.length) return;
@@ -4048,8 +4084,17 @@
     var it  = galView[galIdx];
     var img = it.querySelector('img');
     var vid = it.querySelector('video');
+    var yt  = it.getAttribute('data-yt');
     var cap = it.querySelector('figcaption');
-    if(vid){
+    if(yt && lbYt){
+      lbImg.style.display = 'none';
+      if(lbVid){ try{ lbVid.pause(); }catch(e){} lbVid.style.display = 'none'; lbVid.removeAttribute('src'); }
+      lbYt.hidden = false;
+      if(lbYtLink) lbYtLink.setAttribute('href', 'https://youtu.be/' + yt);
+      var embed = 'https://www.youtube.com/embed/' + yt + '?rel=0&autoplay=1';
+      if(lbYtFrame && lbYtFrame.getAttribute('src') !== embed) lbYtFrame.setAttribute('src', embed);
+    } else if(vid){
+      stopYt();
       if(img) img.style.display = 'none';
       lbImg.style.display = 'none';
       if(lbVid){
@@ -4061,6 +4106,7 @@
         try{ var pr = lbVid.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){}
       }
     } else if(img){
+      stopYt();
       if(lbVid){ try{ lbVid.pause(); }catch(e){} lbVid.style.display = 'none'; lbVid.removeAttribute('src'); }
       lbImg.style.display = 'block';
       lbImg.setAttribute('src', img.getAttribute('src'));
@@ -4089,6 +4135,7 @@
     lb.classList.remove('on');
     lb.setAttribute('aria-hidden', 'true');
     if(lbVid){ try{ lbVid.pause(); }catch(e){} }
+    stopYt();
   }
   Array.prototype.forEach.call(galAll, function(it){
     it.addEventListener('click', function(){ galOpen(it); });

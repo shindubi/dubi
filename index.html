@@ -683,7 +683,7 @@
   .gal-count{ font-size:11px; font-weight:700; opacity:.8; margin-left:5px; }
   .gal-grid{ display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
   @media(min-width:680px){ .gal-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } }
-  @media(min-width:1000px){ .gal-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  @media(min-width:1000px){ .gal-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
   .gal-item{
     margin:0; position:relative; cursor:zoom-in; overflow:hidden;
     border:1px solid var(--card-bd); border-radius:var(--r-sm);
@@ -698,6 +698,40 @@
   .gal-item figcaption span{ display:block; font-size:12.2px; color:var(--text); margin-top:3px; line-height:1.45; }
   @media(min-width:680px){ .gal-item figcaption span{ font-size:12.8px; } }
   .gal-empty{ font-size:13.5px; color:var(--muted); padding:16px 0; }
+
+  /* ---- 갤러리 좌우 페이지 넘김 ---- */
+  @keyframes galPageIn{ from{ opacity:0; transform:translateX(var(--gx, 16px)); } to{ opacity:1; transform:none; } }
+  .gal-grid.is-anim .gal-item:not([hidden]){ animation:galPageIn .34s var(--ease-out) both; }
+  .gal-pager{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:14px 0 2px;
+  }
+  .gal-pager.is-top{ margin:14px 0 12px; }
+  .gp-btn{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:12px; font-weight:700; padding:8px 12px; border-radius:8px;
+    border:1px solid var(--line); color:var(--text); background:var(--surface);
+  }
+  .gp-btn:hover:not(:disabled){ border-color:var(--accent); background:var(--accent-soft); }
+  .gp-btn:disabled{ opacity:.35; cursor:default; }
+  .gp-nums{ display:flex; gap:5px; flex-wrap:wrap; }
+  .gp-num{
+    min-width:32px; height:32px; padding:0 9px; border-radius:8px;
+    border:1px solid var(--line); color:var(--muted);
+    font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums;
+  }
+  .gp-num:hover{ border-color:var(--accent); color:var(--text); }
+  .gp-num[aria-current="true"]{
+    background:var(--accent); color:var(--on-accent); border-color:transparent;
+    box-shadow:0 8px 16px -10px rgba(19,41,75,.6);
+  }
+  .gp-info{
+    font-size:11.8px; font-weight:700; color:var(--muted);
+    font-variant-numeric:tabular-nums; flex-basis:100%;
+  }
+  @media(min-width:560px){
+    .gp-info{ flex-basis:auto; margin-left:auto; }
+  }
 
   /* ---------- 라이트박스 ---------- */
   .lightbox{
@@ -3236,7 +3270,7 @@
   <div class="wrap">
     <span class="eyebrow">두비ALL 사이버 전사 · 활동 갤러리</span>
     <h2 class="h-sec">2026년, 두비ALL이 다녀온 자리</h2>
-    <p class="lead">구글 포토 「두비all」 앨범의 2026년 사진 <b>14장을 한 장도 빼지 않고</b> 모두 올렸습니다. 한 장마다 제목·날짜·설명을 붙였고, 용도별로 골라 보거나 사진을 눌러 크게 볼 수 있습니다. 영상 자리도 함께 만들어 두어, 활동 영상이 생기는 대로 같은 격자에 바로 붙습니다.</p>
+    <p class="lead">구글 포토 「두비all」 앨범의 2026년 사진 <b>14장을 한 장도 빼지 않고</b> 모두 올렸습니다. 한 장마다 제목·날짜·설명을 붙였고, 용도별로 골라 보거나 사진을 눌러 크게 볼 수 있습니다. 한 페이지에 <b>9장씩</b> 담았으니, 좌우로 넘겨 보십시오. 영상 자리도 함께 만들어 두어, 활동 영상이 생기는 대로 같은 격자에 바로 붙습니다.</p>
 
     <div class="gal-tabs" role="tablist" aria-label="갤러리 분류">
       <button class="gal-tab" type="button" role="tab" data-cat="all" aria-selected="true">전체<span class="gal-count">17</span></button>
@@ -3247,6 +3281,13 @@
       <button class="gal-tab" type="button" role="tab" data-cat="seminar" aria-selected="false">세미나 · 포럼<span class="gal-count">3</span></button>
       <button class="gal-tab" type="button" role="tab" data-cat="dinner" aria-selected="false">교류 · 만찬<span class="gal-count">1</span></button>
       <button class="gal-tab" type="button" role="tab" data-cat="ceo" aria-selected="false">대표 · 커리어<span class="gal-count">2</span></button>
+    </div>
+
+    <div class="gal-pager is-top" data-pager>
+      <button class="gp-btn" type="button" data-dir="-1" aria-label="이전 페이지">◀ 이전</button>
+      <div class="gp-nums" role="group" aria-label="페이지 선택"></div>
+      <button class="gp-btn" type="button" data-dir="1" aria-label="다음 페이지">다음 ▶</button>
+      <span class="gp-info"></span>
     </div>
 
     <div class="gal-grid" id="galGrid">
@@ -3408,6 +3449,13 @@
           <span class="gdesc">유튜브 「신두비의 뮤직비디오」에 올린 17편 중 골라 붙일 자리입니다.</span>
         </figcaption>
       </figure>
+    </div>
+
+    <div class="gal-pager" data-pager>
+      <button class="gp-btn" type="button" data-dir="-1" aria-label="이전 페이지">◀ 이전</button>
+      <div class="gp-nums" role="group" aria-label="페이지 선택"></div>
+      <button class="gp-btn" type="button" data-dir="1" aria-label="다음 페이지">다음 ▶</button>
+      <span class="gp-info"></span>
     </div>
   </div>
 </section>
@@ -3756,11 +3804,68 @@
     });
   });
 
-  /* ---- 현장 갤러리 : 분류 필터 + 확대 보기 ---- */
+  /* ---- 현장 갤러리 : 분류 필터 + 좌우 페이지 넘김 + 확대 보기 ---- */
   var galTabs = document.querySelectorAll('.gal-tab');
   var galAll  = document.querySelectorAll('.gal-item');
+  var galGrid = document.getElementById('galGrid');
+  var galPagers = document.querySelectorAll('[data-pager]');
   var galView = [];
   var galIdx  = 0;
+  var galPage = 0;
+  var GAL_PER_PAGE = 9;
+
+  function galPageCount(){
+    return Math.max(1, Math.ceil(galView.length / GAL_PER_PAGE));
+  }
+
+  function galRender(dir){
+    var pages = galPageCount();
+    if(galPage > pages - 1) galPage = pages - 1;
+    if(galPage < 0) galPage = 0;
+    var start = galPage * GAL_PER_PAGE;
+    var end   = Math.min(start + GAL_PER_PAGE, galView.length);
+
+    Array.prototype.forEach.call(galAll, function(it){ it.setAttribute('hidden', ''); });
+    for(var i = start; i < end; i++){ galView[i].removeAttribute('hidden'); }
+
+    if(galGrid){
+      galGrid.style.setProperty('--gx', (dir < 0 ? '-18px' : '18px'));
+      galGrid.classList.remove('is-anim');
+      void galGrid.offsetWidth;
+      galGrid.classList.add('is-anim');
+    }
+
+    Array.prototype.forEach.call(galPagers, function(p){
+      var nums = p.querySelector('.gp-nums');
+      var info = p.querySelector('.gp-info');
+      var prev = p.querySelector('[data-dir="-1"]');
+      var next = p.querySelector('[data-dir="1"]');
+      if(nums){
+        nums.textContent = '';
+        for(var n = 0; n < pages; n++){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'gp-num';
+          b.textContent = String(n + 1);
+          b.setAttribute('data-page', String(n));
+          b.setAttribute('aria-label', (n + 1) + '페이지');
+          if(n === galPage) b.setAttribute('aria-current', 'true');
+          nums.appendChild(b);
+        }
+      }
+      if(prev) prev.disabled = (galPage === 0);
+      if(next) next.disabled = (galPage === pages - 1);
+      if(info) info.textContent = (galPage + 1) + ' / ' + pages + ' 페이지 · 총 ' + galView.length + '건';
+    });
+  }
+
+  function galGoPage(step){
+    var pages = galPageCount();
+    var next = galPage + step;
+    if(next < 0 || next > pages - 1) return;
+    galPage = next;
+    galRender(step);
+  }
 
   function galFilter(cat){
     galView = [];
@@ -3768,12 +3873,13 @@
       var on = (cat === 'all') ||
                (cat === 'photo' && it.getAttribute('data-type') === 'photo') ||
                (it.getAttribute('data-cat') === cat);
-      if(on){ it.removeAttribute('hidden'); galView.push(it); }
-      else { it.setAttribute('hidden', ''); }
+      if(on){ galView.push(it); }
     });
+    galPage = 0;
     Array.prototype.forEach.call(galTabs, function(t){
       t.setAttribute('aria-selected', t.getAttribute('data-cat') === cat ? 'true' : 'false');
     });
+    galRender(1);
   }
   Array.prototype.forEach.call(galTabs, function(t){
     t.addEventListener('click', function(){ galFilter(t.getAttribute('data-cat')); });
@@ -3781,6 +3887,39 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-gal]'), function(a){
     a.addEventListener('click', function(){ galFilter(a.getAttribute('data-gal')); });
   });
+  Array.prototype.forEach.call(galPagers, function(p){
+    p.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('button') : null;
+      if(!btn || btn.disabled) return;
+      if(btn.hasAttribute('data-dir')){ galGoPage(parseInt(btn.getAttribute('data-dir'), 10) || 0); return; }
+      if(btn.hasAttribute('data-page')){
+        var n = parseInt(btn.getAttribute('data-page'), 10);
+        if(isNaN(n) || n === galPage) return;
+        var step = n > galPage ? 1 : -1;
+        galPage = n;
+        galRender(step);
+      }
+    });
+  });
+
+  /* ---- 모바일 좌우 스와이프 ---- */
+  if(galGrid){
+    var gsx = 0, gsy = 0, gTrack = false;
+    galGrid.addEventListener('touchstart', function(e){
+      if(e.touches.length !== 1) return;
+      gsx = e.touches[0].clientX; gsy = e.touches[0].clientY; gTrack = true;
+    }, {passive:true});
+    galGrid.addEventListener('touchend', function(e){
+      if(!gTrack) return;
+      gTrack = false;
+      var t = e.changedTouches[0];
+      if(!t) return;
+      var dx = t.clientX - gsx, dy = t.clientY - gsy;
+      if(Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4){
+        galGoPage(dx < 0 ? 1 : -1);
+      }
+    }, {passive:true});
+  }
 
   var lb     = document.getElementById('lightbox');
   var lbImg  = document.getElementById('lbImg');

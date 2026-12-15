@@ -1318,6 +1318,28 @@
   .mr-btn.primary:hover{ filter:brightness(1.04); background:linear-gradient(180deg, #EFD697, var(--accent) 55%, var(--accent-strong)); }
   .mr-btn.primary svg{ opacity:1; }
 
+  .mr-tpl{
+    border:1px dashed var(--line); border-radius:var(--r-sm); background:var(--bg-2);
+    padding:0 14px;
+  }
+  .mr-tpl summary{
+    cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px;
+    padding:11px 0; font-size:12.5px; font-weight:700; color:var(--muted);
+  }
+  .mr-tpl summary::-webkit-details-marker{ display:none; }
+  .mr-tpl summary::before{ content:"+"; color:var(--accent); font-weight:800; font-size:14px; }
+  .mr-tpl[open] summary::before{ content:"\2212"; }
+  .mr-tpl-body{ padding-bottom:14px; }
+  .mr-tpl h5{
+    font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--accent);
+    margin:12px 0 6px;
+  }
+  .mr-pre{
+    margin:0; font-family:var(--font-read); font-size:12.4px; line-height:1.78;
+    color:var(--text); white-space:pre-wrap; word-break:break-word;
+    -webkit-user-select:text; user-select:text;
+  }
+
   .mr-board{
     border:1px solid var(--card-bd); border-radius:var(--r); background:var(--card-bg);
     box-shadow:var(--card-sh); padding:clamp(16px,2.4vw,22px); min-width:0;
@@ -3458,11 +3480,21 @@
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5H6A2.5 2.5 0 0 0 3.5 8v9"/></svg>
             초대 안내 문구 복사
           </button>
-          <button class="mr-btn" type="button" id="mrRequestBtn">
+          <a class="mr-btn" href="prompt:미쓰김, 두비팀 화상회의 예약을 부탁해. 일시·참석·안건은 내가 채워서 보낸다. 구글 캘린더에 미트 링크로 초대장을 만들어 주고, 회의가 끝나면 날짜·참석 인원·주제·소요 시간·핵심 메시지만 홈페이지 회의 이력에 올려 줘. 보안 내용은 빼고.">
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>
             미쓰김에게 예약·기록 요청
-          </button>
+          </a>
         </div>
+
+        <details class="mr-tpl" id="mrTpl">
+          <summary>문구 직접 보기 — 복사가 막힐 때 길게 눌러 선택하세요</summary>
+          <div class="mr-tpl-body">
+            <h5>초대 안내</h5>
+            <pre class="mr-pre" id="mrInviteText"></pre>
+            <h5>예약·기록 요청</h5>
+            <pre class="mr-pre" id="mrRequestText"></pre>
+          </div>
+        </details>
 
         <p class="note" style="margin-top:0">초대는 <b>새 회의</b>를 열어 링크를 복사한 뒤 위 초대 문구에 붙여 보내시면 됩니다. 요청 문구는 피클 채팅에 그대로 붙여 넣으시면 제가 예약과 기록을 맡습니다. <a class="mr-link" href="#request">바로 요청 칸으로 →</a></p>
       </div>
@@ -4543,18 +4575,38 @@
     '회의가 끝나면 아래 다섯 가지만 홈페이지 회의 이력에 올려 주세요.\n' +
     '날짜·시작시간 / 주제 / 참석 인원 / 소요 시간 / 핵심 메시지 (보안 내용 제외)';
 
-  function bindCopy(id, body, okMsg){
+  /* 앱 화면에서는 클립보드가 막히므로, 같은 문구를 직접 선택해 복사할 수 있게 판에 올려 둡니다. */
+  var invitePre  = document.getElementById('mrInviteText');
+  var requestPre = document.getElementById('mrRequestText');
+  if(invitePre)  invitePre.textContent  = inviteText;
+  if(requestPre) requestPre.textContent = requestText;
+
+  function selectNode(el){
+    try{
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function bindCopy(id, body, okMsg, fallbackId){
     var btn = document.getElementById(id);
     if(!btn) return;
     btn.addEventListener('click', function(){
       copyText(body).then(function(ok){
-        if(ok){ toast(okMsg); }
-        else { toast('복사가 막혀 있습니다. 문구를 길게 눌러 직접 복사해 주세요.'); }
+        if(ok){ toast(okMsg); return; }
+        var tpl = document.getElementById('mrTpl');
+        var pre = document.getElementById(fallbackId);
+        if(tpl) tpl.open = true;
+        if(pre) selectNode(pre);
+        toast('복사가 막힌 화면입니다 — 열린 문구를 길게 눌러 복사해 주세요.');
       });
     });
   }
-  bindCopy('mrInviteBtn', inviteText, '초대 안내 문구를 복사했습니다. 메일·메신저에 붙여 넣으세요.');
-  bindCopy('mrRequestBtn', requestText, '예약·기록 요청 문구를 복사했습니다. 피클 채팅에 붙여 넣으세요.');
+  bindCopy('mrInviteBtn', inviteText, '초대 안내 문구를 복사했습니다. 메일·메신저에 붙여 넣으세요.', 'mrInviteText');
 
   /* ---- 회의 이력 검색·연도 필터 ---- */
   var list   = document.getElementById('mrList');

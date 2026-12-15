@@ -1,7 +1,9 @@
-# 두비ALL 홈페이지
+# 두비ALL (DUBI ALL) · AI 에이전트 실무 본부 공식 홈페이지
 
-두비ALL(Doobi All) — AI · Defense · Media Group 공식 홈페이지입니다.
+사람 팀과 5대 AI가 한 몸으로 움직이는 국방·공공 AI ISP/ISMP 전문 그룹, **두비ALL**의 공식 홈페이지입니다.
 
-- 사이트: https://shindubi.github.io/dubi/
-- 구성: `index.html` (한 페이지 사이트), `logo_avatar.png` (심볼), `두비ALL_회사로고.png` (로고 락업)
-- 갱신: `index.html`을 고쳐 이 저장소에 올리면 바로 반영됩니다.
+- **사이트**: https://shindubi.github.io/dubi/
+- **구성**: `index.html` 한 페이지 사이트 · `logo_avatar.png`(캐릭터 심볼) · `두비ALL_회사로고.png`(로고 락업)
+- **디자인**: 1안 · 오션 사파이어 입체형이 기본. 상단 시안 바에서 2안(아이보리 네이비)·3안(차콜 에메랄드)로 바꿔 볼 수 있습니다.
+- **담긴 내용**: 대표이사 취임사, 설립 개요, 3대 축, 하이브리드 조직도, 5대 킬러 전략, 6단계 SOP, 4대 강화 체계, 첫 달 로드맵, 실적 레퍼런스 7건, 매뉴얼 v1.2 요약, 공유 안내
+- **갱신 방법**: `index.html`을 고쳐 이 저장소 `main` 브랜치에 올리면 1~2분 뒤 사이트에 반영됩니다. (GitHub Pages · main / root)

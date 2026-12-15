@@ -1340,6 +1340,43 @@
   .ext-tags{ display:flex; gap:5px; flex-wrap:wrap; margin-top:10px; }
   .ext-tags span{ font-size:10.8px; font-weight:700; padding:3px 7px; border-radius:5px; background:var(--accent-soft); color:var(--accent); }
 
+  /* ---------- 찾아오시는 길 ---------- */
+  .loc-grid{ display:grid; gap:16px; grid-template-columns:1fr; margin-top:22px; }
+  @media(min-width:920px){ .loc-grid{ grid-template-columns:.92fr 1.08fr; align-items:start; } }
+  .loc-card{
+    border:1px solid var(--card-bd); border-radius:var(--r); background:var(--card-bg);
+    box-shadow:var(--card-sh); padding:clamp(18px,2.6vw,24px);
+    display:flex; flex-direction:column; gap:15px; min-width:0;
+  }
+  .loc-rows{ display:flex; flex-direction:column; gap:11px; margin:0; }
+  .loc-row{ display:grid; grid-template-columns:72px 1fr; gap:10px; }
+  .loc-row dt{
+    font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--accent);
+    padding-top:3px; white-space:nowrap;
+  }
+  .loc-row dd{ margin:0; font-size:13.8px; color:var(--text); word-break:keep-all; line-height:1.55; }
+  .loc-row dd b{ font-weight:700; }
+  .loc-row dd small{ display:block; font-size:12px; color:var(--muted); margin-top:3px; }
+  .loc-actions{ display:flex; flex-wrap:wrap; gap:8px; }
+  .loc-mapwrap{ display:flex; flex-direction:column; gap:9px; min-width:0; }
+  .loc-map{
+    margin:0; position:relative; overflow:hidden; min-width:0;
+    border:1px solid var(--card-bd); border-radius:var(--r); background:var(--surface-2);
+    box-shadow:var(--card-sh); aspect-ratio:16/11;
+  }
+  @media(min-width:920px){ .loc-map{ aspect-ratio:16/12; } }
+  .loc-map iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+  .loc-fill{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px; text-align:center; padding:22px; background:var(--surface-2);
+  }
+  .loc-fill[hidden]{ display:none; }
+  .loc-fill svg{ color:var(--accent); opacity:.9; }
+  .loc-fill .btn{ margin-top:4px; }
+  .loc-fill b{ font-family:var(--font-disp); font-size:15.5px; color:var(--text); }
+  .loc-fill span{ font-size:12.3px; color:var(--muted); line-height:1.6; word-break:keep-all; }
+  .loc-mapwrap .note{ margin:0; font-size:11.8px; }
+
   /* ---------- 두비팀 화상회의실 ---------- */
   @media(min-width:980px) and (max-width:1120px){
     .mi > .nav-link{ padding:9px 10px; font-size:13.3px; }
@@ -1514,6 +1551,7 @@
           <a href="#about">설립 연도와 개요</a>
           <a href="#vision">비전과 3대 축</a>
           <a href="#goal">비전 · 경영 목표<small>공식 채널</small></a>
+          <a href="#location">찾아오시는 길<small>본부 · 가산디지털단지</small></a>
         </div>
       </div>
       <div class="mi" data-menu>
@@ -1563,7 +1601,7 @@
         </div>
       </div>
       <div class="mi">
-        <a class="nav-link" href="#meeting-room">화상회의실</a>
+        <a class="nav-link" href="#meeting-room" data-nav="meeting-room">화상회의실</a>
       </div>
       <div class="mi" data-menu>
         <button class="nav-link" aria-expanded="false">갤러리
@@ -1579,6 +1617,9 @@
           <a href="#gallery" data-gal="dinner">교류 · 만찬</a>
           <a href="#gallery" data-gal="ceo">대표 · 커리어</a>
         </div>
+      </div>
+      <div class="mi">
+        <a class="nav-link" href="#location" data-nav="location">오시는 길</a>
       </div>
     </nav>
 
@@ -1597,6 +1638,7 @@
       <a href="#about">설립 연도와 개요</a>
       <a href="#vision">비전과 3대 축</a>
       <a href="#goal">비전 · 경영 목표</a>
+      <a href="#location">찾아오시는 길 (본부)</a>
     </div>
   </div>
   <div class="m-group">
@@ -1656,6 +1698,13 @@
       <a href="#gallery" data-gal="seminar">세미나 · 포럼</a>
       <a href="#gallery" data-gal="dinner">교류 · 만찬</a>
       <a href="#gallery" data-gal="ceo">대표 · 커리어</a>
+    </div>
+  </div>
+  <div class="m-group">
+    <button>오시는 길<span class="cv">⌄</span></button>
+    <div class="m-sub">
+      <a href="#location">두비ALL 본부 · 한라원앤원타워 #1103</a>
+      <a href="https://maps.google.com/?cid=13660755852461863966" target="_blank" rel="noopener">구글 지도에서 열기</a>
     </div>
   </div>
 </div>
@@ -3644,6 +3693,62 @@
     </div>
   </div>
 </section>
+
+<!-- ============ 찾아오시는 길 ============ -->
+<section class="band" id="location">
+  <div class="wrap">
+    <span class="eyebrow">본부 위치 · 방문 안내</span>
+    <h2 class="h-sec">찾아오시는 길 — 두비ALL 본부</h2>
+    <p class="lead">본부는 가산디지털단지 <b>한라원앤원타워 1103호</b>에 있습니다. 방문 전에 시간을 한 줄 알려 주시면 그 자리에 맞춰 준비해 두겠습니다.</p>
+
+    <div class="loc-grid">
+      <!-- 왼쪽 : 주소와 버튼 -->
+      <div class="loc-card">
+        <dl class="loc-rows">
+          <div class="loc-row">
+            <dt>건물 · 호실</dt>
+            <dd><b>한라원앤원타워 #1103</b><small>가산디지털단지</small></dd>
+          </div>
+          <div class="loc-row">
+            <dt>도로명 주소</dt>
+            <dd><b>서울특별시 금천구 가산디지털2로 101, #1103</b><small>지번 — 금천구 가산동 549-1</small></dd>
+          </div>
+          <div class="loc-row">
+            <dt>안내</dt>
+            <dd>방문·배송 모두 위 주소와 호실로 받습니다. 시간을 미리 알려 주시면 회의실과 자료를 그 자리에 맞춰 준비해 둡니다.</dd>
+          </div>
+        </dl>
+
+        <div class="loc-actions">
+          <button class="btn btn-solid" type="button" id="locCopyBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5H6A2.5 2.5 0 0 0 3.5 8v9"/></svg>
+            주소 복사
+          </button>
+          <a class="btn btn-ghost" href="https://maps.google.com/?cid=13660755852461863966" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            구글 지도에서 열기
+          </a>
+        </div>
+      </div>
+
+      <!-- 오른쪽 : 구글 지도 -->
+      <div class="loc-mapwrap">
+        <figure class="loc-map">
+          <iframe id="locMapFrame" title="두비ALL 본부 위치 — 한라원앤원타워" loading="lazy"
+                  src="https://maps.google.com/maps?q=37.4770579,126.8796693&amp;z=17&amp;output=embed"
+                  referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="loc-fill" id="locFill" hidden>
+            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <b>한라원앤원타워 #1103</b>
+            <span>이 화면(앱·미니앱)에서는 구글 지도가 열리지 않습니다.<br>아래 버튼을 누르면 지도 앱에서 같은 자리가 열립니다.</span>
+            <a class="btn btn-solid" href="https://maps.google.com/?cid=13660755852461863966" target="_blank" rel="noopener">구글 지도에서 열기</a>
+          </div>
+        </figure>
+        <p class="note">지도가 보이지 않는 화면(앱·미니앱 안)에서는 위 <b>구글 지도에서 열기</b>를 눌러 주세요. 같은 곳으로 열립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -3659,6 +3764,7 @@
     <div class="foot-right">
       웹 <a href="https://shindubi.github.io/dubi/">shindubi.github.io/dubi</a> · GitHub <a href="https://github.com/shindubi">@shindubi</a><br>
       공식 채널 <a href="https://www.facebook.com/lionfeet" target="_blank" rel="noopener noreferrer">페이스북</a> · <a href="https://www.youtube.com/@Shindubi" target="_blank" rel="noopener noreferrer">유튜브 「신두비의 뮤직비디오」</a><br>
+      본부 서울특별시 금천구 가산디지털2로 101, 한라원앤원타워 #1103 · <a href="#location">오시는 길</a><br>
       운영 기준 매뉴얼 Ver 1.2 · 2026. 12. 14
     </div>
   </div>
@@ -4294,6 +4400,8 @@
     secPos.sort(function(a,b){ return a.top - b.top; });
     var mrEl = document.getElementById('meeting-room');
     if(mrEl) secPos.push({ gi:99, top: mrEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) });
+    var locEl = document.getElementById('location');
+    if(locEl) secPos.push({ gi:100, top: locEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) });
     secPos.sort(function(a,b){ return a.top - b.top; });
   }
   function drawNav(){
@@ -4302,8 +4410,10 @@
     var cur = -1;
     for(var i=0;i<secPos.length;i++){ if(secPos[i].top <= y) cur = secPos[i].gi; }
     navItems.forEach(function(m, i){ m.querySelector('.nav-link').classList.toggle('is-on', i === cur); });
-    var mrLink = document.querySelector('.menu > .mi > a.nav-link');
+    var mrLink = document.querySelector('.menu > .mi > a.nav-link[data-nav="meeting-room"]');
     if(mrLink) mrLink.classList.toggle('is-on', cur === 99);
+    var locLink = document.querySelector('.menu > .mi > a.nav-link[data-nav="location"]');
+    if(locLink) locLink.classList.toggle('is-on', cur === 100);
   }
 
   /* ---------- 히어로 후광 시차 ---------- */
@@ -4809,6 +4919,25 @@
     });
   });
   applyFilter();
+
+  /* ---- 찾아오시는 길 : 주소 복사 + 앱·미니앱 안에서는 지도 대신 버튼 ---- */
+  var LOC_ADDR = '서울특별시 금천구 가산디지털2로 101, 한라원앤원타워 #1103';
+  var locCopy  = document.getElementById('locCopyBtn');
+  if(locCopy){
+    locCopy.addEventListener('click', function(){
+      copyText(LOC_ADDR).then(function(ok){
+        toast(ok ? '주소를 복사했습니다 — ' + LOC_ADDR : '복사가 막힌 화면입니다 — 주소를 길게 눌러 선택해 주세요.');
+      });
+    });
+  }
+
+  var locFrame = document.getElementById('locMapFrame');
+  var locFill  = document.getElementById('locFill');
+  if(locFrame && locFill){
+    var locInApp = false;
+    try{ locInApp = (window.self !== window.top); }catch(e){ locInApp = true; }
+    if(locInApp){ locFrame.style.display = 'none'; locFill.hidden = false; }
+  }
 })();
 </script>
 </body>

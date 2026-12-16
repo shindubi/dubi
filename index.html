@@ -3885,7 +3885,7 @@
   <div class="pb-main">
     <div class="pb-top">
       <span class="pb-title">두비ALL 리셉션 안내</span>
-      <span class="pb-time" id="pbTime">0:00 / 2:37</span>
+      <span class="pb-time" id="pbTime">0:00 / 2:36</span>
     </div>
     <div class="pb-track" id="pbTrack" role="slider" tabindex="0"
          aria-label="리셉션 안내 재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -5146,7 +5146,7 @@
     muteBtn.setAttribute('aria-label', audio.muted ? '음소거 해제' : '음소거');
     muteBtn.setAttribute('aria-pressed', audio.muted ? 'true' : 'false');
     var d = audio.duration;
-    timeEl.textContent = fmt(audio.currentTime) + ' / ' + (isFinite(d) && d > 0 ? fmt(d) : '2:37');
+    timeEl.textContent = fmt(audio.currentTime) + ' / ' + (isFinite(d) && d > 0 ? fmt(d) : '2:36');
     var pct = (isFinite(d) && d > 0) ? (audio.currentTime / d) * 100 : 0;
     if(fill) fill.style.width = pct.toFixed(2) + '%';
     if(track) track.setAttribute('aria-valuenow', String(Math.round(pct)));

@@ -1022,11 +1022,13 @@
 
   /* ---------- 키네틱 텍스트 : 글자 단위 순차 등장 ---------- */
   /* 글자 조각(.kw/.kl)은 원래 글자의 글꼴·크기·색을 그대로 물려받는다 (주변 span 규칙에 먹히지 않게) */
-  .kin[data-kin] span.kw, .kin[data-kin] span.kl{
-    display:inline-block; font-family:inherit; font-size:inherit; font-weight:inherit; font-style:inherit;
+  .kin[data-kin] span.kinwrap, .kin[data-kin] span.kw, .kin[data-kin] span.kl{
+    font-family:inherit; font-size:inherit; font-weight:inherit; font-style:inherit;
     letter-spacing:inherit; line-height:inherit; color:inherit; text-transform:none;
-    margin:0; padding:0; white-space:pre;
+    margin:0; padding:0;
   }
+  .kin[data-kin] span.kinwrap{ display:inline; }
+  .kin[data-kin] span.kw, .kin[data-kin] span.kl{ display:inline-block; white-space:pre; }
   .kin[data-kin] span.kw{ white-space:nowrap; }
   .kin.kin-armed:not(.kin-go) .kl{ opacity:0; }
   .kin.kin-go .kl{

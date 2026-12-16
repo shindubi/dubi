@@ -1531,6 +1531,76 @@
     transition:opacity .22s ease, transform .22s ease;
   }
   .mr-toast.on{ opacity:1; transform:translate(-50%, 0); }
+
+  /* ---------- 리셉션 안내 팟캐스트 · 플로팅 미니 플레이어 ---------- */
+  /* 우측 하단 고정. 우측 '맨 위로' 버튼(44px)과 겹치지 않게 오른쪽을 비워 둡니다. */
+  .podbar{
+    position:fixed; left:12px; right:68px; bottom:calc(18px + env(safe-area-inset-bottom));
+    z-index:72; display:flex; align-items:center; gap:9px;
+    padding:8px 10px 8px 11px;
+    border:1px solid var(--card-bd); border-radius:14px;
+    background:var(--surface); box-shadow:var(--shadow);
+    -webkit-backdrop-filter:blur(12px) saturate(1.05); backdrop-filter:blur(12px) saturate(1.05);
+    transition:box-shadow .2s ease, border-color .2s ease, opacity .2s ease, transform .2s ease;
+    min-width:0;
+  }
+  @media(min-width:640px){
+    .podbar{ left:16px; right:auto; width:min(392px, calc(100vw - 96px)); }
+  }
+  .podbar.is-hidden{ opacity:0; transform:translateY(10px); pointer-events:none; }
+  .podbar.is-playing{ border-color:var(--accent); box-shadow:0 18px 40px -24px rgba(19,41,75,.55), 0 0 0 3px var(--accent-soft); }
+  .pb-ico{
+    flex:none; width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+    font-size:15px; line-height:1; background:var(--accent-soft); border:1px solid var(--card-bd);
+  }
+  .podbar.is-playing .pb-ico{ animation:podPulse 2.4s ease-in-out infinite; }
+  @keyframes podPulse{ 0%,100%{ box-shadow:0 0 0 0 var(--accent-soft); } 50%{ box-shadow:0 0 0 5px transparent; } }
+  .pb-main{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .pb-top{ display:flex; align-items:baseline; gap:8px; min-width:0; }
+  .pb-title{
+    font-size:11.8px; font-weight:800; letter-spacing:-.01em; color:var(--text);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;
+  }
+  .pb-time{
+    margin-left:auto; flex:none; font-size:10.4px; font-weight:700; color:var(--muted);
+    font-variant-numeric:tabular-nums; letter-spacing:.02em;
+  }
+  .pb-track{
+    position:relative; height:4px; border-radius:99px; background:var(--line);
+    cursor:pointer; overflow:hidden;
+  }
+  .pb-track::before{ content:""; position:absolute; inset:-7px 0; }
+  .pb-fill{
+    display:block; height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg, var(--accent), var(--accent-strong));
+    transition:width .18s linear;
+  }
+  .pb-hint{
+    font-size:10.6px; font-weight:700; color:var(--accent); line-height:1.35;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .pb-hint[hidden]{ display:none; }
+  .pb-btns{ flex:none; display:flex; align-items:center; gap:5px; }
+  .pb-btn{
+    width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+    border:1px solid var(--line); background:var(--surface-2); color:var(--text);
+    font-size:11px; line-height:1; transition:.16s ease;
+  }
+  .pb-btn:hover{ border-color:var(--accent); background:var(--accent-soft); }
+  .pb-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .pb-play{
+    width:34px; height:34px; font-size:12px;
+    background:linear-gradient(180deg, #EFD697, var(--accent) 60%, var(--accent-strong));
+    color:var(--on-accent); border-color:transparent;
+    box-shadow:0 8px 16px -10px rgba(19,41,75,.55);
+  }
+  .pb-play:hover{ filter:brightness(1.03); background:linear-gradient(180deg, #EFD697, var(--accent) 60%, var(--accent-strong)); }
+  /* 플레이어가 화면 아래를 덮으므로 본문 끝 여백을 조금 더 둡니다. */
+  body{ padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
+  .pod-sr{
+    position:absolute !important; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
 </style>
 </head>
 <body data-theme="b">
@@ -3808,6 +3878,28 @@
 
 <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
 
+<!-- ============ 리셉션 안내 팟캐스트 (접속 즉시 재생) ============ -->
+<audio id="receptionPodcast" src="dubi_reception_podcast.mp3" autoplay playsinline preload="auto"></audio>
+<div class="podbar" id="podBar" role="region" aria-label="두비ALL 리셉션 음성 안내">
+  <span class="pb-ico" aria-hidden="true">🎙️</span>
+  <div class="pb-main">
+    <div class="pb-top">
+      <span class="pb-title">두비ALL 리셉션 안내</span>
+      <span class="pb-time" id="pbTime">0:00 / 2:37</span>
+    </div>
+    <div class="pb-track" id="pbTrack" role="slider" tabindex="0"
+         aria-label="리셉션 안내 재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <i class="pb-fill" id="pbFill"></i>
+    </div>
+    <div class="pb-hint" id="pbHint" hidden>🔊 리셉션 음성 안내 듣기 (클릭 시 바로 재생)</div>
+  </div>
+  <div class="pb-btns">
+    <button class="pb-btn pb-play" type="button" id="pbPlay" aria-label="리셉션 안내 재생" aria-pressed="false">▶</button>
+    <button class="pb-btn" type="button" id="pbMute" aria-label="음소거" aria-pressed="false">🔊</button>
+  </div>
+  <span class="pod-sr" id="pbLive" role="status" aria-live="polite"></span>
+</div>
+
 <!-- 사진 확대 보기 -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" aria-hidden="true">
   <button class="lb-btn lb-close" type="button" aria-label="닫기">×</button>
@@ -5016,6 +5108,164 @@
     });
     window.setTimeout(function(){ locTimedOut = true; if(!locInApp && !locLoaded) showFill(); }, 4500);
   }
+})();
+</script>
+
+<!-- ============ 리셉션 안내 팟캐스트 재생 제어 ============ -->
+<script>
+(function(){
+  var audio = document.getElementById('receptionPodcast');
+  var bar   = document.getElementById('podBar');
+  if(!audio || !bar) return;
+
+  var playBtn = document.getElementById('pbPlay');
+  var muteBtn = document.getElementById('pbMute');
+  var fill    = document.getElementById('pbFill');
+  var track   = document.getElementById('pbTrack');
+  var timeEl  = document.getElementById('pbTime');
+  var hint    = document.getElementById('pbHint');
+  var live    = document.getElementById('pbLive');
+
+  var userStopped = false;   /* 방문자가 직접 일시정지·음소거한 경우 */
+  var blockBound  = false;   /* 자동재생 차단 → 첫 조작에서 재생하는 감시중 */
+
+  function fmt(sec){
+    if(!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' + s : s);
+  }
+
+  function paint(){
+    var playing = !audio.paused && !audio.ended;
+    bar.classList.toggle('is-playing', playing);
+    playBtn.textContent = playing ? '❚❚' : '▶';
+    playBtn.setAttribute('aria-label', playing ? '리셉션 안내 일시정지'
+      : (audio.ended ? '리셉션 안내 다시 듣기' : '리셉션 안내 재생'));
+    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+    muteBtn.setAttribute('aria-label', audio.muted ? '음소거 해제' : '음소거');
+    muteBtn.setAttribute('aria-pressed', audio.muted ? 'true' : 'false');
+    var d = audio.duration;
+    timeEl.textContent = fmt(audio.currentTime) + ' / ' + (isFinite(d) && d > 0 ? fmt(d) : '2:37');
+    var pct = (isFinite(d) && d > 0) ? (audio.currentTime / d) * 100 : 0;
+    if(fill) fill.style.width = pct.toFixed(2) + '%';
+    if(track) track.setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+
+  function say(msg){ if(live) live.textContent = msg; }
+
+  /* 자동재생이 막힌 브라우저: 첫 클릭·터치·스크롤·키 입력 순간에 재생을 시작합니다.
+     플레이어 버튼 안에서 난 입력은 버튼이 직접 처리하므로 여기서는 건너뜁니다. */
+  var GESTURES = ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown', 'wheel', 'scroll'];
+  function onGesture(e){
+    if(userStopped) return;
+    if(e && e.target && bar.contains(e.target)) return;
+    if(!audio.paused && !audio.ended){ unbindGesture(); return; }
+    start(true);
+  }
+  function bindGesture(){
+    if(blockBound) return;
+    blockBound = true;
+    GESTURES.forEach(function(ev){
+      window.addEventListener(ev, onGesture, { passive: true, capture: true });
+    });
+  }
+  function unbindGesture(){
+    if(!blockBound) return;
+    blockBound = false;
+    GESTURES.forEach(function(ev){
+      window.removeEventListener(ev, onGesture, { capture: true });
+    });
+  }
+
+  function start(fromGesture){
+    var p = null;
+    try{ p = audio.play(); }catch(e){ p = null; }
+    if(p && typeof p.then === 'function'){
+      p.then(function(){
+        unbindGesture();
+        if(hint) hint.hidden = true;
+        paint();
+        if(fromGesture) say('리셉션 음성 안내를 시작했습니다.');
+      }).catch(function(err){
+        var name = (err && err.name) ? err.name : '';
+        paint();
+        if(name === 'NotAllowedError' || name === 'AbortError' || err === null){
+          if(!userStopped){
+            if(hint) hint.hidden = false;
+            bindGesture();
+          }
+        } else {
+          if(hint){ hint.hidden = false; hint.textContent = '🔊 리셉션 음성 안내 — 재생 버튼을 눌러 주십시오.'; }
+        }
+      });
+    } else {
+      paint();
+    }
+  }
+
+  /* 재생 상태가 바뀔 때마다 버튼·진행률을 맞춥니다. */
+  ['play', 'pause', 'ended', 'loadedmetadata', 'durationchange', 'timeupdate', 'volumechange'].forEach(function(ev){
+    audio.addEventListener(ev, paint);
+  });
+  audio.addEventListener('ended', function(){
+    userStopped = false;
+    if(fill) fill.style.width = '100%';
+    say('리셉션 음성 안내가 끝났습니다.');
+    paint();
+  });
+
+  /* 재생·일시정지 — 방문자가 누른 일시정지는 그대로 존중합니다. */
+  playBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(audio.paused || audio.ended){
+      userStopped = false;
+      if(audio.ended){ try{ audio.currentTime = 0; }catch(err){} }
+      start(true);
+    } else {
+      userStopped = true;
+      try{ audio.pause(); }catch(err){}
+      say('리셉션 음성 안내를 일시정지했습니다.');
+      paint();
+    }
+  });
+
+  muteBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    audio.muted = !audio.muted;
+    say(audio.muted ? '음소거했습니다.' : '소리를 켰습니다.');
+    paint();
+  });
+
+  /* 진행 바 — 눌러서 그 자리로 이동 */
+  function seekTo(clientX){
+    var r = track.getBoundingClientRect();
+    if(!r.width) return;
+    var d = audio.duration;
+    if(!isFinite(d) || d <= 0) return;
+    var ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    try{ audio.currentTime = ratio * d; }catch(err){}
+    paint();
+  }
+  if(track){
+    track.addEventListener('click', function(e){ e.stopPropagation(); seekTo(e.clientX); });
+    track.addEventListener('keydown', function(e){
+      var d = audio.duration;
+      if(!isFinite(d) || d <= 0) return;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); audio.currentTime = Math.min(d, audio.currentTime + 10); }
+      if(e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); audio.currentTime = Math.max(0, audio.currentTime - 10); }
+      paint();
+    });
+  }
+
+  /* 안내 문구를 눌러도 바로 재생 */
+  if(hint) hint.addEventListener('click', function(){ if(audio.paused){ userStopped = false; start(true); } });
+
+  /* 페이지가 열리면 바로 재생을 시도합니다. */
+  paint();
+  if(audio.readyState >= 1) paint();
+  audio.addEventListener('loadedmetadata', paint);
+  start(false);
 })();
 </script>
 </body>

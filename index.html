@@ -5138,6 +5138,7 @@
   function paint(){
     var playing = !audio.paused && !audio.ended;
     bar.classList.toggle('is-playing', playing);
+    if(playing && hint) hint.hidden = true;   /* 재생이 시작됐으면 안내 문구는 감춥니다. */
     playBtn.textContent = playing ? '❚❚' : '▶';
     playBtn.setAttribute('aria-label', playing ? '리셉션 안내 일시정지'
       : (audio.ended ? '리셉션 안내 다시 듣기' : '리셉션 안내 재생'));
@@ -5190,11 +5191,13 @@
       }).catch(function(err){
         var name = (err && err.name) ? err.name : '';
         paint();
-        if(name === 'NotAllowedError' || name === 'AbortError' || err === null){
-          if(!userStopped){
-            if(hint) hint.hidden = false;
-            bindGesture();
+        if(userStopped || !audio.paused) return;   /* 다른 재생 호출이 이어받은 경우(AbortError)는 무시 */
+        if(name === 'NotAllowedError' || name === 'SecurityError' || name === ''){
+          if(hint){
+            hint.textContent = '🔊 리셉션 음성 안내 듣기 (클릭 시 바로 재생)';
+            hint.hidden = false;
           }
+          bindGesture();
         } else {
           if(hint){ hint.hidden = false; hint.textContent = '🔊 리셉션 음성 안내 — 재생 버튼을 눌러 주십시오.'; }
         }

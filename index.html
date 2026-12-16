@@ -1021,8 +1021,13 @@
      ========================================================== */
 
   /* ---------- 키네틱 텍스트 : 글자 단위 순차 등장 ---------- */
-  .kin .kw{ display:inline-block; white-space:nowrap; }
-  .kin .kl{ display:inline-block; white-space:pre; }
+  /* 글자 조각(.kw/.kl)은 원래 글자의 글꼴·크기·색을 그대로 물려받는다 (주변 span 규칙에 먹히지 않게) */
+  .kin[data-kin] span.kw, .kin[data-kin] span.kl{
+    display:inline-block; font-family:inherit; font-size:inherit; font-weight:inherit; font-style:inherit;
+    letter-spacing:inherit; line-height:inherit; color:inherit; text-transform:none;
+    margin:0; padding:0; white-space:pre;
+  }
+  .kin[data-kin] span.kw{ white-space:nowrap; }
   .kin.kin-armed:not(.kin-go) .kl{ opacity:0; }
   .kin.kin-go .kl{
     animation:kinUp .82s cubic-bezier(.2,.78,.24,1) both;
@@ -1190,7 +1195,7 @@
     border:1px solid var(--card-bd); border-radius:var(--r-sm); background:var(--card-bg);
     padding:14px 15px; box-shadow:var(--card-sh); min-width:0;
   }
-  .kpi-cell span{ display:block; font-size:10.8px; letter-spacing:.12em; color:var(--muted); font-weight:800; }
+  .kpi-cell > span{ display:block; font-size:10.8px; letter-spacing:.12em; color:var(--muted); font-weight:800; }
   .kpi-cell b{ display:block; font-size:23px; font-weight:800; margin-top:6px; font-variant-numeric:tabular-nums; line-height:1.1; white-space:nowrap; }
   .kpi-cell b i{ font-style:normal; font-size:12.5px; font-weight:700; color:var(--muted); margin-left:3px; }
   .kpi-cell em{ display:block; font-size:11.3px; color:var(--muted); font-style:normal; margin-top:4px; }
@@ -5055,6 +5060,8 @@
     function kinify(el){
       if(el.getAttribute('data-kin-done') === '1') return;
       var idx = 0;
+      var isHead = /^H[1-6]$/.test(el.tagName);
+      var plain = el.textContent.replace(/\s+/g, ' ').trim();
       function walk(node){
         var kids = [].slice.call(node.childNodes);
         for(var k = 0; k < kids.length; k++){
@@ -5089,6 +5096,7 @@
       wrap.className = 'kinwrap';
       while(el.firstChild) wrap.appendChild(el.firstChild);
       walk(wrap);
+      if(isHead){ el.setAttribute('aria-label', plain); wrap.setAttribute('aria-hidden', 'true'); }
       el.appendChild(wrap);
       el.classList.add('kin');
       el.setAttribute('data-kin-done', '1');

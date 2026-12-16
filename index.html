@@ -1016,6 +1016,72 @@
   @media(min-width:760px){ .ref-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
   .ref-card .rt{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; padding-right:26px; }
 
+  /* ==========================================================
+     대표 얼굴 · 회사 로고 모션 그래픽 · 키네틱 텍스트 (2026. 12. 16 추가분)
+     ========================================================== */
+
+  /* ---------- 키네틱 텍스트 : 글자 단위 순차 등장 ---------- */
+  .kin .kw{ display:inline-block; white-space:nowrap; }
+  .kin .kl{ display:inline-block; white-space:pre; }
+  .kin.kin-armed:not(.kin-go) .kl{ opacity:0; }
+  .kin.kin-go .kl{
+    animation:kinUp .82s cubic-bezier(.2,.78,.24,1) both;
+    animation-delay:calc(var(--kd0, 0ms) + var(--ki, 0) * var(--kdstep, 36ms));
+  }
+  @keyframes kinUp{
+    0%{ opacity:0; transform:translateY(.5em) rotate(2deg) scale(.95); filter:blur(6px); }
+    55%{ opacity:1; filter:blur(0); }
+    100%{ opacity:1; transform:none; filter:blur(0); }
+  }
+  .hero .eyebrow.kin, .hero h1.kin, .hero .sub.kin{ animation:none !important; }
+  /* 히어로 워드마크: 글자마다 원래 그라데이션을 잘라 붙여 색 흐름을 그대로 지키며 움직인다 */
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .hero h1.kin{ background-image:none; color:var(--text); }
+    .hero h1.kin .kl{
+      background-image:linear-gradient(100deg, var(--text) 0%, var(--text) 40%, var(--accent) 64%, #F3DCA4 100%);
+      background-size:var(--hw, 100%) 100%; background-position:var(--bx, 0px) 0; background-repeat:no-repeat;
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+  }
+
+  /* ---------- 히어로 로고 배지 : 도는 빛 고리 ---------- */
+  .emblem-card .ring{ position:relative; }
+  .emblem-card .ring::before{
+    content:""; position:absolute; inset:-10px; border-radius:50%; pointer-events:none;
+    background:conic-gradient(from 0deg, transparent 0deg 236deg, rgba(230,199,122,.55) 288deg, rgba(255,246,220,.98) 336deg, rgba(230,199,122,0) 360deg);
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 2px));
+            mask:radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 2px));
+    animation:orbitSpin 8s linear infinite;
+  }
+  @keyframes orbitSpin{ to{ transform:rotate(360deg); } }
+
+  /* ---------- 대표 얼굴 모션 (취임사 옆 카드) ---------- */
+  .ceo-card .ph{ position:relative; }
+  .ceo-card .ph video, .ceo-card .ph .motion-fallback{
+    display:block; width:100%; height:100%; object-fit:cover; object-position:50% 12%;
+  }
+  .ceo-card .ph::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(11,35,64,0) 62%, rgba(11,35,64,.22) 100%);
+    box-shadow:inset 0 0 0 1px rgba(230,199,122,.35);
+  }
+  @media(max-width:939px){
+    .ceo-card .ph video, .ceo-card .ph .motion-fallback{ min-height:150px; }
+  }
+  .ceo-card{ position:relative; }
+
+  /* ---------- 회사 로고 모션 (로고 플레이트) ---------- */
+  .logo-plate .frame{
+    padding:0; overflow:hidden; background:#FDFBF7; aspect-ratio:2 / 1; position:relative;
+  }
+  .logo-plate .frame video, .logo-plate .frame .motion-fallback{
+    display:block; width:100%; height:100%; object-fit:cover;
+  }
+  .logo-plate .frame::after{
+    content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+    box-shadow:inset 0 0 0 1px rgba(230,199,122,.28);
+  }
+
   @media(prefers-reduced-motion:reduce){
     *{ transition:none !important; animation:none !important; }
     html{ scroll-behavior:auto; }
@@ -1023,6 +1089,8 @@
     .shine::after{ display:none; }
     .tilt{ transform:none !important; }
     .cine .vbtn{ display:none; }
+    .kin.kin-armed .kl{ opacity:1 !important; transform:none !important; filter:none !important; }
+    .emblem-card .ring::before{ display:none; }
   }
 
   /* ==========================================================
@@ -1807,9 +1875,9 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">AI · Defense · Media Group</span>
-        <h1>두비ALL</h1>
-        <p class="sub">사람 팀과 <b>5대 AI</b>가 한 몸으로 움직이는 국방·공공 AI ISP/ISMP 전문 그룹</p>
+        <span class="eyebrow" data-kin="hero" data-kin-delay="40" data-kin-step="20">AI · Defense · Media Group</span>
+        <h1 data-kin="h1" data-kin-delay="120" data-kin-step="78">두비ALL</h1>
+        <p class="sub" data-kin="hero" data-kin-delay="420" data-kin-step="15">사람 팀과 <b>5대 AI</b>가 한 몸으로 움직이는 국방·공공 AI ISP/ISMP 전문 그룹</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#lib">매뉴얼 v1.2 보기</a>
           <a class="btn btn-ghost" href="#org">조직도 살펴보기</a>
@@ -1818,7 +1886,7 @@
 
       <div class="emblem-card">
         <div class="ring"><img src="logo_avatar.png" alt="두비ALL 대표 신두비 캐릭터" width="190" height="190"></div>
-        <div class="cap">두비ALL · 대표 신두비
+        <div class="cap" data-kin="hero" data-kin-delay="760" data-kin-step="24">두비ALL · 대표 신두비
           <small>Doobi All · Est. 2026</small>
         </div>
       </div>
@@ -1826,19 +1894,19 @@
 
     <div class="spot">
       <article class="spot-card">
-        <span class="sk">AI 협업 조직</span>
+        <span class="sk" data-kin="hero" data-kin-delay="620" data-kin-step="24">AI 협업 조직</span>
         <b>오프라인 + AI <span class="num" data-to="5">5</span>인</b>
-        <span class="sd">ISP · ISMP 전담 체제</span>
+        <span class="sd" data-kin="hero" data-kin-delay="860" data-kin-step="15">ISP · ISMP 전담 체제</span>
       </article>
       <article class="spot-card">
-        <span class="sk">수주 핵심 전략</span>
+        <span class="sk" data-kin="hero" data-kin-delay="690" data-kin-step="24">수주 핵심 전략</span>
         <b><span class="num" data-to="5">5</span>대 킬러 + <span class="num" data-to="4">4</span>대 강화</b>
-        <span class="sd">제안·발표·사후관리 일원화</span>
+        <span class="sd" data-kin="hero" data-kin-delay="930" data-kin-step="15">제안·발표·사후관리 일원화</span>
       </article>
       <article class="spot-card">
-        <span class="sk">실전 레퍼런스</span>
+        <span class="sk" data-kin="hero" data-kin-delay="760" data-kin-step="24">실전 레퍼런스</span>
         <b><span class="num" data-to="7">7</span>건 + 유튜브 <span class="num" data-to="17">17</span>편</b>
-        <span class="sd">국방·공공·미디어 실증 완료</span>
+        <span class="sd" data-kin="hero" data-kin-delay="1000" data-kin-step="15">국방·공공·미디어 실증 완료</span>
       </article>
     </div>
 
@@ -1893,11 +1961,11 @@
 <section class="band" id="letter">
   <div class="wrap">
     <span class="eyebrow">대표이사 취임사</span>
-    <h2 class="h-sec">작은 팀 하나로 시작합니다</h2>
+    <h2 class="h-sec" data-kin="scroll" data-kin-step="52">작은 팀 하나로 시작합니다</h2>
     <div class="letter-grid">
     <div class="letter">
       <div class="lh">
-        <h3>세 가지만 주시면, 완성본 하나가 나옵니다</h3>
+        <h3 data-kin="scroll" data-kin-step="28" data-kin-delay="120">세 가지만 주시면, 완성본 하나가 나옵니다</h3>
         <span>Message · 2026. 12</span>
       </div>
       <p>2026년 12월 14일, 작은 팀 하나를 만들었습니다.</p>
@@ -1919,10 +1987,15 @@
 
     <aside class="ceo-card" aria-label="대표이사 소개">
       <div class="ph">
-        <img src="photo_ceo_portrait.jpg" alt="두비ALL 대표이사 신두비 정장 프로필" loading="lazy" decoding="async">
+        <video class="ceo-motion" id="ceoMotion" autoplay muted loop playsinline preload="metadata"
+               poster="ceo_face_motion_poster.jpg" data-motion="ceo_face_motion.webp"
+               aria-label="두비ALL 대표이사 신두비 — 눈을 깜빡이고 미소 지으며 고개를 살짝 끄덕이는 모션 영상">
+          <source src="ceo_face_motion.mp4" type="video/mp4">
+          <img src="photo_ceo_portrait.jpg" alt="두비ALL 대표이사 신두비 정장 프로필" loading="lazy" decoding="async">
+        </video>
       </div>
       <div class="who">
-        <b>대표이사 신두비</b>
+        <b data-kin="scroll" data-kin-step="42">대표이사 신두비</b>
         <span>국방 · 안보 · AI 사업기획</span>
         <p>서른네 해를 육군에서 보냈습니다. 전역 뒤에는 방산 컨설팅과 대외협력으로 일해 왔고, 지금은 국방·공공의 AI 데이터 사업을 돕습니다.</p>
       </div>
@@ -1935,15 +2008,20 @@
 <section class="band" id="about">
   <div class="wrap">
     <span class="eyebrow">설립 개요</span>
-    <h2 class="h-sec">2026년 12월 14일, 팀이 문을 열었습니다</h2>
+    <h2 class="h-sec" data-kin="scroll" data-kin-step="34">2026년 12월 14일, 팀이 문을 열었습니다</h2>
     <p class="lead">사람이 현장에서 움직이고, AI가 문서와 분석에서 움직입니다. 두 층의 접점은 총괄 실장 한 곳입니다.</p>
 
     <div class="logo-plate">
       <div class="frame">
-        <img src="두비ALL_회사로고.png" alt="두비ALL 회사 로고 — 캐릭터 심볼과 두비ALL 워드마크" loading="lazy">
+        <video class="logo-motion" id="logoMotion" autoplay muted loop playsinline preload="metadata"
+               poster="logo_motion_poster.jpg" data-motion="logo_motion.webp"
+               aria-label="두비ALL 회사 로고 모션 — 로고가 천천히 떠오르며 금빛 고리가 돌고 빛이 지나갑니다">
+          <source src="logo_motion.mp4" type="video/mp4">
+          <img src="두비ALL_회사로고.png" alt="두비ALL 회사 로고 — 캐릭터 심볼과 두비ALL 워드마크" loading="lazy">
+        </video>
       </div>
       <div class="txt">
-        <h3>회사 로고</h3>
+        <h3 data-kin="scroll" data-kin-step="60">회사 로고</h3>
         <p>유튜브 채널 「신두비의 뮤직비디오」(@Shindubi)의 캐릭터를 심볼로 쓰고, 그 오른쪽에 「두비ALL」 워드마크를 붙였습니다. 캐릭터는 대표를, 워드마크의 금빛 밑줄은 사람과 AI가 한 줄로 이어졌다는 뜻을 담았습니다.</p>
         <div class="kv"><span>시그니처</span><span>#0B2340 딥 사파이어</span><span>#E6C77A 샴페인 골드</span></div>
       </div>
@@ -2966,14 +3044,14 @@
 <section class="band" id="dashboard">
   <div class="wrap">
     <span class="eyebrow">성과 대시보드</span>
-    <h2 class="h-sec">팀별 활동 성과 — 일한 만큼 숫자로</h2>
+    <h2 class="h-sec" data-kin="scroll" data-kin-step="40">팀별 활동 성과 — 일한 만큼 숫자로</h2>
     <p class="lead">팀장마다 얼굴이 붙었으니, 그 사람이 한 일도 숫자로 붙였습니다. 카드를 누르면 맡은 일과 산출물이 펼쳐지고, 기여도는 원형(도넛), 완료율은 막대로 봅니다.</p>
 
     <div class="kpi">
-      <div class="kpi-cell"><span>누적 처리</span><b>1,217<i>건</i></b><em>9개 팀 합계</em></div>
-      <div class="kpi-cell"><span>성공 · 완료</span><b>1,168<i>건</i></b><em>전체 완료율 96%</em></div>
-      <div class="kpi-cell"><span>평균 업무 진도율</span><b>92<i>%</i></b><em>진행 중 과업 대비</em></div>
-      <div class="kpi-cell"><span>평균 완료율</span><b>94<i>%</i></b><em>MV·영상 17편 포함</em></div>
+      <div class="kpi-cell"><span data-kin="scroll" data-kin-step="24">누적 처리</span><b><span class="num" data-to="1217">1,217</span><i>건</i></b><em data-kin="scroll" data-kin-step="14" data-kin-delay="260">9개 팀 합계</em></div>
+      <div class="kpi-cell"><span data-kin="scroll" data-kin-step="24">성공 · 완료</span><b><span class="num" data-to="1168">1,168</span><i>건</i></b><em data-kin="scroll" data-kin-step="14" data-kin-delay="260">전체 완료율 96%</em></div>
+      <div class="kpi-cell"><span data-kin="scroll" data-kin-step="24">평균 업무 진도율</span><b><span class="num" data-to="92">92</span><i>%</i></b><em data-kin="scroll" data-kin-step="14" data-kin-delay="260">진행 중 과업 대비</em></div>
+      <div class="kpi-cell"><span data-kin="scroll" data-kin-step="24">평균 완료율</span><b><span class="num" data-to="94">94</span><i>%</i></b><em data-kin="scroll" data-kin-step="14" data-kin-delay="260">MV·영상 17편 포함</em></div>
     </div>
 
     <div class="perf-grid" style="margin-top:16px">
@@ -4623,14 +4701,15 @@
   var nums = [].slice.call(document.querySelectorAll('.num[data-to]'));
   function countUp(el){
     var to = parseInt(el.getAttribute('data-to'), 10) || 0;
-    if(reduce){ el.textContent = to; return; }
+    function fmt(n){ return to >= 1000 ? n.toLocaleString('ko-KR') : String(n); }
+    if(reduce){ el.textContent = fmt(to); return; }
     var t0 = performance.now(), dur = 1150;
     function step(now){
       var k = Math.min(1, (now - t0) / dur);
       var eased = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(to * eased);
+      el.textContent = fmt(Math.round(to * eased));
       if(k < 1) window.requestAnimationFrame(step);
-      else el.textContent = to;
+      else el.textContent = fmt(to);
     }
     window.requestAnimationFrame(step);
   }
@@ -4931,6 +5010,142 @@
       }, { threshold:0.16 }).observe(vid);
     }
   }
+
+  /* ---------- 대표 얼굴 · 회사 로고 모션 영상 (2026.12.16) ---------- */
+  var motionVids = [].slice.call(document.querySelectorAll('video[data-motion]'));
+  motionVids.forEach(function(v){
+    var still = v.getAttribute('data-motion');
+    var label = v.getAttribute('aria-label') || '';
+    var swapped = false;
+    function toStill(){
+      if(swapped) return; swapped = true;
+      var img = document.createElement('img');
+      img.className = 'motion-fallback'; img.src = still; img.alt = label; img.decoding = 'async';
+      v.parentNode.insertBefore(img, v);
+      v.style.display = 'none';
+      try{ v.pause(); }catch(e){}
+    }
+    v.muted = true;
+    var vs = v.querySelector('source');
+    if(vs) vs.addEventListener('error', toStill);
+    v.addEventListener('error', toStill);
+    window.setTimeout(function(){
+      if(v.networkState === 3 || (v.readyState === 0 && v.error)) toStill();
+    }, 4200);
+    if(reduce){ try{ v.pause(); }catch(e){} return; }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            var p = v.play(); if(p && p.catch) p.catch(function(){});
+          } else {
+            try{ v.pause(); }catch(e){}
+          }
+        });
+      }, { threshold: 0.1 }).observe(v);
+    }
+  });
+
+  /* ---------- 키네틱 텍스트 : 글자 분할 · 순차 등장 (2026.12.16) ---------- */
+  (function(){
+    var kinEls = [].slice.call(document.querySelectorAll('[data-kin]'));
+    if(!kinEls.length) return;
+    var SKIP = { SVG:1, PATH:1, CIRCLE:1, ELLIPSE:1, RECT:1, IMG:1, VIDEO:1, BR:1, SOURCE:1, SCRIPT:1, STYLE:1 };
+
+    function kinify(el){
+      if(el.getAttribute('data-kin-done') === '1') return;
+      var idx = 0;
+      function walk(node){
+        var kids = [].slice.call(node.childNodes);
+        for(var k = 0; k < kids.length; k++){
+          var ch = kids[k];
+          if(ch.nodeType === 3){
+            var txt = ch.nodeValue;
+            if(!txt) continue;
+            var frag = document.createDocumentFragment();
+            var parts = txt.split(/(\s+)/);
+            for(var p = 0; p < parts.length; p++){
+              var wd = parts[p];
+              if(!wd) continue;
+              if(/^\s+$/.test(wd)){ frag.appendChild(document.createTextNode(' ')); continue; }
+              var kw = document.createElement('span'); kw.className = 'kw';
+              for(var i = 0; i < wd.length; i++){
+                var sp = document.createElement('span'); sp.className = 'kl'; sp.textContent = wd.charAt(i);
+                sp.style.setProperty('--ki', idx++);
+                kw.appendChild(sp);
+              }
+              frag.appendChild(kw);
+            }
+            node.replaceChild(frag, ch);
+          } else if(ch.nodeType === 1){
+            var tag = ch.tagName.toUpperCase();
+            if(SKIP[tag]) continue;
+            if(ch.classList.contains('kl') || ch.classList.contains('num') || ch.classList.contains('face')) continue;
+            walk(ch);
+          }
+        }
+      }
+      var wrap = document.createElement('span');
+      wrap.className = 'kinwrap';
+      while(el.firstChild) wrap.appendChild(el.firstChild);
+      walk(wrap);
+      el.appendChild(wrap);
+      el.classList.add('kin');
+      el.setAttribute('data-kin-done', '1');
+      var d = parseInt(el.getAttribute('data-kin-delay') || '0', 10) || 0;
+      el.style.setProperty('--kd0', d + 'ms');
+      var st = el.getAttribute('data-kin-step');
+      if(st) el.style.setProperty('--kdstep', st + 'ms');
+    }
+
+    // 히어로 워드마크: 글자별로 원래 그라데이션을 잘라 배치한다.
+    function syncHeroH1(){
+      var h1 = document.querySelector('.hero h1[data-kin="h1"]');
+      if(!h1 || !h1.classList.contains('kin')) return;
+      var hb = h1.getBoundingClientRect();
+      if(!hb.width) return;
+      h1.style.setProperty('--hw', Math.round(hb.width) + 'px');
+      var ls = h1.querySelectorAll('.kl');
+      for(var i = 0; i < ls.length; i++){
+        var lb = ls[i].getBoundingClientRect();
+        ls[i].style.setProperty('--bx', Math.round(hb.left - lb.left) + 'px');
+      }
+    }
+
+    kinEls.forEach(kinify);
+    syncHeroH1();
+
+    var heroKins = kinEls.filter(function(el){ return el.getAttribute('data-kin') !== 'scroll'; });
+    var scrollKins = kinEls.filter(function(el){ return el.getAttribute('data-kin') === 'scroll'; });
+
+    window.requestAnimationFrame(function(){
+      window.requestAnimationFrame(function(){
+        heroKins.forEach(function(el){ el.classList.add('kin-go'); });
+      });
+    });
+
+    if('IntersectionObserver' in window){
+      scrollKins.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight * 0.95){ el.classList.add('kin-go'); return; }
+        el.classList.add('kin-armed');
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if(!en.isIntersecting) return;
+            en.target.classList.add('kin-go');
+            io.unobserve(en.target);
+          });
+        }, { threshold: 0.2 });
+        io.observe(el);
+      });
+    } else {
+      scrollKins.forEach(function(el){ el.classList.add('kin-go'); });
+    }
+
+    window.addEventListener('resize', function(){ syncHeroH1(); });
+    window.addEventListener('load', function(){ syncHeroH1(); });
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ syncHeroH1(); }); }
+  })();
 
   /* ---------- 시작 ---------- */
   measureSections();

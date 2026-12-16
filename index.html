@@ -172,6 +172,11 @@
   .sb-btn[data-set="b"] .dot{ background:linear-gradient(135deg,#FAF7F2 42%, #13294B 46%, #B8860B 100%); }
   .sb-btn[data-set="c"] .dot{ background:linear-gradient(135deg,#0E1412 42%, #37C79A 46%, #E6C77A 100%); }
   .sb-btn:hover{ color:var(--text); background:var(--accent-soft); }
+  @media(max-width:600px){
+    .switchbar .wrap{ gap:8px; }
+    .sb-label{ display:none; }
+    .sb-btn{ font-size:13.5px; padding:4px 9px; gap:5px; }
+  }
   .sb-btn[aria-pressed="true"]{
     color:var(--text); background:var(--accent-soft); border-color:var(--line);
   }

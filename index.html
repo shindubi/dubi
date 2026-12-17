@@ -521,6 +521,29 @@
       border-radius:50%; background:var(--accent); opacity:.7; margin:0;
     }
   }
+  /* ---------- 사람만 할 수 있는 네 가지 ---------- */
+  .human-grid{ display:grid; gap:12px; margin-top:22px; }
+  .human-row{
+    display:flex; align-items:flex-start; gap:clamp(14px,2vw,20px);
+    padding:16px clamp(16px,2.4vw,22px); min-width:0;
+    border:1px solid var(--card-bd); border-radius:var(--r);
+    background:var(--card-bg); box-shadow:var(--card-sh);
+  }
+  .human-ico{
+    flex:none; width:52px; height:52px; border-radius:14px; display:grid; place-items:center;
+    background:var(--accent-soft); border:1px solid var(--card-bd); color:var(--accent);
+  }
+  .human-ico svg{ display:block; width:26px; height:26px; }
+  .human-txt{ min-width:0; }
+  .human-no{
+    display:inline-block; font-size:12.6px; font-weight:800; letter-spacing:.16em;
+    color:var(--accent); line-height:1;
+  }
+  .human-txt h3{ font-size:18.2px; margin-top:5px; }
+  .human-txt p{ font-size:16.6px; color:var(--muted); margin-top:5px; line-height:1.62; word-break:keep-all; }
+  .human-txt p b{ color:var(--text); font-weight:700; }
+  .human-memo{ display:block; font-size:14.8px; color:var(--muted); opacity:.92; margin-top:3px; }
+
   .tbl-wrap{
     border:1px solid var(--card-bd); border-radius:var(--r); background:var(--surface);
     overflow:hidden; box-shadow:var(--card-sh);
@@ -2773,13 +2796,47 @@
     <span class="eyebrow">경계</span>
     <h2 class="h-sec">사람만 할 수 있는 네 가지</h2>
     <p class="lead">AI 팀은 이 네 가지를 대신하지 않습니다. 대신 이 네 가지가 잘 되도록 준비합니다.</p>
-    <div class="tbl-wrap" style="margin-top:22px">
-      <table class="tbl">
-        <tr><th>발주처 접촉·관계</th><td>정광희 상무 — 사전규격 팔로업, 경쟁사 분석, 담당자 소통 (통화 전 쟁점 3줄, 통화 후 기록 정리)</td></tr>
-        <tr><th>평가장 발표</th><td>박영선 PM — 대면 평가 PT, 질의 즉답 (발표 대본·Q&amp;A 30문항, 킬러 원페이지)</td></tr>
-        <tr><th>날인·공문</th><td>행정 담당 — 날인 위치 표시본, 공문 초안, 제출 체크리스트</td></tr>
-        <tr><th>최종 결정과 대외 책임</th><td>대표이사 신두비 — 게이트 표에 따라 참여·금액·일정을 정합니다</td></tr>
-      </table>
+    <div class="human-grid">
+        <article class="human-row">
+          <span class="human-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M3.4 19.2c.7-3.5 3-5.4 5.6-5.4 1.5 0 2.8.7 3.7 1.9.9-1.2 2.2-1.9 3.7-1.9 2.6 0 4.9 1.9 5.6 5.4"/></svg>
+          </span>
+          <div class="human-txt">
+            <span class="human-no">01</span>
+            <h3>발주처 접촉·관계</h3>
+            <p><b>정광희 상무</b> — 사전규격 팔로업, 경쟁사 분석, 담당자 소통 <span class="human-memo">통화 전 쟁점 3줄 · 통화 후 기록 정리</span></p>
+          </div>
+        </article>
+        <article class="human-row">
+          <span class="human-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9.6" y="2.6" width="4.8" height="9.4" rx="2.4"/><path d="M6.3 10.8a5.7 5.7 0 0 0 11.4 0"/><path d="M12 16.5v4.9"/><path d="M8.4 21.4h7.2"/></svg>
+          </span>
+          <div class="human-txt">
+            <span class="human-no">02</span>
+            <h3>평가장 발표</h3>
+            <p><b>박영선 PM</b> — 대면 평가 PT, 질의 즉답 <span class="human-memo">발표 대본 · Q&amp;A 30문항 · 킬러 원페이지</span></p>
+          </div>
+        </article>
+        <article class="human-row">
+          <span class="human-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8a2.2 2.2 0 0 1 2.2 2.2v4.1a2.2 2.2 0 0 1-1.1 1.9l-.5.3v1.3h2.6A2.4 2.4 0 0 1 20 15.6v3.6H4v-3.6a2.4 2.4 0 0 1 2.4-2.4h2.6v-1.3l-.5-.3a2.2 2.2 0 0 1-1.1-1.9V5.6a2.2 2.2 0 0 1 2.2-2.2z"/><path d="M4.6 21.4h14.8"/></svg>
+          </span>
+          <div class="human-txt">
+            <span class="human-no">03</span>
+            <h3>날인·공문</h3>
+            <p><b>행정 담당</b> — 날인 위치 표시본, 공문 초안, 제출 체크리스트</p>
+          </div>
+        </article>
+        <article class="human-row">
+          <span class="human-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.2 3v5.6c0 4.5-3.1 8.2-7.2 9.8-4.1-1.6-7.2-5.3-7.2-9.8V5.8z"/><path d="M8.7 12.1l2.3 2.3 4.4-4.6"/></svg>
+          </span>
+          <div class="human-txt">
+            <span class="human-no">04</span>
+            <h3>최종 결정과 대외 책임</h3>
+            <p><b>대표이사 신두비</b> — 게이트 표에 따라 참여·금액·일정을 정합니다</p>
+          </div>
+        </article>
     </div>
     <p class="note">AI 팀은 <b>현장에서 바로 쓸 수 있는 형태</b>로 결과를 내놓습니다. 사람과 AI가 붙어 있을 때 수주가 되고, 떨어져 있을 때 좋은 제안서가 서랍에서 죽습니다.</p>
   </div>

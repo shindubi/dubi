@@ -377,37 +377,44 @@
   .hero-facts dd{ margin:6px 0 0; font-size:17.8px; font-weight:700; }
   .hero-facts dd small{ display:block; font-weight:500; font-size:14.4px; color:var(--muted); margin-top:2px; }
 
-  /* ---------- 방문자 현황 (오늘 날짜·요일 · 오늘 · 누적) ---------- */
+  /* ---------- 방문자 현황 (쇼케이스 본부 사진 우측 하단) ---------- */
+  .cine figcaption{
+    display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 20px;
+  }
+  .cine-cap-main{ min-width:0; }
   .vbar{
     display:flex; width:-moz-fit-content; width:fit-content; max-width:100%;
-    align-items:center; gap:10px; flex-wrap:wrap;
-    margin:2px 0 18px; padding:7px 15px 7px 13px;
-    border-radius:999px; border:1px solid var(--card-bd);
-    background:var(--card-bg); box-shadow:var(--card-sh);
-    font-size:14.6px; font-weight:600; letter-spacing:.02em; color:var(--muted);
+    align-items:center; gap:12px; flex-wrap:wrap; flex:none;
+    margin:0; padding:10px 18px 10px 16px;
+    border-radius:999px; border:1px solid rgba(240,215,156,.42);
+    background:rgba(11,26,46,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    box-shadow:0 8px 24px rgba(0,0,0,.32);
+    font-size:19px; font-weight:700; letter-spacing:.02em; color:rgba(255,255,255,.88);
     animation:vbIn .85s cubic-bezier(.22,.61,.36,1) .42s both;
   }
   @keyframes vbIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
   .vb-live{
-    width:8px; height:8px; flex:none; border-radius:50%;
-    background:var(--accent); animation:vbPulse 2.6s ease-out infinite;
+    width:9px; height:9px; flex:none; border-radius:50%;
+    background:#F4CE74; animation:vbPulse 2.6s ease-out infinite;
   }
   @keyframes vbPulse{
-    0%{ box-shadow:0 0 0 0 rgba(184,134,11,.42); }
-    70%{ box-shadow:0 0 0 7px rgba(184,134,11,0); }
-    100%{ box-shadow:0 0 0 0 rgba(184,134,11,0); }
+    0%{ box-shadow:0 0 0 0 rgba(244,206,116,.55); }
+    70%{ box-shadow:0 0 0 8px rgba(244,206,116,0); }
+    100%{ box-shadow:0 0 0 0 rgba(244,206,116,0); }
   }
-  .vb-date{ color:var(--text); font-weight:700; letter-spacing:.03em; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .vb-sep{ width:1px; height:13px; flex:none; background:var(--line); }
+  .vb-date{ color:#fff; font-weight:700; letter-spacing:.03em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .vb-sep{ width:1px; height:16px; flex:none; background:rgba(255,255,255,.28); }
   .vb-item{ white-space:nowrap; }
-  .vb-item b{ margin-left:4px; color:var(--accent); font-weight:800; font-variant-numeric:tabular-nums; }
-  .vbar.is-local .vb-item b{ color:var(--text); opacity:.72; }
-  .vbar.is-local .vb-live{ background:var(--muted); opacity:.6; animation:none; }
-  .vbar.is-local::after{ content:"이 기기 기준"; font-size:12.4px; color:var(--muted); opacity:.75; }
-  @media(max-width:600px){
-    .vbar{ font-size:13.2px; gap:7px; padding:6px 12px; margin-bottom:14px; }
-    .vb-sep{ height:12px; }
-    .vbar.is-local::after{ font-size:11.6px; }
+  .vb-item b{ margin-left:5px; color:#F4CE74; font-size:21px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .vbar.is-local .vb-item b{ color:#fff; opacity:.8; }
+  .vbar.is-local .vb-live{ background:rgba(255,255,255,.55); animation:none; }
+  .vbar.is-local::after{ content:"이 기기 기준"; font-size:13.5px; color:rgba(255,255,255,.72); }
+  @media(max-width:760px){
+    .cine figcaption{ flex-direction:column; align-items:flex-start; gap:10px; }
+    .vbar{ font-size:16.5px; gap:9px; padding:8px 14px; }
+    .vb-item b{ font-size:18px; }
+    .vb-sep{ height:14px; }
+    .vbar.is-local::after{ font-size:12.5px; }
   }
   @media(prefers-reduced-motion:reduce){ .vbar{ animation:none; } .vb-live{ animation:none; } }
 
@@ -1749,7 +1756,7 @@
       <img class="avatar" src="logo_avatar.png" alt="두비ALL 로고" width="34" height="34">
       <span class="bt">
         <b>두비<i>ALL</i></b>
-        <span>Doobi All · AI Defense Media</span>
+        <span>DUBI ALL · AI Defense Media</span>
       </span>
     </a>
 
@@ -1928,13 +1935,6 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="vbar" id="visitBar" aria-label="방문자 현황">
-          <span class="vb-live" aria-hidden="true"></span>
-          <span class="vb-date" id="vbDate">2026.12.17 (목)</span>
-          <span class="vb-sep" aria-hidden="true"></span>
-          <span class="vb-item">오늘<b id="vbToday">—</b></span>
-          <span class="vb-item">누적<b id="vbTotal">—</b></span>
-        </div>
         <span class="eyebrow" data-kin="hero" data-kin-delay="40" data-kin-step="20">AI · Defense · Media Group</span>
         <h1 data-kin="h1" data-kin-delay="120" data-kin-step="78">두비ALL</h1>
         <p class="sub" data-kin="hero" data-kin-delay="420" data-kin-step="15">사람 팀과 AI 팀이 한 몸으로 움직이는 국방·공공 AI 데이터센터 ISP·ISMP 전문 기업</p>
@@ -1954,7 +1954,7 @@
           </video>
         </div>
         <div class="cap" data-kin="hero" data-kin-delay="760" data-kin-step="24">두비ALL · 대표 신두비
-          <small>Doobi All · Est. 2026</small>
+          <small>DUBI ALL · Est. 2026</small>
         </div>
       </div>
     </div>
@@ -2016,9 +2016,18 @@
       </video>
       <button class="vbtn" id="cineToggle" type="button" aria-label="영상 일시정지">II</button>
       <figcaption>
-        <span class="ceyebrow">Showcase · 본부</span>
-        <h3>본부에서 시작해, 현장으로 갑니다</h3>
-        <p><span>가산디지털단지 본부 · 2026. 6.</span></p>
+        <div class="cine-cap-main">
+          <span class="ceyebrow">Showcase · 본부</span>
+          <h3>본부에서 시작해, 현장으로 갑니다</h3>
+          <p><span>가산디지털단지 본부 · 2026. 6.</span></p>
+        </div>
+        <div class="vbar" id="visitBar" aria-label="방문자 현황">
+          <span class="vb-live" aria-hidden="true"></span>
+          <span class="vb-date" id="vbDate">2026.12.17 (목)</span>
+          <span class="vb-sep" aria-hidden="true"></span>
+          <span class="vb-item">오늘<b id="vbToday">—</b></span>
+          <span class="vb-item">누적<b id="vbTotal">—</b></span>
+        </div>
       </figcaption>
     </figure>
   </div>
@@ -2096,7 +2105,7 @@
 
     <div class="tbl-wrap" style="margin-top:22px">
       <table class="tbl">
-        <tr><th>명칭</th><td>두비ALL (Doobi All) — AI · Defense · Media Group</td></tr>
+        <tr><th>명칭</th><td>두비ALL (DUBI ALL) — AI · Defense · Media Group</td></tr>
         <tr><th>설립</th><td>2026년 12월 14일</td></tr>
         <tr><th>대표이사</th><td>신두비 — 레퍼런스·목표·마감 투입, 최종 의사결정, AI 운영 모니터링</td></tr>
         <tr><th>총괄 실장</th><td>미쓰김 — 배분·통합·100% 검수·수주 전략, 단일 창구</td></tr>

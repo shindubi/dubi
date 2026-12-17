@@ -377,6 +377,39 @@
   .hero-facts dd{ margin:6px 0 0; font-size:17.8px; font-weight:700; }
   .hero-facts dd small{ display:block; font-weight:500; font-size:14.4px; color:var(--muted); margin-top:2px; }
 
+  /* ---------- 방문자 현황 (오늘 날짜·요일 · 오늘 · 누적) ---------- */
+  .vbar{
+    display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin:0 0 18px; padding:7px 15px 7px 13px;
+    border-radius:999px; border:1px solid var(--card-bd);
+    background:var(--card-bg); box-shadow:var(--card-sh);
+    font-size:14.6px; font-weight:600; letter-spacing:.02em; color:var(--muted);
+    animation:vbIn .85s cubic-bezier(.22,.61,.36,1) .42s both;
+  }
+  @keyframes vbIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+  .vb-live{
+    width:8px; height:8px; flex:none; border-radius:50%;
+    background:var(--accent); animation:vbPulse 2.6s ease-out infinite;
+  }
+  @keyframes vbPulse{
+    0%{ box-shadow:0 0 0 0 rgba(184,134,11,.42); }
+    70%{ box-shadow:0 0 0 7px rgba(184,134,11,0); }
+    100%{ box-shadow:0 0 0 0 rgba(184,134,11,0); }
+  }
+  .vb-date{ color:var(--text); font-weight:700; letter-spacing:.03em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .vb-sep{ width:1px; height:13px; flex:none; background:var(--line); }
+  .vb-item{ white-space:nowrap; }
+  .vb-item b{ margin-left:4px; color:var(--accent); font-weight:800; font-variant-numeric:tabular-nums; }
+  .vbar.is-local .vb-item b{ color:var(--text); opacity:.72; }
+  .vbar.is-local .vb-live{ background:var(--muted); opacity:.6; animation:none; }
+  .vbar.is-local::after{ content:"이 기기 기준"; font-size:12.4px; color:var(--muted); opacity:.75; }
+  @media(max-width:600px){
+    .vbar{ font-size:13.2px; gap:7px; padding:6px 12px; margin-bottom:14px; }
+    .vb-sep{ height:12px; }
+    .vbar.is-local::after{ font-size:11.6px; }
+  }
+  @media(prefers-reduced-motion:reduce){ .vbar{ animation:none; } .vb-live{ animation:none; } }
+
   /* ---------- 카드/그리드 ---------- */
   .grid{ display:grid; gap:16px; }
   .g2{ grid-template-columns:1fr; }
@@ -1894,6 +1927,13 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
+        <div class="vbar" id="visitBar" aria-label="방문자 현황">
+          <span class="vb-live" aria-hidden="true"></span>
+          <span class="vb-date" id="vbDate">2026.12.17 (목)</span>
+          <span class="vb-sep" aria-hidden="true"></span>
+          <span class="vb-item">오늘<b id="vbToday">—</b></span>
+          <span class="vb-item">누적<b id="vbTotal">—</b></span>
+        </div>
         <span class="eyebrow" data-kin="hero" data-kin-delay="40" data-kin-step="20">AI · Defense · Media Group</span>
         <h1 data-kin="h1" data-kin-delay="120" data-kin-step="78">두비ALL</h1>
         <p class="sub" data-kin="hero" data-kin-delay="420" data-kin-step="15">사람 팀과 AI 팀이 한 몸으로 움직이는 국방·공공 AI 데이터센터 ISP·ISMP 전문 기업</p>
@@ -5504,6 +5544,152 @@
   if(audio.readyState >= 1) paint();
   audio.addEventListener('loadedmetadata', paint);
   start(false);
+})();
+</script>
+
+<script>
+/* ===== 방문자 현황 · 오늘 날짜·요일 / 오늘 방문 / 누적 방문 =====
+   공유 카운터: abacus.jasoncameron.dev (무료·CORS·HTTPS)
+   · 웹(GitHub Pages): 브라우저가 직접 /hit · /get 호출
+   · 앱 미니앱: 페이지가 바깥 네트워크에 닿지 않으므로 api/counter 프록시 호출
+   · 실패 시: localStorage 캐시로 숫자를 비우지 않고 '이 기기 기준'으로 표시
+   ============================================================ */
+(function(){
+  var bar = document.getElementById('visitBar');
+  if(!bar) return;
+  var elDate  = document.getElementById('vbDate');
+  var elToday = document.getElementById('vbToday');
+  var elTotal = document.getElementById('vbTotal');
+
+  var NS       = 'shindubi.github.io';          /* 카운터 네임스페이스 */
+  var BASE     = 'https://abacus.jasoncameron.dev';
+  var DAY_KEY  = 'dubiall-home-day-';           /* + YYYYMMDD (한국 시각 기준) */
+  var TOTAL_KEY= 'dubiall-home-total';
+  var CACHE    = 'dubiall-visit-cache-v1';
+  var SESSION  = 'dubiall-visit-session-';
+  var IN_APP   = (typeof window.initialData !== 'undefined');   /* 앱 미니앱에서만 정의됨 */
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  /* 한국 시각(Asia/Seoul) 기준 오늘 */
+  function seoulToday(){
+    var d = new Date(), y, m, day, wd;
+    try{
+      var p = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' })
+                .formatToParts(d).reduce(function(a, x){ a[x.type] = x.value; return a; }, {});
+      y = p.year; m = p.month; day = p.day;
+      wd = new Intl.DateTimeFormat('ko-KR', { timeZone:'Asia/Seoul', weekday:'short' }).format(d);
+    }catch(e){
+      var k = new Date(d.getTime() + 9 * 3600 * 1000);
+      y = String(k.getUTCFullYear()); m = pad(k.getUTCMonth() + 1); day = pad(k.getUTCDate());
+      wd = ['일','월','화','수','목','금','토'][k.getUTCDay()];
+    }
+    return {
+      ymd: y + '-' + m + '-' + day,
+      key: y + m + day,
+      label: y + '.' + m + '.' + day + ' (' + wd + ')'
+    };
+  }
+
+  var today = seoulToday();
+  elDate.textContent = today.label;
+
+  function num(v){
+    try{ return Number(v).toLocaleString('ko-KR'); }catch(e){ return String(v); }
+  }
+
+  function paint(t, total){
+    if(typeof t === 'number' && isFinite(t)) elToday.textContent = num(t);
+    if(typeof total === 'number' && isFinite(total)) elTotal.textContent = num(total);
+  }
+
+  function readCache(){
+    try{
+      var raw = localStorage.getItem(CACHE);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(!o || typeof o.total !== 'number') return null;
+      return o;
+    }catch(e){ return null; }
+  }
+  function writeCache(t, total){
+    try{ localStorage.setItem(CACHE, JSON.stringify({ ymd: today.ymd, today: t, total: total, at: Date.now() })); }catch(e){}
+  }
+
+  /* 세션 1회 집계 — 새로고침 연타로 중복 카운트되지 않게, 새 탭·새 방문자는 바로 +1 */
+  var firstToday = true;
+  try{ firstToday = !sessionStorage.getItem(SESSION + today.ymd); }catch(e){ firstToday = true; }
+  function markSession(){
+    try{ sessionStorage.setItem(SESSION + today.ymd, '1'); }catch(e){}
+  }
+
+  /* 캐시로 먼저 채워 숫자가 비어 보이지 않게 */
+  var cached = readCache();
+  if(cached){
+    paint(cached.ymd === today.ymd ? cached.today : 0, cached.total);
+  }
+
+  function fetchJSON(url, ms){
+    return new Promise(function(resolve, reject){
+      var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){ if(ctl){ try{ ctl.abort(); }catch(e){} } reject(new Error('timeout')); }, ms);
+      fetch(url, ctl ? { cache:'no-store', signal: ctl.signal } : { cache:'no-store' })
+        .then(function(r){
+          if(r.status === 404){ clearTimeout(timer); resolve({ notFound:true }); return null; }
+          if(!r.ok){ clearTimeout(timer); reject(new Error('http ' + r.status)); return null; }
+          return r.json().then(function(j){ clearTimeout(timer); resolve(j); });
+        })
+        .catch(function(e){ clearTimeout(timer); reject(e); });
+    });
+  }
+
+  /* abacus: 404(오늘 첫 방문 전) → 0, 그 밖의 실패 → null */
+  function abacusOne(path){
+    return fetchJSON(BASE + '/' + path + '?_=' + Date.now(), 6000).then(function(j){
+      if(!j) return null;
+      if(j.notFound) return 0;
+      return (j && typeof j.value === 'number') ? j.value : null;
+    }).catch(function(){ return null; });
+  }
+
+  function webCount(inc){
+    var verb = inc ? 'hit' : 'get';
+    return Promise.all([
+      abacusOne(verb + '/' + NS + '/' + DAY_KEY + today.key),
+      abacusOne(verb + '/' + NS + '/' + TOTAL_KEY)
+    ]).then(function(a){
+      if(a[0] === null || a[1] === null) return null;
+      return { today: a[0], total: a[1] };
+    });
+  }
+
+  function appCount(inc){
+    var url = 'api/counter?day=' + today.key + (inc ? '&hit=1' : '') + '&_=' + Date.now();
+    return fetchJSON(url, 8000).then(function(j){
+      if(!j || j.notFound || !j.ok) return null;
+      if(typeof j.today !== 'number' || typeof j.total !== 'number') return null;
+      return { today: j.today, total: j.total };
+    }).catch(function(){ return null; });
+  }
+
+  function fallback(){
+    var c = readCache();
+    var t = (c && c.ymd === today.ymd) ? c.today : 0;
+    var total = c ? c.total : 0;
+    if(firstToday){ t += 1; total += 1; }
+    paint(t, total);
+    bar.classList.add('is-local');
+    writeCache(t, total);
+  }
+
+  var task = IN_APP ? appCount(firstToday) : webCount(firstToday);
+  task.then(function(r){
+    if(!r){ fallback(); return; }
+    paint(r.today, r.total);
+    bar.classList.remove('is-local');
+    writeCache(r.today, r.total);
+    markSession();
+  }).catch(function(){ fallback(); });
 })();
 </script>
 </body>

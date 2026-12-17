@@ -1023,6 +1023,9 @@
   .sheet .blk li b{ color:var(--text); font-weight:700; }
   .sheet .blk.chk li::before{ content:"✓"; position:absolute; left:0; top:6px; color:var(--accent); font-weight:800; font-size:15px; }
   .sheet .blk.dot li::before{ content:""; position:absolute; left:1px; top:1.02em; width:5px; height:5px; border-radius:50%; background:var(--accent); opacity:.85; }
+  .sheet .blk.fig{ margin-top:0; }
+  .sheet .blk.fig img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  .sheet .blk.fig figcaption{ margin-top:8px; font-size:13.6px; color:var(--muted); letter-spacing:.01em; }
   .sheet .kv{
     display:grid; gap:1px; margin-top:12px; background:var(--line);
     border:1px solid var(--line); border-radius:12px; overflow:hidden;
@@ -1068,6 +1071,8 @@
   .ref-grid{ display:grid; gap:16px; grid-template-columns:1fr; }
   @media(min-width:760px){ .ref-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
   .ref-card .rt{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; padding-right:26px; }
+  .ref-thumb{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; background:#fff; margin-bottom:10px; }
+  .ref .ref-thumb{ margin-top:0; }
 
   /* ==========================================================
      대표 얼굴 · 회사 로고 모션 그래픽 · 키네틱 텍스트 (2026. 12. 16 추가분)
@@ -2975,18 +2980,27 @@
     <p class="lead">보고서·매뉴얼·영상·가이드까지, 두비ALL이 만들어 낸 산출물입니다. 카드를 선택하시면 배경과 수행 방식, 산출물, 성과를 보실 수 있습니다.</p>
 
     <div class="filt" role="tablist" aria-label="레퍼런스 분류">
-      <button type="button" role="tab" data-ref="all" aria-selected="true">전체<span class="c">7</span></button>
-      <button type="button" role="tab" data-ref="gov" aria-selected="false">국방·공공<span class="c">2</span></button>
+      <button type="button" role="tab" data-ref="all" aria-selected="true">전체<span class="c">8</span></button>
+      <button type="button" role="tab" data-ref="gov" aria-selected="false">국방·공공<span class="c">3</span></button>
       <button type="button" role="tab" data-ref="partner" aria-selected="false">협회·대외<span class="c">1</span></button>
       <button type="button" role="tab" data-ref="media" aria-selected="false">미디어·문화<span class="c">4</span></button>
     </div>
 
     <div class="ref-grid" id="refGrid">
       <article class="card ref ref-card" data-set="gov" data-d="p1" role="button" tabindex="0" aria-label="해군 AI데이터센터 ISP 요약보고서 상세 보기">
-        <div class="rt"><span class="badge">보고서</span><span class="badge mute">132장</span></div>
+        <img class="ref-thumb" src="navy_isp_cover.jpg" alt="해군 AI·데이터 센터 운용 플랫폼 구축 ISP 사업 요약 보고서(v1.1) 표지" loading="lazy" decoding="async">
+        <div class="rt"><span class="badge">보고서</span><span class="badge mute">132쪽</span></div>
         <h3>해군 AI데이터센터 ISP 요약보고서 v1.1</h3>
-        <p>132장 대용량 보고서의 열람 문제를 진단하고, 원본 손상 없이 1부(1~66쪽)·2부(67~132쪽) 경량 분할본으로 다시 구성한 문서 복구 사례입니다.</p>
-        <div class="meta">2026. 12. 15 · 132쪽 · 경량 분할 2종</div>
+        <p>해군본부가 발주한 AI·데이터센터 운용 플랫폼 구축 ISP 사업의 요약보고서입니다. 사업 개요부터 환경·현황 분석, 목표모델, 이행과제, 소요예산까지 여덟 장 132쪽으로 정리했습니다.</p>
+        <div class="meta">2026. 12 · 132쪽 · 8개 장</div>
+      </article>
+
+      <article class="card ref ref-card" data-set="gov" data-d="p8" role="button" tabindex="0" aria-label="해군 ISP 최종 결과보고서 상세 보기">
+        <img class="ref-thumb" src="navy_isp_final_cover.jpg" alt="해군 AI·데이터 센터 운용 플랫폼 구축 ISP 사업 최종보고 업무 보고 표지" loading="lazy" decoding="async">
+        <div class="rt"><span class="badge">보고서</span><span class="badge mute">126쪽</span></div>
+        <h3>해군 ISP 최종 결과보고서</h3>
+        <p>같은 사업을 마무리하며 해군본부에 올린 최종 결과보고서입니다. 환경·현황 분석 결과와 To-Be 목표모델, 이행계획, ISP 산출물을 다섯 장 126쪽으로 묶었습니다.</p>
+        <div class="meta">2026. 12 · 126쪽 · 최종 보고</div>
       </article>
 
       <article class="card ref ref-card" data-set="gov" data-d="p2" role="button" tabindex="0" aria-label="운영 매뉴얼 Ver 1.2 상세 보기">
@@ -3027,7 +3041,7 @@
       <article class="card ref ref-card" data-set="media" data-d="p7" role="button" tabindex="0" aria-label="수원 일러스트코리아 윈터 뮤직비디오 상세 보기">
         <div class="rt"><span class="badge">MV</span><span class="badge mute">4분 39초</span></div>
         <h3>수원 일러스트코리아 윈터</h3>
-        <p>사진 27장과 부스 영상 3편으로 만든 조선 힙합 뮤직비디오입니다. 고화질 마스터로 제작해 보관하고 있습니다.</p>
+        <p>사진 27장과 부스 영상 3편으로 만든 조선 힙합 뮤직비디오입니다. 1920×1080 고화질 마스터로 제작했습니다.</p>
         <div class="meta">2026. 12. 12 · 1920×1080 24fps</div>
       </article>
     </div>
@@ -3060,7 +3074,7 @@
           <li class="tl-item">
             <span class="tl-when">2026. 12.</span>
             <b>두비ALL 설립과 첫 완성본</b>
-            <p>12. 14. 두비ALL을 설립하고 운영 매뉴얼 v1.2(60쪽)를 확정했습니다. 12. 15.에는 해군 AI데이터센터 ISP 요약보고서 132장을 경량 분할본으로 재구성했고, 뮤직비디오 3편과 한국벤처투자 1분 영상, 태국 여행 가이드를 완성했습니다.</p>
+            <p>12. 9. 해군본부 AI데이터센터 ISP 사업을 최종 결과보고서(126쪽)와 요약보고서(132쪽)로 마무리했습니다. 12. 14. 두비ALL을 설립하고 운영 매뉴얼 v1.2(60쪽)를 확정했으며, 뮤직비디오 3편과 한국벤처투자 1분 영상, 태국 여행 가이드까지 완성했습니다.</p>
             <span class="tl-tag">팀 출범</span>
           </li>
           <li class="tl-item">
@@ -3175,7 +3189,7 @@
           </ul>
         </div>
         <span class="more">＋ 맡은 일과 산출물</span>
-        <div class="perf-d"><ul><li>132장 ISP 요약보고서 경량 분할본 2종</li><li>운영 매뉴얼 v1.2 60쪽 통합·검수</li><li>전화·일정·브리핑 대행과 지시 배분</li></ul></div>
+        <div class="perf-d"><ul><li>해군 ISP 요약보고서 132쪽 · 최종 결과보고서 126쪽</li><li>운영 매뉴얼 v1.2 60쪽 통합·검수</li><li>사업 일정·연락 대응과 과업 배분</li></ul></div>
       </article>
       <article class="card perf" data-team="an" tabindex="0" role="button" aria-expanded="false" aria-label="자료수집·분석팀장 성과 상세 보기" style="--dash:16;--w:95%">
         <div class="perf-h">
@@ -4607,12 +4621,22 @@
         ['kv','운영',[['시점','매월 첫째 주'],['항목','병목 · 지연 원인 · 개선안'],['보고','총괄이 먼저 올리고 대표 확인']]],
         ['p','원칙','좋은 달만 보고하지 않습니다. 나쁜 달은 조건과 함께 적습니다.']
       ]},
-    p1:{ tag:'레퍼런스 · 국방·공공', t:'해군 AI데이터센터 ISP 요약보고서 v1.1', s:'PC에서 빈 화면으로 열리던 132장 보고서를 살려 냈습니다.',
+    p1:{ tag:'레퍼런스 · 국방·공공', t:'해군 AI데이터센터 ISP 요약보고서 v1.1', s:'해군본부 AI·데이터센터 운용 플랫폼 구축 ISP 사업의 요약보고서.',
       b:[
-        ['kv','개요',[['시점','2026. 12. 15'],['분량','132장'],['산출물','경량 분할 복구본 2종']]],
-        ['p','배경','보고서가 PC에서 빈 화면으로 열렸습니다. 파일 손상인지, 해킹인지, 메모리 문제인지부터 확인해야 했습니다.'],
-        ['p','수행 방식','파일 구조를 검사해 해킹 · 손상이 아님을 확인하고, 메모리 부담을 줄인 1부(1~66쪽) · 2부(67~132쪽) 분할본으로 다시 구성했습니다.'],
-        ['dot','성과',['원본 손상 없이 전달','이후 모든 대용량 문서의 표준 절차가 됨']]
+        ['fig','navy_isp_cover.jpg','요약보고서 v1.1 표지 (2026. 12)'],
+        ['kv','개요',[['발주처','해군본부'],['사업','해군 AI·데이터센터 운용 플랫폼 구축 ISP'],['기간','2026. 5 ~ 2026. 12'],['분량','132쪽 · 8개 장']]],
+        ['p','사업 목적','해군 군사혁신 2045와 첨단과학기술 기반 해군력 건설을 뒷받침하기 위해, 해군 AI 소요 기획과 데이터 학습·모델 개발에 쓸 AI·데이터센터 운용 플랫폼의 설계와 사업계획을 세우는 일이었습니다. 세부 목표는 전 영역 AI 적용 플랫폼 설계, 데이터·자산 통합 관리, AI·데이터 업무 전반의 최적화, 군·산·학 협력센터의 효율적 운용, 안심존 기반 보안 구조 적용 다섯 가지입니다.'],
+        ['p','추진 체계','6월 착수회의를 시작으로 11월까지 해군본부와 지능데이터센터(진해)·군수사령부·교육사령부·작전사령부를 잇달아 찾아 19차에 걸친 인터뷰와 월간 보고를 진행했습니다. 8월에는 국방대·재능대 교수 등 전문가 자문을 받아 분석과 설계에 반영했습니다.'],
+        ['p','플랫폼 구상','핵심성공요소(CSF) 8개와 정보화요구사항(CIR) 18개를 세우고, MLOps 기반 모델 생애주기 관리와 GPU·스토리지 확장, 데이터 레이크, 제로트러스트 보안, 온톨로지 기반 비정형 데이터 관리로 목표모델을 설계했습니다. 이행과제는 영향도와 긴급도로 우선순위를 매겨 즉시 7개, 단기 7개, 중기 4개로 나눴습니다.'],
+        ['dot','성과',['132쪽 요약보고서 납품 (8개 장)','CSF 8개 · CIR 18개 도출과 이행과제 우선순위 수립','연도별 소요예산과 중장기 로드맵 제시']]
+      ]},
+    p8:{ tag:'레퍼런스 · 국방·공공', t:'해군 ISP 최종 결과보고서', s:'사업을 마무리하며 해군본부에 올린 최종 결과보고서.',
+      b:[
+        ['fig','navy_isp_final_cover.jpg','최종 결과보고서(최종보고 업무 보고) 표지 (2026. 12)'],
+        ['kv','개요',[['발주처','해군본부'],['문서','최종보고 업무 보고'],['분량','126쪽 · 5개 장'],['시기','2026. 12']]],
+        ['p','보고 구성','사업 개요와 추진 경과, 사업추진 일정·진도에 이어 Ⅳ장에 최종보고 업무 추진 내용을 두었습니다. 환경·현황 분석 결과, 해군 AI 플랫폼 비전과 전략, To-Be 목표모델 개념 설계와 설계 결과, To-Be 이행계획, ISP 결과보고서 부록과 기타 산출물, 향후 일정까지 담았습니다.'],
+        ['p','수행 방식','사업 기간에 쌓인 인터뷰·회의 기록과 장별 산출물을 한 흐름으로 다시 맞추고, 발주처 담당관의 1·2차 검토 의견과 조치내용 조견표를 반영해 최종본을 확정했습니다.'],
+        ['dot','성과',['126쪽 최종 결과보고서 제출','발주처 검토 의견을 반영한 최종본 확정','사업 종료 뒤에도 참조할 수 있는 기준 문서']]
       ]},
     p2:{ tag:'레퍼런스 · 국방·공공', t:'운영 매뉴얼 Ver 1.2', s:'팀의 편제와 운영 절차를 문서 하나로 확정했습니다.',
       b:[
@@ -4624,7 +4648,7 @@
     p3:{ tag:'레퍼런스 · 협회·대외', t:'칠순 기념 태국 여행 가이드', s:'부부 2인 9박 10일 — 방콕 · 치앙마이 · 치앙다오.',
       b:[
         ['kv','개요',[['시점','2027. 2월 출발'],['기간','9박 10일'],['상태','준비 진행 중']]],
-        ['p','배경','칠순을 기념한 부부 여행입니다. 이동이 많지 않고 무리하지 않는 쪽으로 짰습니다.'],
+        ['p','배경','칠순을 기념한 부부 여행을 위한 가이드입니다. 이동이 많지 않고 무리하지 않는 쪽으로 일정을 짰습니다.'],
         ['p','수행 방식','일정표와 경비표, 일정 지도, 현지 교통 · 환전 · QR 결제 · eSIM · 입국 준비를 한 묶음으로 정리했습니다.'],
         ['dot','산출물',['일정표 · 경비 산출표','일정 지도','준비 체크리스트']]
       ]},
@@ -4633,13 +4657,13 @@
         ['kv','개요',[['시점','2026. 12. 15'],['규격','55~60초 · 9:16'],['상태','출품 준비']]],
         ['p','배경','모태펀드의 구조와 역할을, 정책을 모르는 사람도 한 번에 이해하도록 만드는 것이 과제였습니다.'],
         ['p','수행 방식','세로형 한 화면에 한 메시지만 두고, CI 삽입과 생성형 AI 고지까지 공모 규격에 맞췄습니다.'],
-        ['dot','성과',['출품 규격 충족','정책 설명을 1분 안에']]
+        ['dot','성과',['출품 규격 충족','정책 내용을 1분 안에 전달']]
       ]},
     p5:{ tag:'레퍼런스 · 미디어·문화', t:'도전365 총서 1·2권 뮤직비디오', s:'조선 힙합과 클래식, 두 권을 두 편의 영상으로.',
       b:[
         ['kv','개요',[['공개','2026. 12. 15'],['길이','4분 08초 · 4분 09초'],['채널','@Shindubi']]],
         ['p','배경','총서 1권 「내 무대의 주인」과 2권 「문밖의 노래」를 각각의 장르로 살렸습니다.'],
-        ['p','수행 방식','가사와 비트에 맞춰 장면 길이를 다시 잡고, 1080p로 마스터했습니다.'],
+        ['p','수행 방식','가사와 비트에 맞춰 장면 길이를 잡고 1080p 마스터로 완성했습니다.'],
         ['dot','성과',['유튜브 전체 공개','총서 홍보 영상으로 사용']]
       ]},
     p6:{ tag:'레퍼런스 · 미디어·문화', t:'「얼쑤, 비이닷 병점」 뮤직비디오', s:'사진 28장과 강연 한 편으로 만든 남사당 풍물 영상.',
@@ -4647,14 +4671,14 @@
         ['kv','개요',[['공개','2026. 12. 13'],['규격','1920×1080 24fps · 4분 39초']]],
         ['p','배경','병점역 비이닷 방문 사진과 〈동네를 파는 사람들〉 강연을 한 편으로 묶었습니다.'],
         ['p','수행 방식','세로 사진의 비율을 살리고 자막 타이밍을 정리해 1920×1080 24fps로 완성했습니다.'],
-        ['dot','성과',['사진 왜곡 · 자막 깜빡임 수정','행사 기록 영상으로 보관']]
+        ['dot','성과',['세로 사진 비율 유지 · 자막 정리','행사 기록 영상으로 완성']]
       ]},
     p7:{ tag:'레퍼런스 · 미디어·문화', t:'수원 일러스트코리아 윈터', s:'사진 27장과 부스 영상 3편으로 만든 조선 힙합 영상.',
       b:[
         ['kv','개요',[['공개','2026. 12. 12'],['규격','1920×1080 24fps · 4분 39초']]],
         ['p','배경','행사 하루를 사진과 부스 영상으로 기록한 영상입니다.'],
-        ['p','수행 방식','고화질 마스터로 인코딩하고 원본은 따로 보관합니다.'],
-        ['dot','성과',['HQ 마스터 보관','이후 영상 화질 기준의 기준점']]
+        ['p','수행 방식','1920×1080 고화질 마스터로 완성했습니다.'],
+        ['dot','성과',['HQ 마스터 완성','행사 하루를 담은 기록 영상']]
       ]}
   };
 
@@ -4807,7 +4831,9 @@
     var h = '';
     list.forEach(function(blk){
       var type = blk[0], head = blk[1], body = blk[2];
-      if(type === 'p'){
+      if(type === 'fig'){
+        h += '<figure class="blk fig"><img src="' + head + '" alt="' + body + '" loading="lazy" decoding="async"><figcaption>' + body + '</figcaption></figure>';
+      } else if(type === 'p'){
         h += '<div class="blk"><h4>' + head + '</h4><p>' + body + '</p></div>';
       } else if(type === 'chk' || type === 'dot'){
         h += '<div class="blk ' + type + '"><h4>' + head + '</h4><ul>' +

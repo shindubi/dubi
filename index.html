@@ -588,6 +588,8 @@
   .member p{ font-size:16px; line-height:1.45; }
   .member p b{ font-weight:700; }
   .member p span{ display:block; color:var(--muted); font-size:14.4px; }
+  .member p span a.member-link{ color:var(--accent); font-weight:700; border-bottom:1px dashed currentColor; word-break:break-all; }
+  .member p span a.member-link:hover{ border-bottom-style:solid; }
   .band-line{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin-top:22px; }
   .pill{
     display:inline-flex; align-items:center; gap:7px; font-size:15.6px; font-weight:600;
@@ -2438,6 +2440,7 @@
           <div class="member"><span class="m-no">·</span><p><b>KEDA · 해외 협력</b><span>영문 서한·MOU·번역 대조표</span></p></div>
           <div class="member"><span class="m-no">·</span><p><b>군 동기 · 학술 자문</b><span>칼럼 분석·논문 요약·자문 의견서</span></p></div>
           <div class="member"><span class="m-no">·</span><p><b>화성시민대학 · 지역사회</b><span>수필 윤문·강의자료·공문</span></p></div>
+          <div class="member"><span class="m-no">·</span><p><b>국내외 자원봉사 및 나눔</b><span>봉사·나눔 활동 기획과 동행</span></p></div>
           <div class="member"><span class="m-no">·</span><p><b>수시 대외 의뢰</b><span>강의·자문·인터뷰·추천서</span></p></div>
         </div>
 
@@ -2468,6 +2471,7 @@
           </div>
           <div class="member"><span class="m-no">·</span><p><b>개인 SNS · 유튜브</b><span>페이스북·유튜브 채널 관리</span></p></div>
           <div class="member"><span class="m-no">·</span><p><b>창작 · 미디어</b><span>자작곡·뮤직비디오·수필·그림</span></p></div>
+          <div class="member"><span class="m-no">·</span><p><b>아이패드 디지털 드로잉</b><span>캐리커처 · 어반 스케치 활동 · <a class="member-link" href="https://facebook.com/ipadgallery.kr" target="_blank" rel="noopener">facebook.com/ipadgallery.kr</a></span></p></div>
           <div class="member"><span class="m-no">·</span><p><b>여행 · 생활</b><span>항공·숙소·차량·쇼핑</span></p></div>
           <div class="member"><span class="m-no">·</span><p><b>전화 · 브리핑</b><span>전화 대행·아침 브리핑·일정</span></p></div>
         </div>
@@ -4513,18 +4517,18 @@
         ['dot','팀별 담당',['<b>총괄·수주전략</b> — 배분 · 통합 · 검수 · 레드팀','<b>①자료수집·분석</b> — RFP · WBS · 리서치','<b>②디자인·문서제작</b> — 제안서 · PT · 원페이지','<b>③자체검수·보안감사</b> — 품질 게이트 · 계정 감사','<b>④행정지원·감리대응</b> — 견적 · 회의록 · 감리']],
         ['dot','산출물',['제안서 본문 · 평가 PT · 킬러 원페이지','방어형 RTM · 회의록 · 감리 조치내역서']]
       ]},
-    b2:{ f:'ext', tag:'조직 · 축 2', t:'대외협력지원팀', s:'KEDA · 해외 협력, 학술 자문, 지역사회, 수시 대외 의뢰를 맡습니다.',
+    b2:{ f:'ext', tag:'조직 · 축 2', t:'대외협력지원팀', s:'KEDA · 해외 협력, 학술 자문, 지역사회, 자원봉사·나눔, 수시 대외 의뢰를 맡습니다.',
       b:[
         ['p','역할','사업 본부와 사람은 공유하지만 보관은 분리합니다. 대외로 나가는 글은 발송 전에 대표 승인을 거칩니다.'],
         ['kv','운영 기준',[['표준','24시간'],['긴급','2시간'],['발송','대표 승인 후'],['보관','대외 폴더 분리']]],
-        ['dot','하는 일',['영문 서한 · MOU 초안과 번역 대조표','칼럼 분석 · 논문 요약 · 자문 의견서','수필 윤문 · 강의자료 · 공문','강의 · 자문 · 인터뷰 · 추천서']],
+        ['dot','하는 일',['영문 서한 · MOU 초안과 번역 대조표','칼럼 분석 · 논문 요약 · 자문 의견서','수필 윤문 · 강의자료 · 공문','국내외 자원봉사 · 나눔 활동 기획','강의 · 자문 · 인터뷰 · 추천서']],
         ['p','경계','상대가 사람인 일에 AI가 먼저 닿지 않습니다. 초안과 준비까지 하고, 연락은 대표이사가 합니다.']
       ]},
     b3:{ f:'med', tag:'조직 · 축 3', t:'개인 수행비서팀', s:'SNS · 창작 · 여행 · 전화. 사업 폴더와 분리해 단독으로 처리합니다.',
       b:[
         ['p','역할','개인 일정과 창작, 생활 행정을 맡습니다. 사업 자료와 섞이지 않도록 입구에서부터 분리해 둡니다.'],
         ['kv','경계',[['보안','입구 차단 · 이중 보안'],['결제','본인 기기에서 마무리'],['전화','신원을 밝히고 시작']]],
-        ['dot','하는 일',['페이스북 · 유튜브 채널 관리','자작곡 · 뮤직비디오 · 수필 · 그림','항공 · 숙소 · 차량 · 쇼핑 준비','전화 대행 · 아침 브리핑 · 일정']],
+        ['dot','하는 일',['페이스북 · 유튜브 채널 관리','자작곡 · 뮤직비디오 · 수필 · 그림','아이패드 드로잉 — 캐리커처 · 어반 스케치','항공 · 숙소 · 차량 · 쇼핑 준비','전화 대행 · 아침 브리핑 · 일정']],
         ['p','원칙','돈이 나가거나 계정이 바뀌는 일은 준비까지만 합니다. 마지막 확인은 대표이사가 합니다.']
       ]},
     sup1:{ f:'biz', tag:'지원 조직', t:'대외영업팀', s:'GitHub의 오픈소스 스킬과 신기술을 상시로 뒤져, 쓸 만한 것만 팀의 역량으로 바꿉니다.',
@@ -4955,7 +4959,10 @@
       t.className = 'tap'; t.setAttribute('aria-hidden','true'); t.textContent = '+';
       el.appendChild(t);
     }
-    el.addEventListener('click', function(){ openSheet(el.getAttribute('data-d'), el); });
+    el.addEventListener('click', function(e){
+      if(e.target.closest && e.target.closest('a')) return;
+      openSheet(el.getAttribute('data-d'), el);
+    });
     el.addEventListener('keydown', function(e){
       if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSheet(el.getAttribute('data-d'), el); }
     });

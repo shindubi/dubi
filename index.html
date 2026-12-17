@@ -1583,6 +1583,8 @@
   .loc-fill span{ font-size:15.4px; color:var(--muted); line-height:1.6; word-break:keep-all; }
   .loc-mapwrap .note{ margin:0; font-size:14.8px; }
   #location .loc-note{ margin:12px 0 0; font-size:14.8px; }
+  .loc-mapfoot{ display:flex; justify-content:flex-end; margin-top:10px; }
+  @media(min-width:920px){ .loc-mapfoot{ margin-bottom:clamp(18px,2.6vw,24px); } }
 
   /* ---------- 두비팀 화상회의실 ---------- */
   @media(min-width:980px) and (max-width:1120px){
@@ -4084,10 +4086,6 @@
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5H6A2.5 2.5 0 0 0 3.5 8v9"/></svg>
             주소 복사
           </button>
-          <a class="btn btn-ghost" href="https://maps.google.com/?cid=13660755852461863966" target="_blank" rel="noopener">
-            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            구글 지도에서 열기
-          </a>
         </div>
       </div>
 
@@ -4095,7 +4093,7 @@
       <div class="loc-mapwrap">
         <figure class="loc-map">
           <iframe id="locMapFrame" title="두비ALL 본부 위치 — 한라원앤원타워" loading="lazy"
-                  src="https://maps.google.com/maps?q=37.4770579,126.8796693&amp;z=17&amp;output=embed"
+                  src="https://maps.google.com/maps?q=37.4770579,126.8796693&amp;z=17&amp;hl=ko&amp;output=embed"
                   referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           <div class="loc-fill" id="locFill" hidden>
             <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -4104,6 +4102,12 @@
             <a class="btn btn-solid" href="https://maps.google.com/?cid=13660755852461863966" target="_blank" rel="noopener">구글 지도에서 열기</a>
           </div>
         </figure>
+        <div class="loc-mapfoot">
+          <a class="btn btn-ghost" href="https://maps.google.com/?cid=13660755852461863966" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            구글 지도에서 열기
+          </a>
+        </div>
       </div>
     </div>
     <p class="note loc-note">지도가 보이지 않는 화면(앱·미니앱 안)에서는 위 <b>구글 지도에서 열기</b>를 눌러 주세요. 같은 곳으로 열립니다.</p>
@@ -5503,22 +5507,22 @@
   var locFrame = document.getElementById('locMapFrame');
   var locFill  = document.getElementById('locFill');
   if(locFrame && locFill){
-    var locInApp = false;
-    try{ locInApp = (window.self !== window.top); }catch(e){ locInApp = true; }
-    var locLoaded = false, locTimedOut = false;
-    var showFill = function(){ locFrame.style.display = 'none'; locFill.hidden = false; };
+    /* 지도는 기본으로 그대로 띄웁니다. 앱(미니앱) 안이거나 프레임이 실제로 차단된 화면에서만 안내를 덮습니다. */
+    var locInApp = (typeof window.initialData !== 'undefined');
+    if(!locInApp){
+      try{
+        if(location.protocol === 'pickle:') locInApp = true;
+        else if(/Pickle/i.test(navigator.userAgent || '')) locInApp = true;
+      }catch(e){}
+    }
+    var showFill = function(){ locFill.hidden = false; };
     if(locInApp) showFill();
-    /* 미니앱처럼 외부 지도가 막히는 화면 — CSP 차단을 잡아 대체 안내를 보여 줍니다. */
     document.addEventListener('securitypolicyviolation', function(e){
       var d = (e.violatedDirective || '') + ' ' + (e.effectiveDirective || '');
       if(d.indexOf('frame-src') > -1) showFill();
     });
-    /* 지도가 시간 안에 열리지 않으면 대체 안내로 바꾸고, 늦게라도 열리면 지도로 돌립니다. */
-    locFrame.addEventListener('load', function(){
-      locLoaded = true;
-      if(locTimedOut && !locInApp){ locFill.hidden = true; locFrame.style.display = ''; }
-    });
-    window.setTimeout(function(){ locTimedOut = true; if(!locInApp && !locLoaded) showFill(); }, 4500);
+    /* 지도가 실제로 열리면 (브라우저) 안내를 걷습니다. */
+    locFrame.addEventListener('load', function(){ if(!locInApp) locFill.hidden = true; });
   }
 })();
 </script>

@@ -350,6 +350,12 @@
     display:block; margin-top:5px; font-size:13.1px; letter-spacing:.2em;
     color:var(--muted); text-transform:uppercase; font-weight:600;
   }
+  .emblem-card .cap .hero-mail{
+    text-transform:none; letter-spacing:.01em; font-size:13.4px; line-height:1.7;
+    font-weight:600; color:var(--muted); word-break:break-all;
+  }
+  .emblem-card .cap .hero-mail a{ border-bottom:1px solid var(--line); }
+  .emblem-card .cap .hero-mail a:hover{ color:var(--accent); border-bottom-color:var(--accent); }
 
   /* 스포트라이트 3카드 */
   .spot{ display:grid; gap:14px; grid-template-columns:1fr; margin-top:clamp(30px,4vw,52px); }
@@ -1024,7 +1030,7 @@
   .sheet .blk.chk li::before{ content:"✓"; position:absolute; left:0; top:6px; color:var(--accent); font-weight:800; font-size:15px; }
   .sheet .blk.dot li::before{ content:""; position:absolute; left:1px; top:1.02em; width:5px; height:5px; border-radius:50%; background:var(--accent); opacity:.85; }
   .sheet .blk.fig{ margin-top:0; }
-  .sheet .blk.fig img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  .sheet .blk.fig img{ display:block; width:100%; height:auto; max-height:46vh; object-fit:contain; border:1px solid var(--line); border-radius:12px; background:#fff; }
   .sheet .blk.fig figcaption{ margin-top:8px; font-size:13.6px; color:var(--muted); letter-spacing:.01em; }
   .sheet .kv{
     display:grid; gap:1px; margin-top:12px; background:var(--line);
@@ -1959,7 +1965,7 @@
           </video>
         </div>
         <div class="cap" data-kin="hero" data-kin-delay="760" data-kin-step="24">두비ALL · 대표 신두비
-          <small>DUBI ALL · Est. 2026</small>
+          <small class="hero-mail"><a href="mailto:lionfeet@naver.com">lionfeet@naver.com</a> · <a href="mailto:lionsfrog@gmail.com">lionsfrog@gmail.com</a></small>
         </div>
       </div>
     </div>
@@ -2031,7 +2037,7 @@
           <span class="vb-date" id="vbDate">2026.12.17 (목)</span>
           <span class="vb-sep" aria-hidden="true"></span>
           <span class="vb-item">오늘<b id="vbToday">—</b></span>
-          <span class="vb-item">누적<b id="vbTotal">—</b></span>
+          <span class="vb-item">누적 방문 수<b id="vbTotal">—</b></span>
         </div>
       </figcaption>
     </figure>
@@ -4025,6 +4031,7 @@
       </div>
       <p>국방·공공 AI 데이터센터 ISP·ISMP 컨설팅. 사람 팀과 AI 7팀이 한 몸으로 움직입니다.</p>
       <p style="margin-top:8px">설립 2026. 12. 14 · 대표이사 신두비 · 총괄 실장 미쓰김</p>
+      <p style="margin-top:8px">대표 메일 <a href="mailto:lionfeet@naver.com">lionfeet@naver.com</a> · <a href="mailto:lionsfrog@gmail.com">lionsfrog@gmail.com</a></p>
     </div>
     <div class="foot-right">
       웹 <a href="https://shindubi.github.io/dubi/">shindubi.github.io/dubi</a> · GitHub <a href="https://github.com/shindubi">@shindubi</a><br>
@@ -5175,6 +5182,7 @@
           } else if(ch.nodeType === 1){
             var tag = ch.tagName.toUpperCase();
             if(SKIP[tag]) continue;
+            if(tag === 'A' || ch.classList.contains('hero-mail')) continue;
             if(ch.classList.contains('kl') || ch.classList.contains('num') || ch.classList.contains('face')) continue;
             walk(ch);
           }

@@ -5845,9 +5845,12 @@
   }
   links.forEach(function(a){
     a.setAttribute('title', inApp ? '미쓰김에게 요청' : 'lionfeet@naver.com 으로 메일 보내기');
-    a.addEventListener('click', function(){
+    a.addEventListener('click', function(e){
       if(!inApp) return;
-      a.setAttribute('href', 'prompt:' + a.getAttribute('data-prompt'));
+      e.preventDefault();
+      var pl = 'prompt:' + a.getAttribute('data-prompt');
+      a.setAttribute('href', pl);
+      window.location.href = pl;
     });
   });
 })();

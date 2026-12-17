@@ -1,21 +1,28 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="utf-8"><title>1440 layout check</title>
-<style>html,body{margin:0;padding:0;background:#fff}iframe{display:block;width:1440px;height:1000px;border:0}</style>
+<style>html,body{margin:0;padding:0;background:#fff}iframe{display:block;width:1440px;height:1200px;border:0}</style>
 </head>
 <body>
-<iframe id="f" src="./"></iframe>
+<iframe id="f"></iframe>
 <script>
 var m = location.search.match(/[?&]s=([^&]+)/);
+var y = location.search.match(/[?&]y=(-?\d+)/);
 var f = document.getElementById('f');
-function jump(){
-  if(!m) return;
-  try{
-    var w = f.contentWindow, d = w.document, el = d.getElementById(m[1]);
-    if(el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 108);
-  }catch(e){}
-}
-f.addEventListener('load', function(){ setTimeout(jump, 500); });
+var src = './?v=' + Date.now() + (m ? '#' + m[1] : '');
+f.addEventListener('load', function(){
+  setTimeout(function(){
+    try{
+      var w = f.contentWindow, d = w.document;
+      if(m){
+        var el = d.getElementById(m[1]);
+        if(el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 108);
+      }
+      if(y) w.scrollTo(0, w.scrollY + parseInt(y[1], 10));
+    }catch(e){}
+  }, 700);
+});
+f.src = src;
 </script>
 </body>
 </html>

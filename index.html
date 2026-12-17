@@ -379,8 +379,9 @@
 
   /* ---------- 방문자 현황 (오늘 날짜·요일 · 오늘 · 누적) ---------- */
   .vbar{
-    display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;
-    margin:0 0 18px; padding:7px 15px 7px 13px;
+    display:flex; width:-moz-fit-content; width:fit-content; max-width:100%;
+    align-items:center; gap:10px; flex-wrap:wrap;
+    margin:2px 0 18px; padding:7px 15px 7px 13px;
     border-radius:999px; border:1px solid var(--card-bd);
     background:var(--card-bg); box-shadow:var(--card-sh);
     font-size:14.6px; font-weight:600; letter-spacing:.02em; color:var(--muted);

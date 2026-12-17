@@ -5617,11 +5617,10 @@
     try{ localStorage.setItem(CACHE, JSON.stringify({ ymd: today.ymd, today: t, total: total, at: Date.now() })); }catch(e){}
   }
 
-  /* 세션 1회 집계 — 새로고침 연타로 중복 카운트되지 않게, 새 탭·새 방문자는 바로 +1 */
+  /* 당분간은 같은 탭 새로고침 연타도 매번 카운트 (중복 방지 일시 해제) */
   var firstToday = true;
-  try{ firstToday = !sessionStorage.getItem(SESSION + today.ymd); }catch(e){ firstToday = true; }
   function markSession(){
-    try{ sessionStorage.setItem(SESSION + today.ymd, '1'); }catch(e){}
+    /* 중복 방지 재활성화 시 sessionStorage 복원 */
   }
 
   /* 캐시로 먼저 채워 숫자가 비어 보이지 않게 */

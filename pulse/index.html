@@ -1205,8 +1205,8 @@ window.addEventListener("error", function (e) {
   });
   window.addEventListener("resize", function () { renderChart(); });
 
-  /* PWA 서비스워커 (웹에서만) */
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  /* PWA 서비스워커 — GitHub Pages 로 열었을 때만 (미니앱 안에서는 등록하지 않음) */
+  if ("serviceWorker" in navigator && /(^|\.)github\.io$/.test(location.hostname)) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function () {});
     });

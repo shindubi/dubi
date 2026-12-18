@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Token Pulse">
+  <defs>
+    <radialGradient id="g1" cx="26%" cy="16%" r="78%">
+      <stop offset="0" stop-color="#3b2a6b"/>
+      <stop offset="55%" stop-color="#141a2b"/>
+      <stop offset="100%" stop-color="#0b0e17"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="84%" cy="8%" r="62%">
+      <stop offset="0" stop-color="#0e7490" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#0e7490" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bae6fd"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#g1)"/>
+  <rect width="512" height="512" rx="112" fill="url(#g2)"/>
+
+  <!-- 관제 콘솔의 세 계기 -->
+  <g opacity=".95">
+    <rect x="112" y="352" width="80" height="56" rx="16" fill="#0f1726" stroke="rgba(56,189,248,.55)" stroke-width="3"/>
+    <rect x="216" y="328" width="80" height="80" rx="16" fill="#0f1726" stroke="rgba(52,211,153,.55)" stroke-width="3"/>
+    <rect x="320" y="368" width="80" height="40" rx="16" fill="#0f1726" stroke="rgba(251,146,60,.55)" stroke-width="3"/>
+    <rect x="124" y="380" width="56" height="12" rx="6" fill="#38bdf8"/>
+    <rect x="228" y="360" width="56" height="12" rx="6" fill="#34d399"/>
+    <rect x="332" y="384" width="56" height="12" rx="6" fill="#fb923c"/>
+  </g>
+
+  <!-- 번개 -->
+  <path d="M292 84 168 252c-7 10 0 24 12 24h74l-22 148c-2 12 14 18 21 8l124-168c7-10 0-24-12-24h-74l22-148c2-12-14-18-21-8Z"
+        fill="url(#bolt)" filter="url(#glow)"/>
+  <rect x="112" y="440" width="288" height="14" rx="7" fill="url(#bar)" opacity=".9"/>
+</svg>

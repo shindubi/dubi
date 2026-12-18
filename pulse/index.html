@@ -306,7 +306,8 @@ select{
   position:absolute;left:50%;transform:translateX(-50%);bottom:-19px;font-size:10.5px;color:var(--dim);
   white-space:nowrap;font-family:"JetBrains Mono",monospace;
 }
-.chart-empty{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--dim);pointer-events:none;text-align:center;padding:0 10px}
+.blab.today{color:var(--muted);font-weight:600}
+.chart-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--dim);pointer-events:none;text-align:center;padding:0 10px;line-height:1.6}
 .chart-empty[hidden]{display:none}
 
 /* 비교 표 */
@@ -452,7 +453,7 @@ window.addEventListener("error", function (e) {
     <div class="chart">
       <div class="gridlines"><i></i><i></i><i></i><i></i></div>
       <div class="bars" id="bars"></div>
-      <div class="chart-empty" id="chartEmpty" hidden>아직 기록이 없습니다 · 카드의 <b>&nbsp;+1 대화&nbsp;</b>를 눌러 시작하세요</div>
+      <div class="chart-empty" id="chartEmpty" hidden><span>아직 기록이 없습니다 · 카드의 <b>+1 대화</b>를 눌러 시작하세요</span></div>
     </div>
     <div class="cmp" id="cmp"></div>
   </section>
@@ -916,6 +917,7 @@ window.addEventListener("error", function (e) {
     document.getElementById("chartEmpty").hidden = any;
 
     var step = n === 7 ? 1 : 5;
+    var wide = document.getElementById("bars").clientWidth > 560;
     var html = "";
     rows.forEach(function (row, idx) {
       var h = row.tot / max * 100;
@@ -928,9 +930,10 @@ window.addEventListener("error", function (e) {
         segs += '<i style="height:' + ph.toFixed(2) + '%;background:' + SVC[si].c + ';box-shadow:0 0 8px -2px ' + SVC[si].c + '"></i>';
       });
       var showLab = (n === 7) || (idx % step === 0) || idx === rows.length - 1;
+      var lab = (n === 7 && !wide) ? String(new Date(row.t).getDate()) : fmtDate(row.t);
       html += '<div class="bcol" title="' + fmtDate(row.t) + ' · ' + row.tot + '회">' +
         '<div class="stack" style="height:' + Math.max(row.tot > 0 ? 2 : 0, h).toFixed(2) + '%">' + segs + '</div>' +
-        (showLab ? '<span class="blab">' + fmtDate(row.t) + '</span>' : '') +
+        (showLab ? '<span class="blab' + (idx === rows.length - 1 ? ' today' : '') + '">' + lab + '</span>' : '') +
         '</div>';
     });
     document.getElementById("bars").innerHTML = html;

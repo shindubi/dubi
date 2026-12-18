@@ -798,15 +798,15 @@ window.addEventListener("error", function (e) {
     var area = d + " L" + pts[n - 1][0].toFixed(1) + "," + H + " L" + pts[0][0].toFixed(1) + "," + H + " Z";
     var gid = "sg-" + s.id;
     var last = pts[n - 1];
-    var dash = max === 0 ? ' stroke-dasharray="4 5" opacity=".45"' : "";
+    var dash = max === 0 ? ' stroke-dasharray="4 5" opacity="0"' : "";
     return '' +
       '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0" stop-color="' + s.c + '" stop-opacity=".45"/>' +
         '<stop offset="1" stop-color="' + s.c + '" stop-opacity="0"/>' +
       '</linearGradient></defs>' +
       (max === 0 ? "" : '<path d="' + area + '" fill="url(#' + gid + ')"/>') +
-      '<path d="' + d + '" fill="none" stroke="' + s.c + '" stroke-width="2" stroke-linecap="round" ' +
-        'vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 6px ' + s.c + ')"' + dash + '/>' +
+      (max === 0 ? "" : '<path d="' + d + '" fill="none" stroke="' + s.c + '" stroke-width="2" stroke-linecap="round" ' +
+        'vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 6px ' + s.c + ')"/>') +
       (max === 0 ? "" : '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.6" fill="#fff" opacity=".95"/>');
   }
 

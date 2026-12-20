@@ -1518,7 +1518,7 @@
     background:var(--accent); color:var(--on-accent); white-space:nowrap;
   }
 
-  /* ---------- 외부 상근 에이전트 (조직도) ---------- */
+  /* ---------- 외부 파트너 5개 본부 (조직도) ---------- */
   .ext-wrap{ margin-top:28px; }
   .ext-h{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .ext-h h3{ font-size:19px; }
@@ -1526,17 +1526,42 @@
     font-size:13.5px; font-weight:800; letter-spacing:.05em; padding:4px 9px; border-radius:6px;
     border:1px dashed var(--accent); color:var(--accent); white-space:nowrap;
   }
-  .ext-grid{ display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
-  @media(min-width:640px){ .ext-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } .ext-card:last-child:nth-child(odd){ grid-column:1 / -1; } }
-  @media(min-width:920px){
-    .ext-grid{ grid-template-columns:repeat(6, minmax(0,1fr)); }
-    .ext-card{ grid-column:span 2; }
-    .ext-card:nth-child(4), .ext-card:nth-child(5){ grid-column:span 3; }
-    .ext-card:last-child:nth-child(odd){ grid-column:span 3; }
+  .hq-tree{ margin-top:14px; }
+  .hq-hub{
+    display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap;
+    border:1px solid var(--accent); border-radius:var(--r-sm);
+    background:var(--accent-soft); padding:12px 15px;
   }
+  .hq-hub b{ font-size:18px; font-weight:800; letter-spacing:-.01em; }
+  .hq-hub .hq-hub-note{ font-size:14.4px; color:var(--muted); word-break:keep-all; }
+  .hq-stem{ width:0; height:14px; margin:0 auto; border-left:2px solid var(--line); }
+  .hq-grid{ display:grid; gap:10px; grid-template-columns:1fr; margin-top:2px; }
+  @media(min-width:640px){
+    .hq-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .hq-card:last-child:nth-child(odd){ grid-column:1 / -1; }
+  }
+  @media(min-width:920px){
+    .hq-grid{ grid-template-columns:repeat(6, minmax(0,1fr)); align-items:stretch; }
+    .hq-card{ grid-column:span 2; }
+    .hq-card:nth-child(4), .hq-card:nth-child(5){ grid-column:span 3; }
+    .hq-card:last-child:nth-child(odd){ grid-column:span 3; }
+  }
+  .hq-card{
+    display:flex; flex-direction:column; min-width:0;
+    border:1px solid var(--line); border-radius:var(--r-sm); background:var(--surface-2);
+    padding:14px 14px 13px;
+  }
+  .hq-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .hq-name{ font-size:18px; font-weight:800; letter-spacing:-.01em; }
+  .hq-cnt{
+    font-size:13.1px; font-weight:800; letter-spacing:.08em; padding:2px 7px; border-radius:6px;
+    border:1px dashed var(--accent); color:var(--accent); white-space:nowrap;
+  }
+  .hq-sub{ font-size:14px; color:var(--muted); margin-top:2px; word-break:keep-all; }
+  .hq-agents{ display:flex; flex-direction:column; gap:8px; margin-top:10px; flex:1 1 auto; }
   .ext-card{
-    border:1px dashed var(--line); border-radius:var(--r-sm); background:var(--surface-2);
-    padding:16px 16px 15px; min-width:0; transition:border-color .18s ease;
+    border:1px solid var(--line); border-radius:var(--r-sm); background:var(--card-bg);
+    padding:13px 13px 12px; min-width:0; transition:border-color .18s ease;
   }
   @media(hover:hover){ .ext-card:hover{ border-color:var(--accent); } }
   .ext-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0; }
@@ -1854,7 +1879,7 @@
           <a href="#org-ai">7팀 정예 (AI + 실행)</a>
           <a href="#org-human">사람이 하는 일</a>
           <a href="#org-scribe">자료 및 성과 관리</a>
-          <a href="#org-ext">외부 상근 에이전트 5인<small>클로드 · 챗GPT · 제미나이 · 버드 · 뮤즈</small></a>
+          <a href="#org-ext">외부 파트너 5개 본부<small>국내 빅테크 · OpenAI · Google · Anthropic · Meta</small></a>
         </div>
       </div>
       <div class="mi" data-menu>
@@ -1939,7 +1964,7 @@
       <a href="#org-ai">7팀 정예 (AI + 실행)</a>
       <a href="#org-human">사람이 하는 일</a>
       <a href="#org-scribe">자료 및 성과 관리</a>
-      <a href="#org-ext">외부 상근 에이전트 5인 (클로드·챗GPT·제미나이·네이버 버드·메타 뮤즈)</a>
+      <a href="#org-ext">외부 파트너 5개 본부 · 세부 에이전트 11인 (국내 빅테크·OpenAI·Google·Anthropic·Meta)</a>
     </div>
   </div>
   <div class="m-group">
@@ -2052,7 +2077,7 @@
     <dl class="hero-facts">
       <div><dt>설립</dt><dd>2026. 12. 14<small>대표이사 취임</small></dd></div>
       <div><dt>대표이사</dt><dd>신두비<small>총괄 대표 · AI 전문가</small></dd></div>
-      <div><dt>총괄 실장</dt><dd><span class="face face-xs" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="총괄 실장 미쓰김 얼굴 아이콘">
+      <div><dt>AI 총괄 실장</dt><dd><span class="face face-xs" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 총괄 실장 미쓰김 얼굴 아이콘">
       <circle cx="32" cy="32" r="31" fill="#F7F2E9"/>
       <circle cx="32" cy="32" r="30.2" fill="none" stroke="#C09A3E" stroke-width="1.5"/>
       <path d="M8.6 63c.6-9.6 8.4-15.2 23.4-15.2S54.8 53.4 55.4 63z" fill="#16294B"/>
@@ -2074,7 +2099,7 @@
       <circle cx="19.1" cy="35.4" r="1.35" fill="#D9B863"/>
       <circle cx="44.9" cy="35.4" r="1.35" fill="#D9B863"/>
       <path d="M23.4 22.6c3.8-3.6 13.4-4.4 17.2-.6" fill="none" stroke="#3B4454" stroke-width="1.1" stroke-linecap="round"/>
-    </svg></span> 미쓰김<small>총괄 실장 · 단일 창구</small></dd></div>
+    </svg></span> 미쓰김<small>AI 총괄 실장 · 단일 창구</small></dd></div>
       <div><dt>편제</dt><dd>3대 축 + 7팀<small>대외영업팀 · 자료 및 성과 관리</small></dd></div>
     </dl>
 
@@ -2118,7 +2143,7 @@
       </div>
       <p>2026년 12월 14일, 작은 팀 하나를 만들었습니다.</p>
       <p>서른네 해를 육군에서 보내고 지금은 국방과 공공의 AI 사업을 돕고 있습니다. 일을 하다 보면 늘 같은 자리에서 시간이 새어 나갑니다. 자료를 찾는 일, 문서를 다듬는 일, 숫자를 다시 확인하는 일입니다. 사람이 붙잡고 있어야 하는 일이지만, 사람이 가장 잘하는 일은 아닙니다.</p>
-      <p>그래서 사람 팀 옆에 AI 팀을 하나 세웠습니다. 제가 하는 일은 세 가지로 줄였습니다. 레퍼런스 자료를 주고, 최종 목표를 말하고, 마감 기한을 정하는 것입니다. 나머지는 총괄 실장 미쓰김까지 포함한 일곱 팀이 돌려 만들어 냅니다.</p>
+      <p>그래서 사람 팀 옆에 AI 팀을 하나 세웠습니다. 제가 하는 일은 세 가지로 줄였습니다. 레퍼런스 자료를 주고, 최종 목표를 말하고, 마감 기한을 정하는 것입니다. 나머지는 AI 총괄 실장 미쓰김까지 포함한 일곱 팀이 돌려 만들어 냅니다.</p>
       <p>규칙은 하나입니다. 검수를 통과하지 않은 것은 내보내지 않습니다. 숫자는 두 번 보고, 회의록은 48시간 안에 확정하고, 대외비와 개인정보는 밖으로 내보내지 않습니다.</p>
       <p class="soft">크게 만들 생각은 없습니다. 대신 맡은 일은 끝까지 갑니다. 멈춘 일은 48시간 안에 다시 붙잡습니다. 그것으로 충분하다고 생각합니다.</p>
       <div class="sign">
@@ -2157,7 +2182,7 @@
   <div class="wrap">
     <span class="eyebrow">설립 개요</span>
     <h2 class="h-sec" data-kin="scroll" data-kin-step="34">2026년 12월 14일, 팀이 문을 열었습니다</h2>
-    <p class="lead">사람이 현장에서, AI가 문서와 분석에서 움직입니다. 창구는 총괄 실장 한 곳으로 모읍니다.</p>
+    <p class="lead">사람이 현장에서, AI가 문서와 분석에서 움직입니다. 창구는 AI 총괄 실장 한 곳으로 모읍니다.</p>
 
     <div class="logo-plate">
       <div class="frame">
@@ -2180,8 +2205,8 @@
         <tr><th>명칭</th><td>두비ALL (DUBI ALL) — AI · Defense · Media Group</td></tr>
         <tr><th>설립</th><td>2026년 12월 14일</td></tr>
         <tr><th>대표이사</th><td>신두비 — 레퍼런스·목표·마감 투입, 최종 의사결정, AI 운영 모니터링</td></tr>
-        <tr><th>총괄 실장</th><td>미쓰김 — 배분·통합·100% 검수·수주 전략, 단일 창구</td></tr>
-        <tr><th>편제</th><td>3대 축 — ① ISP·ISMP 본부(AI 5팀) · ② 대외협력지원팀 · ③ 대표이사 개인 수행비서팀<br>지원 — 대외영업팀(GitHub·신기술·스킬 소싱) · 총괄 직속 자료 및 성과 관리(기록·진도)<br>외부 — 상근 에이전트 5인(클로드 · 챗GPT · 제미나이 · 네이버 버드 · 메타 뮤즈)</td></tr>
+        <tr><th>AI 총괄 실장</th><td>미쓰김 — 배분·통합·100% 검수·수주 전략, 단일 창구</td></tr>
+        <tr><th>편제</th><td>3대 축 — ① ISP·ISMP 본부(AI 5팀) · ② 대외협력지원팀 · ③ 대표이사 개인 수행비서팀<br>지원 — 대외영업팀(GitHub·신기술·스킬 소싱) · 총괄 직속 자료 및 성과 관리(기록·진도)<br>외부 — 파트너 본부 5개 · 세부 에이전트 11인(국내 빅테크 · OpenAI · Google · Anthropic · Meta)</td></tr>
         <tr><th>적용 범위</th><td>국방부·해군·육군·국방과학연구소(ADD)·방위사업청, 정부·공공기관의 AI 데이터센터·데이터 플랫폼·지능정보시스템 ISP·ISMP 컨설팅</td></tr>
         <tr><th>운영 기준</th><td>「두비ALL」 ISP·ISMP AI 협업 조직 운영 매뉴얼 Ver 1.2 (2026. 12. 14)</td></tr>
         <tr><th>보안 원칙</th><td>매뉴얼과 사업 산출물은 비공개로 관리하며 외부로 전송하지 않습니다</td></tr>
@@ -2291,7 +2316,7 @@
   <div class="wrap">
     <span class="eyebrow">조직도</span>
     <h2 class="h-sec">두 층, 세 축, 하나의 창구</h2>
-    <p class="lead">현장에서 움직이는 사람 팀과 문서·분석을 맡는 AI 팀. 두 층이 같은 사업 맥락을 보며 움직이고, 창구는 총괄 실장 한 곳입니다.</p>
+    <p class="lead">현장에서 움직이는 사람 팀과 문서·분석을 맡는 AI 팀. 두 층이 같은 사업 맥락을 보며 움직이고, 창구는 AI 총괄 실장 한 곳입니다.</p>
 
     <div class="tree" style="margin-top:30px">
       <div class="node top" data-d="ceo" role="button" tabindex="0" aria-label="대표이사 신두비 상세 보기">
@@ -2300,8 +2325,8 @@
         <span>레퍼런스 · 목표 · 마감 투입 / 최종 의사결정</span>
       </div>
       <div class="stem"></div>
-      <div class="node" style="border-color:var(--accent)" data-d="gm" role="button" tabindex="0" aria-label="총괄 실장 미쓰김 상세 보기">
-        <span class="face face-lg" data-face="mk" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="총괄 실장 미쓰김 얼굴 아이콘">
+      <div class="node" style="border-color:var(--accent)" data-d="gm" role="button" tabindex="0" aria-label="AI 총괄 실장 미쓰김 상세 보기">
+        <span class="face face-lg" data-face="mk" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 총괄 실장 미쓰김 얼굴 아이콘">
       <circle cx="32" cy="32" r="31" fill="#F7F2E9"/>
       <circle cx="32" cy="32" r="30.2" fill="none" stroke="#C09A3E" stroke-width="1.5"/>
       <path d="M8.6 63c.6-9.6 8.4-15.2 23.4-15.2S54.8 53.4 55.4 63z" fill="#16294B"/>
@@ -2324,7 +2349,7 @@
       <circle cx="44.9" cy="35.4" r="1.35" fill="#D9B863"/>
       <path d="M23.4 22.6c3.8-3.6 13.4-4.4 17.2-.6" fill="none" stroke="#3B4454" stroke-width="1.1" stroke-linecap="round"/>
     </svg></span>
-        <b>총괄 실장 미쓰김</b>
+        <b>AI 총괄 실장 미쓰김</b>
         <span>배분 · 통합 · 100% 검수 · 수주 전략 · 단일 창구</span>
       </div>
       <div class="stem"></div>
@@ -2335,7 +2360,7 @@
             <span class="bnum">1</span>
             <div><b>ISP·ISMP 본부</b><small>AI 5인 정예</small></div>
           </div>
-          <div class="member"><span class="m-no">총</span><p><b><span class="face" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="총괄 실장 미쓰김 얼굴 아이콘">
+          <div class="member"><span class="m-no">총</span><p><b><span class="face" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 총괄 실장 미쓰김 얼굴 아이콘">
       <circle cx="32" cy="32" r="31" fill="#F7F2E9"/>
       <circle cx="32" cy="32" r="30.2" fill="none" stroke="#C09A3E" stroke-width="1.5"/>
       <path d="M8.6 63c.6-9.6 8.4-15.2 23.4-15.2S54.8 53.4 55.4 63z" fill="#16294B"/>
@@ -2571,49 +2596,123 @@
     </div>
     <p class="note">세 축을 기술과 기록으로 뒷받침하는 조직이 <b>대외영업팀</b>과 총괄 직속 <b>자료 및 성과 관리</b>입니다.</p>
 
-    <!-- 내부 7팀 + 외부 상근 에이전트 5인 -->
+        <!-- 내부 7팀 + 외부 파트너 5개 본부 · 세부 에이전트 11인 -->
     <div class="ext-wrap">
       <div class="ext-h">
-        <h3 id="org-ext">외부 상근 에이전트 5인</h3>
-        <span class="ext-badge">내부 7팀 + 외부 5인 · 보안 경계 준수</span>
+        <h3 id="org-ext">외부 파트너 5개 본부 · 세부 에이전트 11인</h3>
+        <span class="ext-badge">내부 7팀 + 외부 5개 본부 11인 · 보안 경계 준수</span>
       </div>
-      <p class="lead" style="font-size:17px;margin-top:8px">일은 내부 7팀이 만들고 검수합니다. 문서·연구·국내 예약·SNS 현장이 필요한 지점마다 외부 상근 에이전트 다섯 곳이 함께 뛰며, 내부 문서와 계정은 외부로 넘기지 않습니다.</p>
-      <div class="ext-grid">
-        <article class="ext-card">
-          <div class="ext-top"><span class="ext-no">EXT 01</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#D97757"/></svg></span></div>
-          <h4>클로드 <small>Claude Pro</small></h4>
-          <p>구조화·장문 초안, 내장 스킬 기반 문서·PT·삽화 제작</p>
-          <div class="ext-tags"><span>홍-슬라이드</span><span>홍-글쓰기</span><span>홍-삽화</span><span>두비-감수</span></div>
-        </article>
-        <article class="ext-card">
-          <div class="ext-top"><span class="ext-no">EXT 02</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#10A37F"/></svg></span></div>
-          <h4>챗GPT <small>ChatGPT</small></h4>
-          <p>전략 기획 초안, 다각도 논리 검증, PC 작업 보조</p>
-          <div class="ext-tags"><span>전략 초안</span><span>논리 검증</span><span>심화 프롬프트</span></div>
-        </article>
-        <article class="ext-card">
-          <div class="ext-top"><span class="ext-no">EXT 03</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><defs><linearGradient id="gemGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4285F4"/><stop offset=".55" stop-color="#7B6BE0"/><stop offset="1" stop-color="#9B72CB"/></linearGradient></defs><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="url(#gemGrad)"/></svg></span></div>
-          <h4>제미나이 <small>Gemini</small></h4>
-          <p>드라이브 대용량 분석 · 딥리서치 · 유튜브 요약 브리지</p>
-          <div class="ext-tags"><span>대용량 분석</span><span>딥리서치</span><span>요약</span></div>
-        </article>
-        <article class="ext-card">
-          <div class="ext-top"><span class="ext-no">EXT 04</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true" fill="none" stroke="#03C75A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span></div>
-          <h4>네이버 버드 <small>Naver Bird</small></h4>
-          <p>네이버 쇼핑·예약·지도·네이버페이 원스톱 처리</p>
-          <div class="ext-tags"><span>네이버 예약</span><span>네이버 쇼핑</span><span>네이버페이</span></div>
-        </article>
-        <article class="ext-card">
-          <div class="ext-top"><span class="ext-no">EXT 05</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true" fill="none"><defs><linearGradient id="museGrad" x1="2" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0866FF"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs><path d="M12 12c-1.7-2.4-3.2-3.8-4.9-3.8a3.8 3.8 0 0 0 0 7.6c1.7 0 3.2-1.4 4.9-3.8zm0 0c1.7 2.4 3.2 3.8 4.9 3.8a3.8 3.8 0 0 0 0-7.6c-1.7 0-3.2 1.4-4.9 3.8z" stroke="url(#museGrad)" stroke-width="2.3" stroke-linejoin="round"/></svg></span></div>
-          <h4>메타 뮤즈 <small>Meta Muse</small></h4>
-          <p>인스타그램 코스·트렌드 수집, 생활 결제, 짧은 비주얼 보조</p>
-          <div class="ext-tags"><span>인스타 코스</span><span>카카오페이</span><span>짧은 비주얼</span></div>
-        </article>
+      <p class="lead" style="font-size:17px;margin-top:8px">일은 내부 7팀이 만들고 검수합니다. 그 바깥에서 국내 빅테크·OpenAI·Google·Anthropic·Meta 다섯 본부의 세부 전문 에이전트 열한 곳이 문서·연구·국내 정보·영상·코드·PC 작업을 돕습니다. 내부 문서와 계정은 넘기지 않습니다.</p>
+      <div class="hq-tree">
+        <div class="hq-hub">
+          <b>미쓰김 (AI 총괄 실장)</b>
+          <span class="hq-hub-note">지시 접수 · 배분 · 통합 검수 · 단일 창구</span>
+        </div>
+        <div class="hq-stem" aria-hidden="true"></div>
+        <div class="hq-grid">
+          <section class="hq-card">
+            <div class="hq-head"><h4 class="hq-name">국내 빅테크 본부</h4><span class="hq-cnt">2인</span></div>
+            <p class="hq-sub">네이버 · 카카오</p>
+            <div class="hq-agents">
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 01</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true" fill="none" stroke="#03C75A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span></div>
+                <h4>네이버 버드 <small>BIRD</small></h4>
+                <p>네이버 메일·카페·블로그와 국내 현장 정보를 찾고 정리합니다.</p>
+                <div class="ext-tags"><span>네이버 메일</span><span>카페 · 블로그</span><span>국내 현장</span></div>
+              </article>
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 02</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#FEE500"/><path d="M12 6.4c-3.5 0-6.4 2.2-6.4 4.9 0 1.7 1.1 3.2 2.8 4.1l-.7 2.6 2.9-1.7c.5.1.9.1 1.4.1 3.5 0 6.4-2.2 6.4-4.9S15.5 6.4 12 6.4z" fill="#3C1E1E"/></svg></span></div>
+                <h4>카카오 하츠 <small>Harts · 12/29 시범 오픈</small></h4>
+                <p>카카오톡 기반 일정·소통·비서 보조. 12월 29일 시범 오픈 예정입니다.</p>
+                <div class="ext-tags"><span>카카오톡</span><span>일정 · 소통</span><span>비서 보조</span></div>
+              </article>
+            </div>
+          </section>
+          <section class="hq-card">
+            <div class="hq-head"><h4 class="hq-name">OpenAI 본부</h4><span class="hq-cnt">3인</span></div>
+            <p class="hq-sub">ChatGPT · Codex · Skydive</p>
+            <div class="hq-agents">
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 03</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#10A37F"/></svg></span></div>
+                <h4>챗GPT <small>ChatGPT</small></h4>
+                <p>전략 기획과 제안서 뼈대, 다각도 논리 검증을 맡습니다.</p>
+                <div class="ext-tags"><span>전략 기획</span><span>제안서 뼈대</span><span>논리 검증</span></div>
+              </article>
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 04</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#10A37F"/><path d="M9.4 8.5 6 12l3.4 3.5M14.6 8.5 18 12l-3.4 3.5M13.2 7.2l-2.3 9.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                <h4>OpenAI Codex <small>코드 · 자동화</small></h4>
+                <p>코드와 자동화 스크립트, 반복 작업용 스킬을 개발합니다.</p>
+                <div class="ext-tags"><span>코드</span><span>자동화</span><span>스킬 개발</span></div>
+              </article>
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 05</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#10A37F"/><rect x="5" y="5.6" width="14" height="9.4" rx="1.8" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M9 18.4h6M12 15v3.4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="m9.4 8.2 5.8 2.6-2.5.8-.8 2.5z" fill="#fff"/></svg></span></div>
+                <h4>OpenAI Skydive <small>PC 작업 제어</small></h4>
+                <p>PC 화면과 로컬 작업을 대신 제어합니다.</p>
+                <div class="ext-tags"><span>PC 화면</span><span>로컬 작업</span><span>실행 보조</span></div>
+              </article>
+            </div>
+          </section>
+          <section class="hq-card">
+            <div class="hq-head"><h4 class="hq-name">Google 본부</h4><span class="hq-cnt">3인</span></div>
+            <p class="hq-sub">Gemini · Antigravity·Helium · Flow·Lyria 4</p>
+            <div class="hq-agents">
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 06</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><defs><linearGradient id="gemGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4285F4"/><stop offset=".55" stop-color="#7B6BE0"/><stop offset="1" stop-color="#9B72CB"/></linearGradient></defs><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="url(#gemGrad)"/></svg></span></div>
+                <h4>제미나이 <small>Gemini</small></h4>
+                <p>리서치와 자료 요약, 드라이브 대용량 문서 분석을 맡습니다.</p>
+                <div class="ext-tags"><span>리서치</span><span>자료 요약</span><span>대용량 분석</span></div>
+              </article>
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 07</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><defs><linearGradient id="agGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4285F4"/><stop offset="1" stop-color="#9B72CB"/></linearGradient></defs><circle cx="12" cy="12" r="3.4" fill="url(#agGrad)"/><ellipse cx="12" cy="12" rx="9.6" ry="4.3" fill="none" stroke="url(#agGrad)" stroke-width="1.9" transform="rotate(-28 12 12)"/><circle cx="19.6" cy="7.4" r="1.7" fill="#4285F4"/></svg></span></div>
+                <h4>Antigravity · Helium <small>구글 워크스페이스</small></h4>
+                <p>구글 워크스페이스 연동과 멀티 작업 오케스트레이션을 맡습니다.</p>
+                <div class="ext-tags"><span>워크스페이스</span><span>멀티 작업</span><span>오케스트레이션</span></div>
+              </article>
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 08</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><defs><linearGradient id="flowGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4285F4"/><stop offset="1" stop-color="#9B72CB"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#flowGrad)"/><path d="M9.6 7.8v8.4l6.8-4.2z" fill="#fff"/></svg></span></div>
+                <h4>Google Flow · Lyria 4 <small>영상 · 음악</small></h4>
+                <p>AI 영상·모션과 음악을 생성합니다.</p>
+                <div class="ext-tags"><span>AI 영상</span><span>모션</span><span>음악 생성</span></div>
+              </article>
+            </div>
+          </section>
+          <section class="hq-card">
+            <div class="hq-head"><h4 class="hq-name">Anthropic 본부</h4><span class="hq-cnt">2인</span></div>
+            <p class="hq-sub">Claude · Claude Code</p>
+            <div class="hq-agents">
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 09</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#D97757"/></svg></span></div>
+                <h4>클로드 <small>Claude Pro</small></h4>
+                <p>방산·ISP 정밀 문서를 검토하고 논리 감수를 맡습니다.</p>
+                <div class="ext-tags"><span>정밀 문서 검토</span><span>논리 감수</span><span>내장 스킬</span></div>
+              </article>
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 10</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#D97757"/><path d="M9.4 8.5 6 12l3.4 3.5M14.6 8.5 18 12l-3.4 3.5M13.2 7.2l-2.3 9.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                <h4>Claude Code <small>저장소 · 빌드</small></h4>
+                <p>저장소·홈페이지 코드를 다루고 빌드와 배포를 자동화합니다.</p>
+                <div class="ext-tags"><span>저장소 코드</span><span>홈페이지</span><span>빌드 자동화</span></div>
+              </article>
+            </div>
+          </section>
+          <section class="hq-card">
+            <div class="hq-head"><h4 class="hq-name">Meta 본부</h4><span class="hq-cnt">1인</span></div>
+            <p class="hq-sub">Meta Muse</p>
+            <div class="hq-agents">
+              <article class="ext-card">
+                <div class="ext-top"><span class="ext-no">EXT 11</span><span class="ext-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" role="img" aria-hidden="true" fill="none"><defs><linearGradient id="museGrad" x1="2" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0866FF"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs><path d="M12 12c-1.7-2.4-3.2-3.8-4.9-3.8a3.8 3.8 0 0 0 0 7.6c1.7 0 3.2-1.4 4.9-3.8zm0 0c1.7 2.4 3.2 3.8 4.9 3.8a3.8 3.8 0 0 0 0-7.6c-1.7 0-3.2 1.4-4.9 3.8z" stroke="url(#museGrad)" stroke-width="2.3" stroke-linejoin="round"/></svg></span></div>
+                <h4>메타 뮤즈 <small>Meta Muse</small></h4>
+                <p>SNS·인스타 릴스와 짧은 비주얼을 제작합니다.</p>
+                <div class="ext-tags"><span>인스타 릴스</span><span>SNS 운영</span><span>짧은 비주얼</span></div>
+              </article>
+            </div>
+          </section>
+        </div>
       </div>
-      <p class="note" style="margin-top:12px">다섯 곳은 <b>외부 상근 에이전트</b>입니다. 내부 팀의 판단과 검수를 거친 결과만 현장에 나가고, 내부 문서와 계정은 넘기지 않습니다.</p>
+      <p class="note" style="margin-top:12px">다섯 본부 열한 곳은 모두 <b>외부 파트너</b>입니다. 내부 팀의 판단과 검수를 거친 결과만 현장에 나가고, 내부 문서와 계정은 넘기지 않습니다.</p>
     </div>
   </div>
 </section>
+
 
 <section class="band" id="org-ai">
   <div class="wrap">
@@ -2623,7 +2722,7 @@
     <div class="grid g4" style="margin-top:24px">
       <article class="card" data-d="t0" role="button" tabindex="0" aria-label="미쓰김 총괄 상세 보기">
         <span class="no">총괄</span>
-        <h3><span class="face" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="총괄 실장 미쓰김 얼굴 아이콘">
+        <h3><span class="face" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 총괄 실장 미쓰김 얼굴 아이콘">
       <circle cx="32" cy="32" r="31" fill="#F7F2E9"/>
       <circle cx="32" cy="32" r="30.2" fill="none" stroke="#C09A3E" stroke-width="1.5"/>
       <path d="M8.6 63c.6-9.6 8.4-15.2 23.4-15.2S54.8 53.4 55.4 63z" fill="#16294B"/>
@@ -2645,7 +2744,7 @@
       <circle cx="19.1" cy="35.4" r="1.35" fill="#D9B863"/>
       <circle cx="44.9" cy="35.4" r="1.35" fill="#D9B863"/>
       <path d="M23.4 22.6c3.8-3.6 13.4-4.4 17.2-.6" fill="none" stroke="#3B4454" stroke-width="1.1" stroke-linecap="round"/>
-    </svg></span>미쓰김 · 총괄 실장</h3>
+    </svg></span>미쓰김 · AI 총괄 실장</h3>
         <p>지시를 네 팀의 작업으로 쪼개 배분하고, 일정과 의존관계를 조율하고, 통합해 100% 게이트를 돌립니다. 수주 전략과 레드팀도 여기서 쥡니다.</p>
       </article>
       <article class="card" data-d="t1" role="button" tabindex="0" aria-label="자료수집·분석팀 상세 보기">
@@ -2814,7 +2913,7 @@
         <p>발주처에도, 내부 보고에도. 예외는 없습니다. 숫자는 만든 팀과 검수팀이 두 번 봅니다.</p>
       </article>
     </div>
-    <p class="note">일곱은 <b>총괄 실장 미쓰김</b>과 본부 ①~④, 지원 <b>대외영업팀</b>, 총괄 직속 <b>자료 및 성과 관리</b>입니다. 사람이 이끄는 대외협력지원팀·개인 수행비서팀은 세 축으로 따로 서고, 성과 대시보드에는 두 팀장까지 함께 세어 아홉 팀으로 표시했습니다.</p>
+    <p class="note">일곱은 <b>AI 총괄 실장 미쓰김</b>과 본부 ①~④, 지원 <b>대외영업팀</b>, 총괄 직속 <b>자료 및 성과 관리</b>입니다. 사람이 이끄는 대외협력지원팀·개인 수행비서팀은 세 축으로 따로 서고, 성과 대시보드에는 두 팀장까지 함께 세어 아홉 팀으로 표시했습니다.</p>
   </div>
 </section>
 
@@ -2924,7 +3023,7 @@
       <article class="card" data-d="r1" role="button" tabindex="0" aria-label="미완결 회수 상세 보기"><span class="no">매일 · 부록 2.11</span><h3>미완결 회수 — 48시간</h3><p>48시간 동안 진전이 없으면 그 일은 담당자의 것이 아니라 팀의 것이 됩니다. 담당도 도구도 바꿔 끝까지 밀어붙입니다.</p></article>
       <article class="card" data-d="r2" role="button" tabindex="0" aria-label="OSMU 자산화 상세 보기"><span class="no">사업 종료 시 · 3.10</span><h3>OSMU 자산화</h3><p>사업 1건을 WBS 블록·제안서 모듈·Q&amp;A·강연 요약 네 갈래로 쪼개 10영업일 안에 영구 자산으로 남깁니다.</p></article>
       <article class="card" data-d="r3" role="button" tabindex="0" aria-label="즉시 스킬 정본화 상세 보기"><span class="no">상시 · 2.12</span><h3>즉시 스킬 정본화</h3><p>한 번 성공한 반복 공정은 그 자리에서 .md 정본이 됩니다. 다음 사업은 처음부터가 아니라 그 정본에서 시작합니다.</p></article>
-      <article class="card" data-d="r4" role="button" tabindex="0" aria-label="월간 자체 진단 상세 보기"><span class="no">매월 첫째 주 · 7.12</span><h3>월간 자체 진단</h3><p>병목을 의뢰하신 쪽이 먼저 발견하게 되는 일을 막습니다. 원인과 개선안을 총괄 실장이 먼저 보고합니다.</p></article>
+      <article class="card" data-d="r4" role="button" tabindex="0" aria-label="월간 자체 진단 상세 보기"><span class="no">매월 첫째 주 · 7.12</span><h3>월간 자체 진단</h3><p>병목을 의뢰하신 쪽이 먼저 발견하게 되는 일을 막습니다. 원인과 개선안을 AI 총괄 실장이 먼저 보고합니다.</p></article>
     </div>
     <p class="note">네 장치는 <b>사람을 늘리지 않고</b> 운영 규칙만으로 작동합니다. 회수·자산화·스킬 작성에 쓸 시간을 매주 먼저 확보해 두는 방식입니다.</p>
   </div>
@@ -3263,7 +3362,7 @@
     <div class="perf-grid" style="margin-top:16px">
       <article class="card perf" data-team="mk" tabindex="0" role="button" aria-expanded="false" aria-label="미쓰김 성과 상세 보기" style="--dash:20;--w:98%">
         <div class="perf-h">
-          <span class="face" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="총괄 실장 미쓰김 얼굴 아이콘">
+          <span class="face" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 총괄 실장 미쓰김 얼굴 아이콘">
       <circle cx="32" cy="32" r="31" fill="#F7F2E9"/>
       <circle cx="32" cy="32" r="30.2" fill="none" stroke="#C09A3E" stroke-width="1.5"/>
       <path d="M8.6 63c.6-9.6 8.4-15.2 23.4-15.2S54.8 53.4 55.4 63z" fill="#16294B"/>
@@ -3286,7 +3385,7 @@
       <circle cx="44.9" cy="35.4" r="1.35" fill="#D9B863"/>
       <path d="M23.4 22.6c3.8-3.6 13.4-4.4 17.2-.6" fill="none" stroke="#3B4454" stroke-width="1.1" stroke-linecap="round"/>
     </svg></span>
-          <div class="who"><b>미쓰김</b><small>총괄 실장 · 수행비서</small></div>
+          <div class="who"><b>미쓰김</b><small>AI 총괄 실장 · 수행비서</small></div>
           <span class="pg">96%</span>
         </div>
         <div class="perf-b">
@@ -4149,7 +4248,7 @@
         <b>두비<i>ALL</i></b>
       </div>
       <p>국방·공공 AI 데이터센터 ISP·ISMP 컨설팅. 사람 팀과 AI 7팀이 한 몸으로 움직입니다.</p>
-      <p style="margin-top:8px">설립 2026. 12. 14 · 대표이사 신두비 · 총괄 실장 미쓰김</p>
+      <p style="margin-top:8px">설립 2026. 12. 14 · 대표이사 신두비 · AI 총괄 실장 미쓰김</p>
       <p style="margin-top:8px">대표 메일 <a href="mailto:lionfeet@naver.com">lionfeet@naver.com</a> · <a href="mailto:lionsfrog@gmail.com">lionsfrog@gmail.com</a></p>
     </div>
     <div class="foot-right">
@@ -4585,12 +4684,12 @@
   var D = {
     ceo:{ tag:'조직 · 최상위', t:'대표이사 신두비', s:'레퍼런스 · 목표 · 마감을 넣고, 최종 결정을 내립니다.',
       b:[
-        ['p','역할','대표이사가 정하는 것은 세 가지입니다. 레퍼런스 자료, 최종 목표, 마감 기한. 나머지는 총괄 실장을 포함한 일곱 팀이 완성본으로 만들어 냅니다.'],
+        ['p','역할','대표이사가 정하는 것은 세 가지입니다. 레퍼런스 자료, 최종 목표, 마감 기한. 나머지는 AI 총괄 실장을 포함한 일곱 팀이 완성본으로 만들어 냅니다.'],
         ['kv','권한과 응답',[['결정','참여 · 금액 · 일정 (G0 · G7)'],['승인','납본 · 발표 · 제출 (G3 · G4 · G8)'],['대외','날인 · 공문 최종 책임'],['응답','게이트 요청 24시간 내']]],
         ['chk','가동 트리거',['신규 사업 공고나 사전규격 공개를 인지했을 때','게이트 표에 승인 요청이 올라왔을 때','대외 발송 직전 최종 검수를 요청받았을 때']],
         ['dot','결과물',['승인 표시가 붙은 게이트 표','발주처 제출본 PDF · DOCX','주간 진도표 확인 메모']]
       ]},
-    gm:{ f:'mk', tag:'조직 · 단일 창구', t:'총괄 실장 미쓰김', s:'지시를 나누고, 합치고, 100% 게이트를 돌립니다. 대외 창구는 이 한 곳입니다.',
+    gm:{ f:'mk', tag:'조직 · 단일 창구', t:'AI 총괄 실장 미쓰김', s:'지시를 나누고, 합치고, 100% 게이트를 돌립니다. 대외 창구는 이 한 곳입니다.',
       b:[
         ['p','역할','의뢰를 네 팀의 작업으로 쪼개 배분하고 의존관계와 일정을 조율합니다. 합친 뒤에는 만든 팀이 아닌 눈으로 다시 봅니다.'],
         ['kv','맡은 자리',[['배분','작업 분해표 · RACI'],['검수','3단 검수 통과 판정'],['수주','5대 킬러 운영 · 레드팀'],['보고','90분 막힘 · 48시간 정체']]],

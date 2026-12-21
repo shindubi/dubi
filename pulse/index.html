@@ -421,6 +421,195 @@ select{
 }
 .quick-btns button:active{background:rgba(255,255,255,.15)}
 @media (min-width:760px){ .quick-rows{flex-direction:row;gap:12px} .quick-row{flex:1 1 0} }
+
+/* ════════════════════════════════════════════════════════════════
+   PC 큰 글씨 모드 (2026-12-21) — 데스크톱(768px 이상)에서 글씨를 약 1.8~1.9배로
+   키우고, 그에 맞춰 컨테이너 폭·여백·줄간격을 넓혔다. 모바일(768px 미만)은 기존 그대로.
+   ════════════════════════════════════════════════════════════════ */
+@media (min-width:768px){
+  /* 바탕 · 컨테이너 */
+  #errbar{font-size:24px;padding:14px 22px}
+  body{font-size:30px;line-height:1.5}
+  .wrap{max-width:1660px;padding:22px 28px 0;gap:24px}
+
+  /* 상단 헤더 */
+  .top{flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px 24px;padding-top:8px}
+  .top-row{flex:1 1 680px;flex-wrap:wrap;gap:14px;row-gap:12px}
+  .brand{gap:14px}
+  .brand svg{width:48px;height:48px}
+  .brand b{font-size:46px}
+  .live{font-size:24px;gap:8px}
+  .live i{width:12px;height:12px}
+  .conn-badge{font-size:22px;padding:8px 14px;gap:8px}
+  .conn-badge i{width:12px;height:12px}
+  .clock{font-size:26px}
+  .icon-btn{width:66px;height:66px;border-radius:18px}
+  .icon-btn svg{width:32px;height:32px}
+  .seg{flex:1 1 440px;max-width:560px;gap:6px;padding:6px;border-radius:20px}
+  .seg button{height:66px;border-radius:15px;font-size:30px}
+
+  /* 카드 3장 */
+  .cards{gap:24px}
+  .card{padding:26px 26px 22px;border-radius:28px}
+  .card-head{gap:16px}
+  .logo{width:60px;height:60px;border-radius:18px}
+  .logo svg{width:34px;height:34px}
+  .card-title{gap:5px}
+  .card-title b{font-size:33px}
+  .badge{font-size:20px;padding:4px 10px;border-radius:9px}
+  .state{font-size:22px;gap:8px}
+  .state i{width:11px;height:11px}
+
+  .big{gap:10px 16px;margin:20px 0 4px;flex-wrap:wrap}
+  .big-num{font-size:104px}
+  .big-num em{font-size:28px;margin-left:4px}
+  .big-cap{font-size:24px;padding-bottom:10px}
+
+  .gauges{gap:16px;margin-top:22px}
+  .g{grid-template-columns:104px 1fr auto;gap:14px;font-size:24px}
+  .g-bar{height:12px}
+  .g-v{font-size:23px}
+
+  .spark{margin-top:22px;border-radius:18px;padding:16px 18px 12px}
+  .spark-svg{height:96px}
+  .spark-none{top:16px;height:96px;font-size:22px}
+  .spark-cap{font-size:22px;gap:12px;margin-top:8px}
+
+  .meta{gap:14px 18px;margin-top:20px;padding-top:20px}
+  .meta > div{gap:4px}
+  .meta b{font-size:22px}
+  .meta span,.meta span.mono{font-size:28px}
+
+  .acts{gap:12px;margin-top:20px}
+  .btn{min-height:82px;border-radius:18px;font-size:28px;gap:8px;padding:0 8px}
+  .btn.ghost{font-size:26px}
+
+  /* 카드 안 설정 서랍 */
+  .drawer{margin-top:20px;padding-top:20px}
+  .d-head{margin-bottom:16px}
+  .d-head b{font-size:28px}
+  .d-close{font-size:24px;padding:10px 18px;border-radius:14px;min-height:64px}
+  .d-sec{margin-bottom:22px}
+  .d-sec > h4{font-size:23px;margin-bottom:12px}
+  .d-note{font-size:22px;line-height:1.5;margin-top:10px}
+  .row{grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+  .row label{font-size:25px}
+  .stepper{gap:8px;flex-wrap:wrap}
+  .stepper button{width:56px;height:56px;border-radius:14px;font-size:26px}
+  .stepper input{width:96px;height:56px;border-radius:14px;font-size:24px}
+  select{height:60px;border-radius:14px;padding:0 50px 0 18px;font-size:26px;
+    background-position:calc(100% - 28px) calc(50% - 4px),calc(100% - 20px) calc(50% - 4px);
+    background-size:8px 8px,8px 8px}
+  .numIn{width:170px;height:60px;padding:0 16px;border-radius:14px;font-size:26px}
+  .danger-row{gap:10px}
+  .mini-btn{min-height:64px;padding:0 20px;border-radius:14px;font-size:24px}
+  .confirm{gap:10px;margin-top:12px;padding:14px;border-radius:16px}
+  .confirm p{font-size:24px;line-height:1.45}
+
+  /* 중단 요약 바 */
+  .summary{border-radius:24px}
+  .sum{padding:22px 22px 18px;gap:6px;border-radius:18px}
+  .sum b{font-size:22px}
+  .sum strong{font-size:44px}
+  .sum small{font-size:21px;white-space:normal;line-height:1.35}
+  .sum .rec em{font-size:28px}
+
+  /* 하단 패널 · 차트 · 비교표 */
+  .panel{border-radius:24px;padding:24px}
+  .panel-head{gap:16px;margin-bottom:20px}
+  .panel-head h3{font-size:30px}
+  .panel-head .sub{font-size:24px}
+  .tiny-seg{gap:5px;padding:5px;border-radius:14px}
+  .tiny-seg button{min-width:84px;height:58px;border-radius:11px;font-size:25px}
+  .legend{gap:22px;margin-bottom:18px}
+  .legend span{font-size:24px;gap:9px}
+  .legend i{width:14px;height:14px;border-radius:4px}
+  .chart{height:320px;padding-bottom:38px}
+  .gridlines{inset:0 0 38px}
+  .blab{bottom:-34px;font-size:20px}
+  .chart-empty{font-size:24px;padding:0 16px}
+  .cmp{margin-top:26px}
+  .cmp-head,.cmp-row{gap:14px}
+  .cmp-head{padding:14px 18px;font-size:22px}
+  .cmp-row{padding:18px 18px}
+  .cmp-who{gap:12px}
+  .cmp-who i{width:13px;height:13px}
+  .cmp-who b{font-size:28px}
+  .cmp-who span{font-size:22px}
+  .cell span{font-size:26px}
+  .foot{font-size:21px;gap:6px;padding:4px 6px 0}
+  .foot button{font-size:21px;padding:6px 0}
+
+  /* 안내 시트 — PC에서는 가운데 정렬된 넓은 시트 */
+  .sheet{left:50%;right:auto;width:min(1080px,94vw);transform:translate(-50%,102%);
+    border-radius:28px 28px 0 0;padding:12px 34px calc(28px + var(--safe));max-height:90vh}
+  .sheet.on{transform:translate(-50%,0)}
+  .sheet-grip{width:56px;height:6px;margin:8px auto 16px}
+  .sheet-x{top:20px;right:24px;width:64px;height:64px;border-radius:18px;font-size:28px}
+  .sheet h2{font-size:36px;margin-bottom:8px}
+  .sheet h3{font-size:27px;margin:24px 0 10px}
+  .sheet p,.sheet li{font-size:24px;line-height:1.65}
+  .sheet ul{padding-left:28px;gap:8px}
+  .sheet .sheet-close{height:84px;border-radius:18px;font-size:28px;margin-top:24px}
+  .sheet-actions{gap:12px;margin-top:18px}
+  .sheet-actions button{min-height:82px;border-radius:18px;font-size:28px;padding:0 26px}
+
+  /* 토스트 */
+  .toast{font-size:26px;padding:16px 28px;bottom:calc(96px + var(--safe))}
+
+  /* 자동 수집 패널 · 빠른 보정 */
+  .auto .panel-head{gap:14px}
+  .auto-grid{gap:18px}
+  .auto-card{padding:18px 20px 16px;border-radius:18px}
+  .auto-who{gap:10px}
+  .auto-who i{width:12px;height:12px}
+  .auto-who b{font-size:28px}
+  .auto-src{font-size:20px}
+  .auto-cells{gap:12px 16px;margin-top:14px}
+  .auto-cells b{font-size:20px}
+  .auto-cells span{font-size:28px}
+  .auto-week{margin-top:14px;padding-top:12px;font-size:21px}
+  .auto-extra{margin-top:6px;font-size:20px}
+  .quick-block{margin-top:20px;padding-top:18px}
+  .quick-head{gap:12px;margin-bottom:12px}
+  .quick-head b{font-size:26px}
+  .quick-head .sub{font-size:21px}
+  .quick-rows{gap:10px}
+  .quick-row{gap:10px}
+  .quick-row > b{font-size:24px;min-width:92px}
+  .quick-btns{gap:6px}
+  .quick-btns button{min-height:56px;padding:0 11px;border-radius:12px;font-size:22px}
+}
+/* 카드 3장은 한 장에 3장이 나란히 들어가는 폭부터 */
+@media (min-width:768px) and (max-width:1279px){
+  .cards{grid-template-columns:1fr}
+  .auto-grid{grid-template-columns:1fr}
+  /* 비교표는 6칸 표로 두면 글씨가 겹치므로 카드형 2칸 배치로 */
+  .cmp{display:flex;flex-direction:column;gap:14px;border:0;border-radius:0;overflow:visible;margin-top:26px}
+  .cmp-head{display:none}
+  .cmp-row{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.028)}
+  .cmp-row:nth-child(even){background:rgba(255,255,255,.028)}
+  .cmp-who{grid-column:1 / -1}
+  .cell b{display:block;font-size:21px;margin-bottom:3px}
+  .cell span{font-size:27px}
+}
+@media (min-width:1000px) and (max-width:1279px){
+  .meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1280px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .auto-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .quick-rows{flex-direction:row;gap:20px}
+}
+/* 1280~1439처럼 카드가 좁아지는 폭에서는 서랍 스테퍼·버튼을 한 단계 조밀하게 */
+@media (min-width:1280px) and (max-width:1439px){
+  .stepper button{width:48px;height:56px;font-size:24px}
+  .stepper input{width:86px;height:56px;font-size:23px}
+  .acts{gap:10px}
+  .btn{font-size:26px;padding:0 4px}
+  .meta span,.meta span.mono{font-size:27px}
+  .auto-cells span{font-size:27px}
+}
 </style>
 </head>
 <body>
@@ -1217,7 +1406,7 @@ window.addEventListener("error", function (e) {
       row.vals.forEach(function (v, si) {
         if (v <= 0) return;
         used += v;
-        var ph = (v / row.tot) * h;
+        var ph = (v / row.tot) * 100;   /* 막대(스택) 높이 안에서의 비율 — 스택을 꽉 채운다 */
         segs += '<i style="height:' + ph.toFixed(2) + '%;background:' + SVC[si].c + ';box-shadow:0 0 8px -2px ' + SVC[si].c + '"></i>';
       });
       var showLab = (n === 7) || (idx % step === 0) || idx === rows.length - 1;

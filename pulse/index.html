@@ -371,6 +371,56 @@ select{
   opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 자동 수집 연결 배지 · 자동 수집 패널 ───────────── */
+.conn-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1.2;
+  padding:5px 9px;border-radius:99px;border:1px solid var(--line-2);background:rgba(255,255,255,.045);
+  color:var(--muted);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;flex:none;
+}
+.conn-badge i{width:7px;height:7px;border-radius:50%;background:var(--dim);flex:none}
+.conn-badge.on{color:#a7f3d0;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.13)}
+.conn-badge.on i{background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pulse 2.4s infinite}
+.conn-badge.pc.on{color:#bfdbfe;border-color:rgba(96,165,250,.5);background:rgba(59,130,246,.16)}
+.conn-badge.pc.on i{background:#60a5fa;box-shadow:0 0 8px #60a5fa}
+@media (max-width:440px){
+  .top-row{flex-wrap:wrap}
+  .top-row .conn-badge{order:5}
+  .live{display:none}
+}
+.auto .panel-head{gap:8px}
+.auto-grid{display:grid;grid-template-columns:1fr;gap:9px}
+@media (min-width:900px){.auto-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}}
+.auto-card{
+  position:relative;min-width:0;border-radius:14px;padding:11px 12px 10px;
+  background:rgba(255,255,255,.028);border:1px solid var(--line);overflow:hidden;
+}
+.auto-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:var(--c);opacity:.65}
+.auto-who{display:flex;align-items:center;gap:7px;min-width:0}
+.auto-who i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
+.auto-who b{font-size:15px}
+.auto-src{margin-left:auto;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-cells{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:9px}
+.auto-cells > div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.auto-cells b{font-size:11px;color:var(--dim);font-weight:500}
+.auto-cells span{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.auto-week{margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-extra{margin-top:4px;font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-extra[hidden]{display:none}
+.quick-block{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.quick-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.quick-head b{font-size:13.5px}
+.quick-head .sub{font-size:11.5px;color:var(--dim)}
+.quick-rows{display:flex;flex-direction:column;gap:6px}
+.quick-row{display:flex;align-items:center;gap:8px;min-width:0}
+.quick-row > b{font-size:13px;min-width:58px;white-space:nowrap}
+.quick-btns{display:flex;gap:5px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+.quick-btns button{
+  min-height:36px;padding:0 10px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--text);
+  border:1px solid var(--line-2);background:rgba(255,255,255,.05);
+}
+.quick-btns button:active{background:rgba(255,255,255,.15)}
+@media (min-width:760px){ .quick-rows{flex-direction:row;gap:12px} .quick-row{flex:1 1 0} }
 </style>
 </head>
 <body>
@@ -400,6 +450,7 @@ window.addEventListener("error", function (e) {
         <b>Token Pulse</b>
       </div>
       <span class="live"><i></i>기록 중</span>
+      <span class="conn-badge" id="connBadge" title="자동 수집 연결 상태"><i></i><span id="connTxt">수동 모드</span></span>
       <time class="clock mono" id="clock">--:--:--</time>
       <button class="icon-btn" id="btnSheet" aria-label="설정과 계산 방식">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -421,7 +472,7 @@ window.addEventListener("error", function (e) {
     <div class="sum">
       <b>오늘 총 사용</b>
       <strong id="sumToday">0회</strong>
-      <small>세 서비스 합계</small>
+      <small id="sumTodaySmall">세 서비스 합계</small>
     </div>
     <div class="sum">
       <b>월간 구독 합계</b>
@@ -438,6 +489,20 @@ window.addEventListener("error", function (e) {
       <span class="rec"><strong id="sumPickName">—</strong><em id="sumPickPct"></em></span>
       <small id="sumPickWhy">잔여가 가장 넉넉한 곳</small>
     </button>
+  </section>
+
+  <section class="panel auto" id="autoPanel" aria-label="자동 수집 현황">
+    <div class="panel-head">
+      <h3>자동 수집</h3>
+      <span class="conn-badge" id="autoBadgeExt"><i></i><span id="autoBadgeExtTxt">크롬 확장 · 미연결</span></span>
+      <span class="conn-badge pc" id="autoBadgePc"><i></i><span id="autoBadgePcTxt">🖥️ 데스크탑 자동감지 · 미연결</span></span>
+      <span class="sub" id="autoUpdated">자동 수집 대기 중</span>
+    </div>
+    <div class="auto-grid" id="autoGrid"></div>
+    <div class="quick-block">
+      <div class="quick-head"><b>빠른 보정</b><span class="sub">자동 감지에서 빠진 사용분(모바일·다른 기기·데스크탑 앱)만 눌러 더하세요 · 자동 수집분에 합산됩니다</span></div>
+      <div class="quick-rows" id="quickRows"></div>
+    </div>
   </section>
 
   <section class="panel" aria-label="주간·월간 사용 추이">
@@ -459,7 +524,7 @@ window.addEventListener("error", function (e) {
   </section>
 
   <div class="foot">
-    <p>※ 3사 웹 구독은 공식 외부 API를 제공하지 않아, 직접 누른 기록을 바탕으로 잔여량과 초기화 주기를 계산합니다.</p>
+    <p>※ 3사 웹 구독은 공식 외부 API를 제공하지 않아, 직접 누른 기록과 크롬 확장·데스크탑 자동 감지기로 모은 사용량을 바탕으로 잔여량과 초기화 주기를 계산합니다.</p>
     <button id="btnSheet2">계산 방식과 한도 설정 보기</button>
   </div>
 </div>
@@ -469,17 +534,24 @@ window.addEventListener("error", function (e) {
   <div class="sheet-grip"></div>
   <button class="sheet-x" data-close="1" aria-label="닫기">✕</button>
   <h2 id="sheetTitle">계산 방식</h2>
-  <p>세 서비스의 웹 구독은 사용량을 알려주는 공식 API가 없습니다. 그래서 이 앱은 <b>직접 누른 기록</b>으로 잔여량을 계산합니다.</p>
+  <p>세 서비스의 웹 구독은 사용량을 알려주는 공식 API가 없습니다. 그래서 이 앱은 <b>직접 누른 기록</b>과 <b>자동 수집</b>(크롬 확장 · 데스크탑 감지기)으로 잔여량을 계산합니다.</p>
   <h3>초기화 주기</h3>
   <ul>
     <li><b>단기 5시간</b> — 최근 5시간 안에 누른 기록만 셉니다. 마지막 기록이 5시간을 넘기면 자동으로 비워집니다.</li>
     <li><b>주간</b> — 월요일 0시부터 지난 기록을 셉니다.</li>
     <li><b>월간</b> — 카드 설정의 <b>결제일</b>부터 다음 결제일 전날까지 셉니다.</li>
   </ul>
+  <h3>자동 수집 (크롬 확장 · 데스크탑 감지기)</h3>
+  <ul>
+    <li><b>크롬 확장</b> — chatgpt.com · claude.ai · gemini.google.com 에서 보낸 메시지와 AI 응답의 글자 수, 활성 체류 시간을 자동으로 셉니다.</li>
+    <li><b>데스크탑 자동감지</b> — Windows에서 실행 중인 감지기(<code>127.0.0.1:18765</code>)가 ChatGPT·Claude·Gemini 데스크탑 앱과 크롬 탭의 활성 사용 시간을 1초마다 자동으로 기록합니다. 둘 다 연결되면 중복을 피하려고 데스크탑 감지기를 기준으로 셉니다.</li>
+    <li><b>합산 방식</b> — 자동 수집분은 직접 누른 기록·보정량에 더해져 잔여량에 반영됩니다. 자동 감지에서 빠진 사용(모바일·다른 기기)은 <b>빠른 보정</b>이나 카드의 <b>+1 대화</b>로 더하세요.</li>
+    <li><b>토큰 추정</b> — 한글은 약 1.4자, 영문·숫자는 약 4자를 1토큰으로 어림한 값입니다. 실제 과금 토큰과는 다를 수 있습니다.</li>
+  </ul>
   <h3>한도 기본값</h3>
   <p>각 카드의 <b>설정</b>에서 5시간·주간·월간 한도를 직접 바꿀 수 있습니다. 기본값은 $20 플랜의 공개 한도를 근사한 추정치입니다.</p>
   <h3>기록이 저장되는 곳</h3>
-  <p>피클 미니앱과 홈 화면에 추가한 웹 앱은 <b>기록을 따로 저장</b>합니다. 한쪽에서 누른 기록은 다른 쪽에 나타나지 않습니다. 한 곳을 정해 쓰시고, 옮기실 때는 아래 <b>백업 내보내기 / 불러오기</b>를 쓰시면 됩니다.</p>
+  <p>피클 미니앱과 홈 화면에 추가한 웹 앱은 <b>기록을 따로 저장</b>합니다. 한쪽에서 누른 기록은 다른 쪽에 나타나지 않습니다. 자동 수집 데이터는 크롬 확장 저장소와 PC의 <code>usage_state.json</code>에 각각 보관되며, 이 화면을 열면 자동으로 불러옵니다. 한 곳을 정해 쓰시고, 옮기실 때는 아래 <b>백업 내보내기 / 불러오기</b>를 쓰시면 됩니다.</p>
   <div class="sheet-actions">
     <button id="btnExport">기록 내보내기 (백업 파일)</button>
     <button id="btnImport">기록 불러오기 (백업 파일)</button>
@@ -605,6 +677,151 @@ window.addEventListener("error", function (e) {
   var openDrawer = null;
   var confirmState = {};
 
+  /* ────────── 자동 수집 소스 (PC 데스크탑 감지기 + 크롬 확장) ────────── */
+  var PC_API = "http://127.0.0.1:18765/api/usage";
+  var EXT_LS = "tp:ext:auto";
+  var EXT_STALE = 45000, PC_STALE = 20000;
+  var AUTO = { pc: null, pcAt: 0, ext: null, extAt: 0, pcSig: "", extSig: "", dashAt: 0, dashSig: "", pcBusy: false, pcNext: 0 };
+
+  function zeroU() { return { sec: 0, msg: 0, tok: 0 }; }
+  function normU(o) {
+    o = o || {};
+    return { sec: Math.max(0, num(o.sec, 0)), msg: Math.max(0, num(o.msg, 0)), tok: Math.max(0, num(o.tok, 0)) };
+  }
+  function normSnapSvc(s) {
+    if (!s) return null;
+    return { day: normU(s.day || s.today), h5: normU(s.h5), week: normU(s.week), month: normU(s.month) };
+  }
+  function pcOn() { return !!AUTO.pc && (Date.now() - AUTO.pcAt) < PC_STALE; }
+  function extOn() { return !!AUTO.ext && (Date.now() - AUTO.extAt) < EXT_STALE; }
+  function srcSnap(snap, id) { return (snap && snap.svc) ? normSnapSvc(snap.svc[id]) : null; }
+  function mergedAuto(id) {
+    var pc = pcOn() ? srcSnap(AUTO.pc, id) : null;
+    var ext = extOn() ? srcSnap(AUTO.ext, id) : null;
+    if (pc) {
+      /* 데스크탑 감지기는 크롬 탭도 세므로, 둘 다 연결되면 중복을 막기 위해 PC를 기준으로 삼는다 */
+      return {
+        src: "pc", day: pc.day, h5: pc.h5, week: pc.week, month: pc.month,
+        msg: { day: Math.round(pc.day.msg), h5: Math.round(pc.h5.msg), week: Math.round(pc.week.msg), month: Math.round(pc.month.msg) },
+        extra: ext ? { src: "ext", day: ext.day, week: ext.week, month: ext.month } : null
+      };
+    }
+    if (ext) {
+      return {
+        src: "ext", day: ext.day, h5: ext.h5, week: ext.week, month: ext.month,
+        msg: { day: Math.round(ext.day.msg), h5: Math.round(ext.h5.msg), week: Math.round(ext.week.msg), month: Math.round(ext.month.msg) },
+        extra: null
+      };
+    }
+    return null;
+  }
+  function fmtMinutes(sec) {
+    sec = Math.max(0, Math.round(num(sec, 0)));
+    if (sec < 60) return sec + "초";
+    var m = Math.floor(sec / 60), h = Math.floor(m / 60), rm = m % 60;
+    if (h >= 1) return h + "시간" + (rm ? " " + rm + "분" : "");
+    return m + "분";
+  }
+  function fmtTokens(n) {
+    n = Math.max(0, Math.round(num(n, 0)));
+    if (n < 1000) return String(n);
+    if (n < 1000000) return (n / 1000).toFixed(1) + "K";
+    return (n / 1000000).toFixed(2) + "M";
+  }
+  function svcName(id) { var s = SVC.filter(function (x) { return x.id === id; })[0]; return s ? s.name : id; }
+
+  /* 크롬 확장 브리지(content_pulse_bridge.js) → 대시보드 */
+  function acceptExtSnapshot(snap) {
+    if (!snap || snap.source !== "chrome-extension" || !snap.svc) return;
+    AUTO.ext = snap; AUTO.extAt = Date.now();
+    var sig = JSON.stringify(snap.svc);
+    if (sig !== AUTO.extSig) { AUTO.extSig = sig; refresh(); update(); }
+  }
+  try {
+    var extCached = JSON.parse(localStorage.getItem(EXT_LS) || "null");
+    if (extCached && extCached.source === "chrome-extension" && extCached.now && (Date.now() - extCached.now) < EXT_STALE) {
+      AUTO.ext = extCached; AUTO.extAt = extCached.now; AUTO.extSig = JSON.stringify(extCached.svc);
+    }
+  } catch (e) {}
+  window.addEventListener("message", function (ev) {
+    if (ev.source !== window) return;
+    var d = ev.data;
+    if (!d || d.source !== "token-pulse-ext" || d.type !== "TP_AUTO_SNAPSHOT") return;
+    acceptExtSnapshot(d.payload);
+  }, false);
+  function pingExt() { try { window.postMessage({ source: "token-pulse-page", type: "TP_AUTO_REQ" }, "*"); } catch (e) {} }
+
+  /* PC 데스크탑 자동 감지기(127.0.0.1:18765) 폴링 */
+  function setPcOff() {
+    if (AUTO.pc) { AUTO.pc = null; AUTO.pcSig = ""; refresh(); update(); }
+  }
+  function pollPc() {
+    if (AUTO.pcBusy || document.hidden || typeof fetch !== "function") { AUTO.pcNext = Date.now() + 5000; return; }
+    AUTO.pcBusy = true;
+    var ctl = null, to = null;
+    try { ctl = new AbortController(); to = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 1700); } catch (e) {}
+    fetch(PC_API, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+      .then(function (d) {
+        if (!d || d.source !== "token-pulse-pc-monitor" || !d.svc) throw new Error("shape");
+        AUTO.pc = d; AUTO.pcAt = Date.now();
+        var sig = JSON.stringify({ s: d.svc, a: d.active && d.active.site });
+        if (sig !== AUTO.pcSig) { AUTO.pcSig = sig; refresh(); update(); }
+      })
+      .catch(function () { setPcOff(); })
+      .then(function () {
+        AUTO.pcBusy = false; if (to) clearTimeout(to);
+        AUTO.pcNext = Date.now() + (pcOn() ? 5000 : 12000);
+      });
+  }
+
+  /* 대시보드의 잔여 %를 확장 팝업에 전달 */
+  function pushDashState(now) {
+    var sig = state.map(function (st) {
+      return st.s.id + ":" + Math.round(st.pct.day) + "/" + Math.round(st.pct.week) + "/" + Math.round(st.pct.month);
+    }).join("|");
+    if (sig === AUTO.dashSig && now - AUTO.dashAt < 30000) return;
+    AUTO.dashSig = sig; AUTO.dashAt = now;
+    var out = {};
+    state.forEach(function (st) {
+      out[st.s.id] = {
+        pct: { day: Math.round(st.pct.day), week: Math.round(st.pct.week), month: Math.round(st.pct.month) },
+        used: { day: Math.round(st.used.day), week: Math.round(st.used.week), month: Math.round(st.used.month) },
+        rem: { day: Math.round(st.rem.day), week: Math.round(st.rem.week), month: Math.round(st.rem.month) },
+        cap: { day: st.cfg.h5, week: st.cfg.w, month: st.cfg.m }
+      };
+    });
+    try { window.postMessage({ source: "token-pulse-page", type: "TP_DASH_STATE", payload: { svc: out, at: now } }, "*"); } catch (e) {}
+  }
+
+  function setT(el, v) { if (el && el._tpT !== v) { el.textContent = v; el._tpT = v; } }
+  function updateBadge(now) {
+    var pc = pcOn(), ex = extOn();
+    var badge = document.getElementById("connBadge"), txt = document.getElementById("connTxt");
+    if (badge) {
+      var bc = "conn-badge" + (pc ? " pc on" : ex ? " on" : "");
+      if (badge.className !== bc) badge.className = bc;
+    }
+    setT(txt, pc ? "🖥️ 데스크탑 자동감지 연결됨" : ex ? "자동 수집 연결됨" : "수동 모드");
+    var bE = document.getElementById("autoBadgeExt"), tE = document.getElementById("autoBadgeExtTxt");
+    if (bE) { var cE = "conn-badge" + (ex ? " on" : ""); if (bE.className !== cE) bE.className = cE; }
+    setT(tE, ex ? "크롬 확장 · 연결됨" : "크롬 확장 · 미연결");
+    var bP = document.getElementById("autoBadgePc"), tP = document.getElementById("autoBadgePcTxt");
+    if (bP) { var cP = "conn-badge pc" + (pc ? " on" : ""); if (bP.className !== cP) bP.className = cP; }
+    setT(tP, pc ? "🖥️ 데스크탑 자동감지 · 연결됨" : "🖥️ 데스크탑 자동감지 · 미연결");
+    var up = document.getElementById("autoUpdated");
+    if (up) {
+      if (!pc && !ex) setT(up, "자동 수집 대기 중");
+      else {
+        var src = pc ? AUTO.pc : AUTO.ext;
+        var at = pc ? Math.max(AUTO.pcAt, num(src && src.updatedAt, 0)) : Math.max(AUTO.extAt, num(src && src.updatedAt, 0));
+        var d = new Date(at);
+        var act = pc && AUTO.pc && AUTO.pc.active && AUTO.pc.active.site;
+        setT(up, (pc ? "데스크탑 감지" : "크롬 확장") + " · " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds()) + (act ? " · 지금 " + svcName(act) + " 사용 중" : ""));
+      }
+    }
+  }
+
   /* ────────── 계산 ────────── */
   function compute(s) {
     var now = Date.now();
@@ -618,14 +835,16 @@ window.addEventListener("error", function (e) {
       if (t >= cyc.start && t < cyc.end) sm += n;
       if (t >= ts) st += n;
     }
-    var uH5 = Math.max(0, sh5 + cfg.adj.h5);
-    var uW  = Math.max(0, sw + cfg.adj.w);
-    var uM  = Math.max(0, sm + cfg.adj.m);
+    var auto = mergedAuto(s.id);
+    var am = auto ? auto.msg : { day: 0, h5: 0, week: 0, month: 0 };
+    var uH5 = Math.max(0, sh5 + cfg.adj.h5 + am.h5);
+    var uW  = Math.max(0, sw + cfg.adj.w + am.week);
+    var uM  = Math.max(0, sm + cfg.adj.m + am.month);
     var rH5 = Math.max(0, cfg.h5 - uH5);
     var rW  = Math.max(0, cfg.w - uW);
     var rM  = Math.max(0, cfg.m - uM);
     return {
-      s: s, cfg: cfg, log: log,
+      s: s, cfg: cfg, log: log, auto: auto,
       used: { day: uH5, week: uW, month: uM },
       rem:  { day: rH5, week: rW, month: rM },
       cap:  { day: cfg.h5, week: cfg.w, month: cfg.m },
@@ -674,6 +893,8 @@ window.addEventListener("error", function (e) {
         '<div><b>이번 주</b><span data-k="week">0회</span></div>' +
         '<div><b>이번 달</b><span data-k="month">0회</span></div>' +
         '<div><b data-k="resetLab">단기 리셋</b><span class="mono" data-k="reset">—</span></div>' +
+        '<div><b>오늘 사용 시간</b><span data-k="todayTime">—</span></div>' +
+        '<div><b>오늘 추정 토큰</b><span data-k="todayTok">—</span></div>' +
       '</div>' +
       '<div class="acts">' +
         '<button class="btn primary" data-act="1" aria-label="' + s.name + ' 대화 1회 기록">+1 대화</button>' +
@@ -749,6 +970,7 @@ window.addEventListener("error", function (e) {
       el: el,
       pct: q("pct"), cap: q("cap"), spark: q("spark"), sparkCap: q("sparkCap"), sparkNone: q("sparkNone"),
       today: q("today"), week: q("week"), month: q("month"),
+      todayTime: q("todayTime"), todayTok: q("todayTok"),
       reset: q("reset"), resetLab: q("resetLab"),
       state: q("state"), stateTxt: q("stateTxt"),
       drawer: q("drawer"), hint: q("hint"),
@@ -771,6 +993,43 @@ window.addEventListener("error", function (e) {
       o.value = String(d); o.textContent = d + "일";
       sel.appendChild(o);
     }
+  });
+
+  /* ────────── 자동 수집 패널 · 빠른 보정 UI ────────── */
+  var autoGridEl = document.getElementById("autoGrid");
+  autoGridEl.innerHTML = SVC.map(function (s) {
+    return '<div class="auto-card" data-asvc="' + s.id + '" style="--c:' + s.c + '">' +
+      '<div class="auto-who"><i></i><b>' + s.name + '</b><span class="auto-src" data-k="asrc">—</span></div>' +
+      '<div class="auto-cells">' +
+        '<div><b>오늘 사용 시간</b><span data-k="atime">—</span></div>' +
+        '<div><b>오늘 대화</b><span data-k="amsg">—</span></div>' +
+        '<div><b>오늘 추정 토큰</b><span data-k="atok">—</span></div>' +
+        '<div><b>이번 달 추정 토큰</b><span data-k="amtok">—</span></div>' +
+      '</div>' +
+      '<div class="auto-week" data-k="aweek">이번 주 —</div>' +
+      '<div class="auto-extra" data-k="aextra" hidden></div>' +
+    '</div>';
+  }).join("");
+  var autoRefs = {};
+  SVC.forEach(function (s) {
+    var el = autoGridEl.querySelector('[data-asvc="' + s.id + '"]');
+    var q = function (k) { return el.querySelector('[data-k="' + k + '"]'); };
+    autoRefs[s.id] = { el: el, src: q("asrc"), time: q("atime"), msg: q("amsg"), tok: q("atok"), mtok: q("amtok"), week: q("aweek"), extra: q("aextra") };
+  });
+
+  var quickRowsEl = document.getElementById("quickRows");
+  quickRowsEl.innerHTML = SVC.map(function (s) {
+    return '<div class="quick-row" data-qsvc="' + s.id + '">' +
+      '<b style="color:' + s.c + '">' + s.name + '</b>' +
+      '<div class="quick-btns">' +
+        '<button data-quick="1">+1회</button><button data-quick="3">+3회</button>' +
+        '<button data-quick="5">+5회</button><button data-quick="10">+10회</button>' +
+      '</div></div>';
+  }).join("");
+  quickRowsEl.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-quick]"); if (!b) return;
+    var row = ev.target.closest("[data-qsvc]"); if (!row) return;
+    addUse(row.getAttribute("data-qsvc"), Number(b.getAttribute("data-quick")));
   });
 
   /* ────────── 그리기 ────────── */
@@ -828,7 +1087,7 @@ window.addEventListener("error", function (e) {
     document.getElementById("clock").textContent =
       pad2(new Date(now).getHours()) + ":" + pad2(new Date(now).getMinutes()) + ":" + pad2(new Date(now).getSeconds());
 
-    var todayAll = 0, apiVal = 0;
+    var todayAll = 0, apiVal = 0, autoSecAll = 0, autoTokAll = 0, anyAuto = false;
 
     state.forEach(function (st) {
       var r = refs[st.s.id];
@@ -847,9 +1106,13 @@ window.addEventListener("error", function (e) {
         r.g[k].classList.toggle("crit", pctv <= 0.5);
       });
 
-      r.today.textContent = st.today + "회";
+      var autoToday = st.auto ? st.auto.msg.day : 0;
+      var todayCnt = st.today + autoToday;
+      r.today.textContent = comma(todayCnt) + "회";
       r.week.textContent = comma(st.used.week) + "회";
       r.month.textContent = comma(st.used.month) + "회";
+      r.todayTime.textContent = st.auto ? fmtMinutes(st.auto.day.sec) : "—";
+      r.todayTok.textContent = st.auto ? fmtTokens(st.auto.day.tok) : "—";
       r.resetLab.textContent = PERIOD_RESET[p];
       var rt = st.reset[p];
       r.reset.textContent = rt === null ? "여유" : fmtDur(rt - now);
@@ -859,8 +1122,32 @@ window.addEventListener("error", function (e) {
       r.state.className = "state" + (lowest <= 0.5 ? " bad" : lowest < 25 ? " warn" : "");
       r.stateTxt.textContent = lowest <= 0.5 ? "소진" : lowest < 25 ? "한도 임박" : "정상";
 
-      todayAll += st.today;
+      todayAll += todayCnt;
       apiVal += st.used.month * st.s.api;
+      if (st.auto) { anyAuto = true; autoSecAll += st.auto.day.sec; autoTokAll += st.auto.day.tok; }
+
+      /* 자동 수집 패널 */
+      var ar = autoRefs[st.s.id];
+      if (ar) {
+        if (st.auto) {
+          var au = st.auto;
+          ar.src.textContent = au.src === "pc" ? "🖥️ 데스크탑 자동감지" : "크롬 확장 자동수집";
+          ar.time.textContent = fmtMinutes(au.day.sec);
+          ar.msg.textContent = comma(au.msg.day) + "회";
+          ar.tok.textContent = fmtTokens(au.day.tok);
+          ar.mtok.textContent = fmtTokens(au.month.tok);
+          ar.week.textContent = "이번 주 " + fmtMinutes(au.week.sec) + " · " + comma(au.msg.week) + "회 · " + fmtTokens(au.week.tok) + " 토큰";
+          if (au.extra) {
+            ar.extra.hidden = false;
+            ar.extra.textContent = "크롬 확장 측정: 오늘 " + fmtMinutes(au.extra.day.sec) + " · " + comma(Math.round(au.extra.day.msg)) + "회 · " + fmtTokens(au.extra.day.tok) + " 토큰";
+          } else { ar.extra.hidden = true; ar.extra.textContent = ""; }
+        } else {
+          ar.src.textContent = "연결 안 됨";
+          ar.time.textContent = "—"; ar.msg.textContent = "—"; ar.tok.textContent = "—"; ar.mtok.textContent = "—";
+          ar.week.textContent = "이번 주 —";
+          ar.extra.hidden = true; ar.extra.textContent = "";
+        }
+      }
 
       if (lite) return;
 
@@ -887,6 +1174,10 @@ window.addEventListener("error", function (e) {
 
     document.getElementById("sumToday").textContent = todayAll + "회";
     document.getElementById("sumApi").textContent = "$" + apiVal.toFixed(1);
+    var sumSmall = document.getElementById("sumTodaySmall");
+    if (sumSmall) sumSmall.textContent = anyAuto ? ("세 서비스 · " + fmtMinutes(autoSecAll) + " · " + fmtTokens(autoTokAll) + " 토큰") : "세 서비스 합계";
+    updateBadge(now);
+    pushDashState(now);
 
     var best = state.slice().sort(function (a, b) { return b.pct[p] - a.pct[p] || b.rem[p] - a.rem[p]; })[0];
     document.getElementById("sumPickName").textContent = best.s.name;
@@ -1191,6 +1482,11 @@ window.addEventListener("error", function (e) {
 
   /* ────────── 시작 ────────── */
   refresh(); update();
+  pingExt(); pollPc();
+  setInterval(pingExt, 12000);
+  setInterval(function () {
+    if (Date.now() >= AUTO.pcNext) pollPc();
+  }, 1000);
   setInterval(function () {
     if (document.hidden) return;
     recompute(); update(true);
@@ -1198,10 +1494,13 @@ window.addEventListener("error", function (e) {
 
   /* 다른 탭/기기에서 값이 바뀌면 */
   window.addEventListener("storage", function (e) {
+    if (e.key === EXT_LS) {
+      try { var s = JSON.parse(e.newValue || "null"); if (s && s.source === "chrome-extension") acceptExtSnapshot(s); } catch (err) {}
+    }
     if (e.key && e.key.indexOf("tp:v2:") === 0) { refresh(); update(); }
   });
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) { refresh(); update(); }
+    if (!document.hidden) { refresh(); update(); AUTO.pcNext = 0; pingExt(); }
   });
   window.addEventListener("resize", function () { renderChart(); });
 

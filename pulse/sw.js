@@ -1,5 +1,5 @@
 /* Token Pulse 서비스 워커 — 앱 껍데기만 캐시, 내용은 항상 새로 받는다 */
-var CACHE = "token-pulse-v1";
+var CACHE = "token-pulse-v2";
 var SHELL = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {

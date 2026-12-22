@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만든 방법 — 1위 선물</title>
+<meta name="description" content="1위 선물이 GenRank.com API로 선물 질문을 고르고 1위를 세는 방법, 출처와 갱신 주기.">
+<link rel="canonical" href="https://shindubi.github.io/dubi/genrank-gift/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1위 선물">
+<meta property="og:title" content="만든 방법 — 1위 선물">
+<meta property="og:description" content="1위 선물이 GenRank.com API로 선물 질문을 고르고 1위를 세는 방법, 출처와 갱신 주기.">
+<meta property="og:url" content="https://shindubi.github.io/dubi/genrank-gift/about.html">
+<meta property="og:image" content="https://shindubi.github.io/dubi/genrank-gift/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="index.html">1위 선물</a>
+  <nav>
+    <a href="index.html#people">관계별</a>
+    <a href="all.html">질문 전체</a>
+    <a href="about.html">방법</a>
+  </nav>
+</header>
+<main>
+
+<article class="about">
+  <p class="kicker">방법</p>
+  <h1>1위 선물은 이렇게 만듭니다</h1>
+  <h2>1. 데이터는 어디서 오나</h2>
+  <p>GenRank.com이 AI 6곳(ChatGPT, 네이버 AI 브리핑, 네이버 AI탭, Claude, Gemini, 구글 AI 개요)에 같은 질문을 매주 묻고, 답에 나온 브랜드를 세어 공개한 결과를 <b>GenRank.com API v2</b>(<code>/questions/results</code>)로 받아 씁니다. 이 사이트는 받은 응답을 <b>2026-12-20 주 스냅샷</b>으로 보관해 보여 주며, 새 주 측정이 나오면 다시 읽습니다.</p>
+  <h2>2. 선물 질문은 어떻게 골랐나</h2>
+  <p>GenRank.com에는 수천 개의 질문이 있습니다. 그중 '선물'로 이어지는 실제 질문 36개를 골라 어머니·아버지·배우자·아이·친구·선생님·집들이 일곱 관계로 묶었습니다. 질문 문장은 손대지 않고 GenRank.com에 올라간 그대로 씁니다.</p>
+  <h2>3. 1위는 어떻게 정하나</h2>
+  <p>각 질문의 최근 4주 셀 집계(6곳×4주=24번의 답)에서 <b>언급 횟수</b>가 많은 순, 같으면 <b>평균 순위</b>가 높은 순으로 세웠습니다. AI가 추천한 순위는 품질이나 판매 순위가 아니며, 브랜드를 깎아내리는 데 쓰지 않습니다.</p>
+  <h2>4. 출처와 이용</h2>
+  <p>모든 화면에 출처를 <b>GenRank.com</b>으로 밝히고, 데이터가 나온 질문·브랜드 페이지로 링크합니다. 데이터 이용 조건은 GenRank.com 이용약관 3조를 따릅니다.</p>
+  <p class="links"><a href="https://www.genrank.com/ko-kr/contest" rel="noopener">GenRank.com 개발·영상 공모전 2027</a></p>
+</article>
+</main>
+<footer class="site-foot">
+  <p class="src">데이터 출처: <a href="https://www.genrank.com/ko-kr/contest" rel="noopener">GenRank.com</a> — AI 6곳(ChatGPT·네이버 AI 브리핑·네이버 AI탭·Claude·Gemini·구글 AI 개요)에 같은 질문을 묻고 답에 나온 브랜드를 세어 공개하는 순위입니다. AI가 추천한 순위는 품질이나 판매 순위가 아닙니다.</p>
+  <p class="fine">질문 큐레이션·화면: 두비ALL · 스냅샷 2026-12-20 · <a href="about.html">만든 방법</a> · <a href="https://github.com/shindubi/dubi/tree/main/genrank-gift" rel="noopener">GitHub</a></p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

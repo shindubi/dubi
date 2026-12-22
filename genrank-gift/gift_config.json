@@ -1,0 +1,19 @@
+{
+  "week_note": "2026-12-20 주",
+  "recipients": [
+    {"id": "mom", "name": "어머니", "tagline": "건강이 제일이니까", "emoji": "", "blurb": "올해도 '나 잘 있어'라고만 하셨죠.",
+     "questions": ["supplement-brands-older-adults-ko","health-vitamins-best-red-ginseng","blood-pressure-monitors-seniors-ko","health-massage-best-massage-chair","health-massage-best-neck-shoulder","food-tea-best-gift-set","food-wine-best-wine-gift"]},
+    {"id": "dad", "name": "아버지", "tagline": "말수는 적어도 다 아신다", "blurb": "주말 내내 손에 잡고 있을 하나.",
+     "questions": ["food-spirits-best-gift","food-wine-best-wine-gift","blood-pressure-monitors-seniors-ko","health-vitamins-best-red-ginseng","fashion-watches-best-dress-watches","sports-golf-best-general","sports-fishing-best-general-5","health-massage-best-massage-chair"]},
+    {"id": "spouse", "name": "배우자", "tagline": "고맙다는 말 대신", "blurb": "같이 산 세월만큼, 오래 쓰는 것.",
+     "questions": ["beauty-fragrance-best-seasonal-fragrance-2","jewelry-pieces-make-gifts-ko","fashion-bags-best-work-bags","beauty-skincare-best-general-6","fashion-jewelry-best-daily-jewelry","home-coffee-machines-best-fully-automatic"]},
+    {"id": "kid", "name": "아이·손주", "tagline": "그 눈이 반짝일 때", "blurb": "상자보다 크게 웃는 얼굴.",
+     "questions": ["baby-toys-best-general-2","baby-educational-toys-best-robot-toys","baby-educational-toys-best-block-construction","books-children-best-general","books-children-best-general-2","baby-clothing-best-baby-gift","office-art-best-general-3"]},
+    {"id": "friend", "name": "친구", "tagline": "안 보고 싶다더니 보고 싶다", "blurb": "마음은 가벼워도 값은 부담 없이.",
+     "questions": ["chocolates-gifting-ko","food-chocolate-best-handmade-chocolate","food-chocolate-transactional-handmade-chocolate","food-coffee-best-drip-bag","food-snacks-best-office-snack","food-makgeolli-best-general-4","food-wine-best-sparkling-wine"]},
+    {"id": "teacher", "name": "선생님·은사", "tagline": "오래 남는 작은 예", "blurb": "선물보다 마음가짐이 앞서는 자리.",
+     "questions": ["pens-writing-instruments-make-gifts-ko","food-tea-best-gift-set","books-business-best-general-4","home-decor-transactional-objet-vase","health-vitamins-best-red-ginseng"]},
+    {"id": "home", "name": "집들이·동료", "tagline": "새 집 첫 인사", "blurb": "한 번 쓰고 끝나지 않는 것.",
+     "questions": ["home-bedding-transactional-towel","home-decor-transactional-objet-vase","home-coffee-machines-best-office-use","food-snacks-best-office-snack","food-coffee-best-drip-bag"]}
+  ]
+}

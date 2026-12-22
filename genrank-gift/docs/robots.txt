@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shindubi.github.io/dubi/genrank-gift/sitemap.xml

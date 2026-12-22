@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SITE = ROOT / "docs"
+SITE = ROOT
 CFG = json.loads((ROOT / "gift_config.json").read_text(encoding="utf-8"))
 SNAP = ROOT / "data" / "gift_questions_results.json"
 

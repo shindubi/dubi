@@ -105,7 +105,7 @@ jobs:
 
 ## 파일 구조
 
-이 폴더는 `shindubi/dubi` 저장소의 `genrank-gift/` 이며, 그 안의 `docs/` 가 GitHub Pages(`https://shindubi.github.io/dubi/genrank-gift/`)로 배포됩니다.
+이 폴더(`shindubi/dubi` 저장소의 `genrank-gift/`)가 그대로 GitHub Pages(`https://shindubi.github.io/dubi/genrank-gift/`)로 배포됩니다. `build.py` 는 이 폴더에 `index.html` 이하를 다시 만듭니다.
 
 ```
 build.py               정적 사이트 생성기 (스냅샷 → docs/)

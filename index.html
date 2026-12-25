@@ -1576,12 +1576,6 @@
 
   /* ---------- 찾아오시는 길 ---------- */
   .loc-grid{ display:grid; gap:16px; grid-template-columns:1fr; align-items:stretch; margin-top:22px; }
-  @media(min-width:920px){
-    .loc-grid{ grid-template-columns:.92fr 1.08fr; }
-    .loc-card{ justify-content:space-between; }
-    .loc-mapwrap{ height:100%; }
-    .loc-map{ flex:1 1 auto; aspect-ratio:auto; min-height:330px; }
-  }
   .loc-card{
     border:1px solid var(--card-bd); border-radius:var(--r); background:var(--card-bg);
     box-shadow:var(--card-sh); padding:clamp(18px,2.6vw,24px);
@@ -1597,13 +1591,30 @@
   .loc-row dd b{ font-weight:700; }
   .loc-row dd small{ display:block; font-size:15px; color:var(--muted); margin-top:3px; }
   .loc-actions{ display:flex; flex-wrap:wrap; gap:8px; }
-  .loc-mapwrap{ display:flex; flex-direction:column; gap:9px; min-width:0; }
   .loc-map{
-    margin:0; position:relative; overflow:hidden; min-width:0;
+    margin:0; position:relative; overflow:hidden; min-width:0; align-self:stretch;
     border:1px solid var(--card-bd); border-radius:var(--r); background:var(--surface-2);
     box-shadow:var(--card-sh); aspect-ratio:16/11;
   }
+  @media(min-width:920px){
+    .loc-grid{ grid-template-columns:.92fr 1.08fr; }
+    .loc-card{ justify-content:space-between; }
+    /* 오른쪽 지도 박스(16:11)의 높이에 왼쪽 주소 카드를 맞춰 윗선·아랫선을 같은 높이로 */
+    .loc-map{ min-height:330px; }
+  }
   .loc-map iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+  .loc-open{
+    position:absolute; top:12px; right:12px; z-index:3;
+    display:inline-flex; align-items:center; gap:6px;
+    padding:10px 15px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.85); background:rgba(255,255,255,.9);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    color:var(--text); font-size:15.2px; font-weight:700; line-height:1.1; white-space:nowrap;
+    box-shadow:0 12px 26px -14px rgba(19,41,75,.55);
+    transition:.16s ease;
+  }
+  .loc-open svg{ color:var(--accent); flex:none; }
+  .loc-open:hover{ background:#fff; border-color:var(--accent); color:var(--accent-strong); }
   .loc-fill{
     position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
     gap:6px; text-align:center; padding:22px; background:var(--surface-2);
@@ -1613,10 +1624,8 @@
   .loc-fill .btn{ margin-top:4px; }
   .loc-fill b{ font-family:var(--font-disp); font-size:17.8px; color:var(--text); }
   .loc-fill span{ font-size:15.4px; color:var(--muted); line-height:1.6; word-break:keep-all; }
-  .loc-mapwrap .note{ margin:0; font-size:14.8px; }
+  .loc-fill:not([hidden]) ~ .loc-open{ display:none; }
   #location .loc-note{ margin:12px 0 0; font-size:14.8px; }
-  .loc-mapfoot{ display:flex; justify-content:flex-end; margin-top:10px; }
-  @media(min-width:920px){ .loc-mapfoot{ margin-bottom:clamp(18px,2.6vw,24px); } }
 
   /* ---------- 두비팀 화상회의실 ---------- */
   @media(min-width:980px) and (max-width:1120px){
@@ -4214,28 +4223,24 @@
         </div>
       </div>
 
-      <!-- 오른쪽 : 구글 지도 -->
-      <div class="loc-mapwrap">
-        <figure class="loc-map">
-          <iframe id="locMapFrame" title="두비ALL 본부 위치 — 한라원앤원타워" loading="lazy"
-                  src="https://maps.google.com/maps?q=37.4770579,126.8796693&amp;z=17&amp;hl=ko&amp;output=embed"
-                  referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <div class="loc-fill" id="locFill" hidden>
-            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            <b>한라원앤원타워 #1108</b>
-            <span>이 화면(앱·미니앱)에서는 구글 지도가 열리지 않습니다.<br>아래 버튼을 누르면 지도 앱에서 같은 자리가 열립니다.</span>
-            <a class="btn btn-solid" href="https://maps.google.com/?cid=13660755852461863966" target="_blank" rel="noopener">구글 지도에서 열기</a>
-          </div>
-        </figure>
-        <div class="loc-mapfoot">
-          <a class="btn btn-ghost" href="https://maps.google.com/?cid=13660755852461863966" target="_blank" rel="noopener">
-            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            구글 지도에서 열기
-          </a>
+      <!-- 오른쪽 : 구글 지도 (왼쪽 주소 카드와 같은 높이로 늘어나고, 지도 위에 '구글 지도에서 열기' 버튼이 얹힘) -->
+      <figure class="loc-map">
+        <iframe id="locMapFrame" title="두비ALL 본부 위치 — 한라원앤원타워" loading="lazy"
+                src="https://maps.google.com/maps?q=37.4770579,126.8796693&amp;z=17&amp;hl=ko&amp;output=embed"
+                referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="loc-fill" id="locFill" hidden>
+          <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <b>한라원앤원타워 #1108</b>
+          <span>이 화면(앱·미니앱)에서는 구글 지도가 열리지 않습니다.<br>아래 버튼을 누르면 지도 앱에서 같은 자리가 열립니다.</span>
+          <a class="btn btn-solid" href="https://maps.google.com/?cid=13660755852461863966" target="_blank" rel="noopener">구글 지도에서 열기</a>
         </div>
-      </div>
+        <a class="loc-open" href="https://maps.google.com/?cid=13660755852461863966" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          구글 지도에서 열기
+        </a>
+      </figure>
     </div>
-    <p class="note loc-note">지도가 보이지 않는 화면(앱·미니앱 안)에서는 위 <b>구글 지도에서 열기</b>를 눌러 주세요. 같은 곳으로 열립니다.</p>
+    <p class="note loc-note">지도가 보이지 않는 화면(앱·미니앱 안)에서는 <b>구글 지도에서 열기</b>를 눌러 주세요. 같은 곳으로 열립니다.</p>
   </div>
 </section>
 </main>
